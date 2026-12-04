@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta
+      name="description"
+      content="A birthday dispatch from the jianghu, just for Mira."
+    />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>A Birthday Delivery | Public Test</title>
+    <link rel="stylesheet" href="anniversary.css?v=3" />
+    <link rel="stylesheet" href="dispatch.css" />
+    <script defer src="birthday-messages.js"></script>
+    <script defer src="goose-honk-samples.js"></script>
+    <script defer src="goose-honk.js"></script>
+    <link rel="stylesheet" href="prologue.css" />
+    <link rel="stylesheet" href="prologue-extended.css" />
+    <link rel="stylesheet" href="goose-cinematic.css" />
+    <link rel="stylesheet" href="prologue-route.css" />
+    <link rel="stylesheet" href="prologue-finish.css" />
+    <link rel="stylesheet" href="cn-typography.css" />
+    <link rel="stylesheet" href="goose-performance.css" />
+    <link rel="stylesheet" href="iphone-layout.css" />
+    <link rel="stylesheet" href="letter-chase.css?v=14" />
+    <link rel="stylesheet" href="regional-motion.css?v=2" />
+    <link rel="preload" as="image" href="cut-qinghe-grove.jpg" />
+    <script defer src="qinghe-score.js?v=3"></script>
+    <script defer src="prologue.js?v=17"></script>
+    <script defer src="dispatch.js"></script>
+  </head>
+  <body data-scene="river">
+    <audio
+      id="qinghe-score"
+      src="qinghe-bgm.mp3"
+      preload="metadata"
+      loop
+    ></audio
+    ><audio
+      id="journey-score"
+      src="journey-score.mp3"
+      preload="metadata"
+    ></audio
+    ><button
+      id="score-toggle"
+      type="button"
+      class="score-toggle"
+      aria-pressed="true"
+      aria-controls="qinghe-score journey-score"
+      title="Background music"
+      aria-label="Background music"
+    >
+      ♫ Music on
+    </button>
+    <main id="journey">
+      <div class="festival-bg" aria-hidden="true"></div>
+      <header class="mast">
+        <div class="seal" aria-hidden="true">賀</div>
+        <div class="brand">
+          <b>A BIRTHDAY GIFT</b><small>Special delivery • For Mira</small>
+        </div>
+      </header>
+      <section class="river" id="river" aria-labelledby="title">
+        <div class="event-inner">
+          <div class="gooseblock">
+            <div class="goose-halo" aria-hidden="true">
+              <span>✦</span><span>✧</span><span>✦</span>
+            </div>
+            <button
+              class="goose"
+              id="goose"
+              type="button"
+              aria-label="Tap for a lucky honk from the anniversary goose"
+              aria-expanded="false"
+              aria-controls="goose-speech"
+            >
+              <svg
+                viewBox="216 211 562 536"
+                role="img"
+                aria-label="The official Where Winds Meet party goose, with sunglasses, a party hat, and a gold chain"
+              >
+                <defs>
+                  <path
+                    id="official-silhouette"
+                    d="M230 442Q238 423 251 429L252 404 283 398Q276 383 303 381L319 331 327 322Q315 310 325 298L340 288 350 297 362 304 355 320 345 321 369 389 385 402 405 434Q401 409 416 373L433 299Q442 271 458 302L468 335Q493 298 507 315L512 342 504 358Q524 339 527 359L523 380 512 403 551 355Q581 289 597 246 611 210 630 220Q655 229 653 291L651 301Q669 290 678 309Q685 345 666 393Q690 383 680 411L665 441 645 469Q700 433 715 444Q731 450 724 463Q740 473 728 493Q721 510 703 534L668 568Q665 585 657 598L676 612 697 618Q704 587 714 597L720 621 745 611 757 618 741 637 763 643 733 655 724 677 695 656 657 636 637 626Q608 645 571 652L537 660 508 675 482 675 444 700 438 714 441 729Q433 736 418 722L394 713 340 710 337 700 352 690 342 677 356 671 367 673 349 652 348 640Q353 632 365 639L403 669 428 673 452 653 442 646Q421 633 414 616L407 602 387 588 375 568 369 551 374 531 364 516 340 489 320 466 315 475 310 494 299 513 285 506Q279 492 279 474L266 466 235 452Z"
+                  />
+                  <clipPath id="goose-cut">
+                    <use href="#official-silhouette" />
+                  </clipPath>
+                </defs>
+                <use
+                  href="#official-silhouette"
+                  fill="#fff0cd"
+                  stroke="#fff4d7"
+                  stroke-width="11"
+                  stroke-linejoin="round"
+                />
+                <image
+                  href="official-anniversary-bg.jpg"
+                  width="1920"
+                  height="1080"
+                  clip-path="url(#goose-cut)"
+                />
+              </svg>
+              <span class="goose-invitation" aria-hidden="true"
+                >Tap for a lucky honk</span
+              >
+            </button>
+            <p id="goose-speech" role="status" hidden>
+              Honk! A delivery for Mira.
+            </p>
+          </div>
+          <div class="center">
+            <p class="eyebrow">✦ &nbsp; A BIRTHDAY EVENT FOR ONE &nbsp; ✦</p>
+            <p class="cn-heading" lang="zh-CN">生辰贺礼</p>
+            <h1 id="title">A Birthday<br /><em>Delivery</em></h1>
+            <p class="dedication">Happy birthday, Mira!</p>
+            <button id="begin" class="action" type="button">
+              Open your gift
+            </button>
+            <p class="rotate-hint">
+              Turn your phone sideways for a wider view of the chase.
+            </p>
+            <span class="chapter">PROLOGUE <span>•</span> THE INVITATION</span>
+          </div>
+        </div>
+      </section>
+      <section
+        class="opening-film"
+        id="opening-film"
+        hidden
+        aria-labelledby="opening-title"
+      >
+        <header class="opening-top">
+          <span>A BIRTHDAY GIFT</span>
+          <h2 id="opening-title" tabindex="-1">
+            <span class="opening-title-cn" lang="zh-CN">一封生辰帖</span
+            ><span class="opening-title-en">A Letter on the Current</span>
+          </h2>
+          <span class="opening-length">INTERACTIVE STORY</span>
+        </header>
+        <div
+          class="cut-screen"
+          id="cut-screen"
+          data-beat="sleep"
+          aria-label="Animated prologue"
+        >
+          <div class="cut-back cut-bamboo"></div>
+          <div class="cut-back cut-path"></div>
+          <div class="cut-back cut-river"></div>
+          <div class="cut-back cut-ferry"></div>
+          <div class="cut-back cut-wish"></div>
+          <div class="cut-back cut-live"></div>
+          <div class="cut-back cut-region-plate" data-place="city"></div>
+          <div class="cut-back cut-region-plate" data-place="palace"></div>
+          <div class="cut-back cut-region-plate" data-place="hexi"></div>
+          <div class="cut-back cut-region-plate" data-place="qinchuan"></div>
+          <div class="cut-back cut-region-plate" data-place="hidden"></div>
+          <div class="cut-back cut-region-plate" data-place="hutuo"></div>
+          <div class="cut-back cut-region-plate" data-place="homeward"></div>
+          <div class="cut-route-wind" aria-hidden="true"></div>
+          <div class="cut-air" aria-hidden="true"><i></i><i></i><i></i></div>
+          <svg
+            class="cut-ribbon-wipe"
+            viewBox="0 0 1000 560"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              d="M-100 594C93 534 400 472 637 329S921 94 1070-85L1155-52C1025 145 909 290 673 423S243 591-100 715Z"
+            />
+            <path
+              d="M-100 605C103 550 393 497 643 350S920 119 1072-62"
+              fill="none"
+            />
+          </svg>
+          <div class="cut-route-stop" id="cut-route-stop" hidden>
+            <strong id="cut-route-cn" lang="zh-CN"></strong
+            ><span id="cut-route-en"></span>
+          </div>
+          <div class="cut-haze" aria-hidden="true"></div>
+          <div class="cut-shade" aria-hidden="true"></div>
+          <div class="cut-sleeper" aria-hidden="true">
+            z <b>z</b> <strong>z</strong>
+          </div>
+          <div class="cut-contact" aria-hidden="true"></div>
+          <div
+            class="cut-mystic cut-toad-scene"
+            id="cut-toad-scene"
+            hidden
+            role="img"
+            aria-label="A toad demonstrates a leap. The goose copies it backwards and lands in a puddle."
+          >
+            <i class="cut-toad-puddle" aria-hidden="true"></i>
+            <svg
+              class="cut-mystic-toad"
+              viewBox="0 0 100 65"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M14 53q-9-6 0-14l14-9 13 19-13 10zm49-2 19 1q15 7 6 10H61z"
+                fill="#65744b"
+                stroke="#343e2c"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M17 49C13 31 31 20 48 22c3-12 16-14 22-5 12-4 20 1 19 11 10 6 10 19-2 23-23 10-62 12-70-2Z"
+                fill="#87935a"
+                stroke="#374430"
+                stroke-width="3"
+              />
+              <path
+                d="M23 48q19 10 51 3 13-4 16-10M29 35q5-6 12-6m2 4q8-7 13-5"
+                fill="none"
+                stroke="#bcc186"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M62 41q16 5 26-2"
+                fill="none"
+                stroke="#41462b"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle cx="62" cy="24" r="5" fill="#e4c780" />
+              <circle cx="64" cy="24" r="2.3" fill="#313026" />
+              <circle cx="82" cy="26" r="4" fill="#e4c780" />
+              <circle cx="84" cy="26" r="2" fill="#313026" />
+            </svg>
+            <svg
+              class="cut-mystic-splatter"
+              viewBox="0 0 112 60"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M5 27q12-1 28 16Q22 30 24 19q14 3 25 24l5-15 6 12q12-19 23-16L72 44q20-14 33-10-12 9-25 16-21 11-50-2Z"
+                fill="#827057"
+                stroke="#574a3a"
+                stroke-width="2"
+              />
+              <path
+                d="M16 12l4 7m21-11 3 8m51-8-6 8m16 7 4-2"
+                stroke="#eed1a6"
+                stroke-width="3.6"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div
+            class="cut-mystic cut-taichi-scene"
+            id="cut-taichi-scene"
+            hidden
+            role="img"
+            aria-label="The goose makes a Tai Chi ripple. A fish leaps out and bats the letter farther downriver."
+          >
+            <svg
+              class="cut-taichi-ring"
+              viewBox="0 0 150 62"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <ellipse
+                cx="75"
+                cy="32"
+                rx="70"
+                ry="24"
+                fill="none"
+                stroke="#cfefe2"
+                stroke-width="1.5"
+                opacity=".58"
+              />
+              <path
+                d="M9 31c9-17 49-23 81-17 19 4 23 10 10 16-12 6-40 4-56 12s21 16 49 12c23-3 43-11 45-23"
+                fill="none"
+                stroke="#edfff0"
+                stroke-width="3"
+                stroke-linecap="round"
+              />
+              <path
+                d="M33 31c12-12 41-13 56-8m-22 25c20 1 39-4 48-11"
+                fill="none"
+                stroke="#92d8cb"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg
+              class="cut-mystic-fish"
+              viewBox="0 0 110 50"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M32 23Q4 2 5 9l7 16-9 14q20-2 31-12"
+                fill="#c78c53"
+                stroke="#604734"
+                stroke-width="2.5"
+              />
+              <path
+                d="M33 23Q52 1 89 10q12 3 17 13-9 18-38 17-22-1-35-13Z"
+                fill="#e5bd77"
+                stroke="#604734"
+                stroke-width="2.5"
+              />
+              <path d="M38 25q21 16 48 8l8-10q-34 11-56 2Z" fill="#f7dca5" />
+              <path
+                d="M50 13Q57 1 74 9m-3 16-11 10m25-20q-7 10-1 17m16-10 5 1"
+                fill="none"
+                stroke="#9e6b48"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <circle cx="94" cy="18" r="2.6" fill="#3b3028" />
+            </svg>
+            <svg
+              class="cut-fish-flick"
+              viewBox="0 0 60 60"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                d="M31 7 27 19m20-4-10 9m15 7-13 1m-24-13 7 6"
+                stroke="#fff4c7"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div
+            class="cut-lookout"
+            id="cut-lookout"
+            hidden
+            role="img"
+            aria-label="A guard scans the courtyard as the goose pretends to be a statue."
+          >
+            <div class="cut-lookout-post" aria-hidden="true"></div>
+            <div class="cut-watchman" aria-hidden="true">
+              <img
+                src="regions/palace-lookout.webp"
+                width="292"
+                height="234"
+                alt=""
+                draggable="false"
+              />
+              <span class="cut-lookout-beam"></span>
+              <i class="cut-watchman-lantern"></i>
+            </div>
+          </div>
+          <div class="cut-market" id="cut-market" hidden>
+            <div
+              class="cut-vendor"
+              role="img"
+              id="cut-vendor"
+              aria-label="A market vendor tends a tray of steamed buns."
+            >
+              <img
+                src="regions/vendor-calm.webp"
+                width="315"
+                height="285"
+                alt=""
+                draggable="false"
+              />
+              <img
+                src="regions/vendor-angry.webp"
+                width="315"
+                height="285"
+                alt=""
+                draggable="false"
+              />
+            </div>
+            <svg class="cut-bun-stall" viewBox="0 0 164 101" aria-hidden="true">
+              <path
+                d="M44 46h79l-4 39H47z"
+                fill="#614034"
+                stroke="#392b21"
+                stroke-width="2.4"
+              />
+              <path d="M45 49h6l-1 46h-8m74-46h6l3 46h-8" fill="#38291f" />
+              <path
+                d="M28 38h110l-7 14H34z"
+                fill="#9f6945"
+                stroke="#3b2a20"
+                stroke-width="3"
+              />
+              <path
+                d="M38 48h90M56 56v26m23-26v26m23-26v26"
+                stroke="#a36f4d"
+                opacity=".55"
+              />
+              <path
+                d="M35 38c8-13 47-17 69-6l-3 8H36z"
+                fill="#997758"
+                stroke="#432e23"
+                stroke-width="2.5"
+              />
+              <path d="M34 9v29M41 9h28" stroke="#4a3228" stroke-width="3" />
+              <path d="M45 9h27l-3 19-20 3z" fill="#ead6a5" stroke="#9a6547" />
+              <text
+                x="59"
+                y="23"
+                text-anchor="middle"
+                fill="#673e2d"
+                font-size="8.5"
+                style="font-family: var(--wwm-body)"
+              >
+                &#28810;&#39173;
+              </text>
+              <ellipse
+                cx="128"
+                cy="34"
+                rx="7"
+                ry="5"
+                fill="#b38662"
+                stroke="#604532"
+              />
+            </svg>
+            <i class="cut-market-bun"></i><i class="cut-market-bun"></i
+            ><i class="cut-market-bun"></i>
+            <span class="cut-market-thump" aria-hidden="true"></span>
+          </div>
+          <!-- Yanji poses: NetEase's official 2025-11-21 sticker sheet (燕云燕叽表情包). -->
+          <div
+            class="cut-velvet"
+            id="cut-velvet"
+            hidden
+            role="img"
+            aria-label="Two Velvet Shade birds flirt in world chat as the goose walks past."
+          >
+            <div class="cut-velvet-bird cut-velvet-left" aria-hidden="true">
+              <i class="cut-velvet-shadow"></i>
+              <div class="cut-velvet-pose">
+                <img
+                  class="cut-velvet-idle"
+                  src="regions/yanji-coy.webp"
+                  width="186"
+                  height="143"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-guild-pose"
+                  src="regions/yanji-guild-splitting.webp"
+                  width="186"
+                  height="155"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-pearl-pose"
+                  src="regions/yanji-pearl-hustler.webp"
+                  width="186"
+                  height="166"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-gvg-pose"
+                  src="regions/yanji-gvg-tears.webp"
+                  width="186"
+                  height="160"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-velvet-heart"
+                  src="regions/yanji-heart.webp"
+                  width="186"
+                  height="149"
+                  alt=""
+                  draggable="false"
+                />
+              </div>
+              <div class="cut-velvet-talk cut-velvet-ask">
+                <span id="cut-bird-chat-channel-1"></span
+                ><b id="cut-bird-chat-line-1"></b>
+              </div>
+              <div class="cut-velvet-talk cut-velvet-punch">
+                <span id="cut-bird-chat-channel-3"></span
+                ><b id="cut-bird-chat-line-3"></b>
+              </div>
+            </div>
+            <div class="cut-velvet-bird cut-velvet-right" aria-hidden="true">
+              <i class="cut-velvet-shadow"></i>
+              <div class="cut-velvet-pose">
+                <img
+                  class="cut-velvet-flirt-pose"
+                  src="regions/yanji-wink.webp"
+                  width="162"
+                  height="168"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-guild-pose"
+                  src="regions/yanji-guild-officer.webp"
+                  width="186"
+                  height="140"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-pearl-pose"
+                  src="regions/yanji-pearl-buyer.webp"
+                  width="166"
+                  height="168"
+                  alt=""
+                  draggable="false"
+                />
+                <img
+                  class="cut-gvg-pose"
+                  src="regions/yanji-gvg-salute.webp"
+                  width="166"
+                  height="168"
+                  alt=""
+                  draggable="false"
+                />
+              </div>
+              <div class="cut-velvet-talk cut-velvet-answer">
+                <span id="cut-bird-chat-channel-2"></span
+                ><b id="cut-bird-chat-line-2"></b>
+              </div>
+              <div class="cut-velvet-talk cut-velvet-counter">
+                <span id="cut-bird-chat-channel-4"></span
+                ><b id="cut-bird-chat-line-4"></b>
+              </div>
+            </div>
+          </div>
+          <div class="cut-bird" id="cut-bird" aria-hidden="true">
+            <span class="cut-shadow"></span>
+            <i
+              class="cut-bubble-main cut-bubble-captured"
+              aria-hidden="true"
+            ></i>
+            <div class="cut-pose">
+              <svg viewBox="0 0 235 234" aria-hidden="true" class="sect-goose">
+                <defs>
+                  <clipPath id="cut-velvet-clip">
+                    <path
+                      d="M18 101 Q32 73 51 59 Q69 44 73 26 Q79 19 85 27 Q91 40 87 49 Q93 44 98 39 Q111 29 122 32 Q130 28 138 38 Q146 42 148 57 L150 69 Q160 79 168 85 Q174 91 163 94 L149 96 Q149 110 158 121 Q175 134 179 157 L182 175 Q199 168 209 170 Q227 172 231 187 Q234 201 224 212 L229 220 L217 229 L195 230 L190 234 L43 234 L38 225 L24 225 L9 218 L15 202 Q14 189 22 181 L21 151 Q10 140 13 122 Z M171 62 Q155 52 157 43 Q159 32 171 34 Q181 23 191 28 Q204 35 194 47 Q187 55 171 62 Z"
+                    />
+                  </clipPath>
+                  <clipPath id="cut-head-shape">
+                    <path
+                      d="M90 0H234V122H155Q149 112 141 110Q122 96 105 102L94 96Q89 71 92 54Z"
+                    />
+                  </clipPath>
+                  <clipPath id="cut-body-shape">
+                    <path
+                      clip-rule="evenodd"
+                      d="M-8 -8H243V242H-8Z M90 0H234V122H155Q149 112 141 110Q122 96 105 102L94 96Q89 71 92 54Z M-6 -7H89V59Q78 70 70 78Q59 86 45 82L28 73H-6Z"
+                    />
+                  </clipPath>
+                  <clipPath id="cut-collar-shape">
+                    <path d="M109 102Q128 93 148 111L155 122H105Z" />
+                  </clipPath>
+                  <clipPath id="cut-wing-shape">
+                    <path d="M-6 -7H89V59Q78 70 70 78Q59 86 45 82L28 73H-6Z" />
+                  </clipPath>
+                  <clipPath id="cut-wing-bridge">
+                    <path d="M15 76L32 67Q49 77 64 75L80 67 73 90H19Z" />
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#cut-collar-shape)">
+                  <image
+                    href="sect-goose-pack-reference.png"
+                    x="-377"
+                    y="-284"
+                    width="1296"
+                    height="1197"
+                    clip-path="url(#cut-velvet-clip)"
+                  />
+                </g>
+                <g clip-path="url(#cut-body-shape)">
+                  <image
+                    href="sect-goose-pack-reference.png"
+                    x="-377"
+                    y="-284"
+                    width="1296"
+                    height="1197"
+                    clip-path="url(#cut-velvet-clip)"
+                  />
+                </g>
+                <g clip-path="url(#cut-wing-bridge)">
+                  <image
+                    href="sect-goose-pack-reference.png"
+                    x="-377"
+                    y="-284"
+                    width="1296"
+                    height="1197"
+                    clip-path="url(#cut-velvet-clip)"
+                  />
+                </g>
+                <g id="cut-wing-rig">
+                  <g clip-path="url(#cut-wing-shape)">
+                    <image
+                      href="sect-goose-pack-reference.png"
+                      x="-377"
+                      y="-284"
+                      width="1296"
+                      height="1197"
+                      clip-path="url(#cut-velvet-clip)"
+                    />
+                  </g>
+                </g>
+                <g class="cut-head-rig" id="cut-head-rig">
+                  <g clip-path="url(#cut-head-shape)">
+                    <image
+                      href="sect-goose-pack-reference.png"
+                      x="-377"
+                      y="-284"
+                      width="1296"
+                      height="1197"
+                      clip-path="url(#cut-velvet-clip)"
+                    />
+                  </g>
+                  <g class="goose-expression-art">
+                    <g class="eye eye-alert">
+                      <path
+                        d="M110 66Q114 58 126 60Q133 65 129 72Q121 77 111 71Z"
+                        fill="#f4f0e5"
+                      />
+                      <path
+                        d="M111 67Q121 60 129 65"
+                        fill="none"
+                        stroke="#332a25"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <ellipse
+                        cx="125"
+                        cy="67"
+                        rx="2.15"
+                        ry="3.25"
+                        fill="#2c2623"
+                      />
+                      <circle cx="125.6" cy="65.7" r=".83" fill="#fff8df" />
+                    </g>
+                    <g class="eye eye-squint">
+                      <path
+                        d="M110 66Q114 58 126 60Q133 65 129 72Q121 77 111 71Z"
+                        fill="#f3eee4"
+                      />
+                      <path
+                        d="M112 69Q121 65 129 67"
+                        fill="none"
+                        stroke="#302a29"
+                        stroke-width="1.9"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M114 60Q119 60 124 63"
+                        fill="none"
+                        stroke="#372d27"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                      />
+                    </g>
+                    <g class="eye eye-startled">
+                      <path
+                        d="M110 66Q114 57 126 59Q133 66 129 74Q121 78 110 71Z"
+                        fill="#f5f0e5"
+                      />
+                      <ellipse
+                        cx="121.8"
+                        cy="66.5"
+                        rx="7"
+                        ry="7.4"
+                        fill="#fffaf0"
+                        stroke="#383029"
+                        stroke-width="1.65"
+                      />
+                      <ellipse
+                        cx="124.9"
+                        cy="67.3"
+                        rx="2.25"
+                        ry="3.7"
+                        fill="#2b2726"
+                      />
+                      <circle cx="125.5" cy="65.7" r=".9" fill="#fff8df" />
+                      <path
+                        d="M116 53Q123 50 129 54"
+                        fill="none"
+                        stroke="#372d27"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </g>
+                  </g>
+                </g></svg
+              ><span class="cut-reaction" aria-hidden="true"
+                ><svg
+                  viewBox="0 0 52 52"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="4.2"
+                  stroke-linecap="round"
+                >
+                  <g class="question">
+                    <path
+                      d="M14 15Q12 6 22 5Q33 4 35 12Q37 18 30 22Q25 25 25 31"
+                    />
+                    <path d="M25 39h.01" />
+                  </g>
+                  <g class="surprise">
+                    <path d="M19 10v19m0 8h.01M33 6l-3 21m-1 8h.01" />
+                    <path d="m5 14 5 4m35-3 4-5" stroke-width="2.5" />
+                  </g></svg
+              ></span>
+            </div>
+          </div>
+          <div class="cut-reeds" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="cut-ripple" id="cut-ripple" aria-hidden="true"></span
+          ><span class="cut-leaf" id="cut-leaf" aria-hidden="true"></span>
+          <span class="cut-paper-shadow" aria-hidden="true"></span>
+          <div class="cut-card" id="cut-card" aria-hidden="true">
+            <span class="cut-card-border"></span><i class="cut-paper-flap"></i
+            ><span class="cut-card-text"
+              ><small>FOR</small><b>Mira</b><span>Birthday wishes</span></span
+            ><span class="cut-card-stamp">賀</span>
+          </div>
+          <div
+            class="cut-bubble-stage"
+            id="cut-bubble-stage"
+            hidden
+            role="img"
+            aria-label="A bubble lifts the goose until it pops and drops the goose back onto the path."
+          >
+            <i class="cut-bubble-main"></i><i class="cut-bubble-small"></i
+            ><i class="cut-bubble-small"></i>
+            <div class="cut-bubble-burst">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="cut-keylight" aria-hidden="true"></div>
+          <div class="cut-honk-title" aria-hidden="true">
+            <span>HONK!</span><span>HONK!</span>
+          </div>
+          <div class="cut-foreground" aria-hidden="true"></div>
+          <svg
+            class="cut-stage"
+            viewBox="0 0 1000 560"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <g id="stage-bamboo">
+                <path
+                  d="M16 560C25 339 42 144 54-24L76-24C63 198 59 397 59 560Z M82 560C91 334 93 145 80-24H95C110 174 113 387 110 560Z M110 254Q163 168 235 155Q185 203 110 254Z M100 242Q142 144 192 109Q169 198 100 242Z M63 173Q118 104 183 90Q140 138 63 173Z M106 405Q183 326 270 333Q204 375 106 405Z M106 420Q152 409 223 444Q148 453 106 420Z M61 331Q119 254 165 239Q134 305 61 331Z"
+                />
+              </g>
+            </defs>
+            <g class="cut-bamboo-near cut-bamboo-left">
+              <use href="#stage-bamboo" />
+            </g>
+            <g transform="translate(1000 0) scale(-1 1)">
+              <g class="cut-bamboo-near cut-bamboo-right">
+                <use href="#stage-bamboo" />
+              </g>
+            </g>
+          </svg>
+          <i class="cut-paper-glint" aria-hidden="true"></i
+          ><i class="cut-water-sweep" aria-hidden="true"></i>
+          <div class="cut-foam" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="cut-petals" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="cut-mask" aria-hidden="true"></div>
+          <div class="cut-letterbox" aria-hidden="true"></div>
+          <div class="cut-chapter-card" aria-hidden="true">
+            <span id="cut-act-cn" lang="zh-CN"></span
+            ><small id="cut-act-en"></small>
+          </div>
+          <div class="cut-caption">
+            <span id="cut-chapter">BAMBOO GROVE · DAWN</span>
+            <p id="cut-caption">Nothing urgent. Just five more minutes.</p>
+          </div>
+          <button id="cut-catch" class="cut-catch" type="button" hidden>
+            <span id="cut-catch-label">Catch the letter</span>
+          </button>
+          <span id="cut-catch-status" class="sr-only" role="status"></span>
+          <div class="cut-action">
+            <button class="action" id="cut-open" type="button" hidden>
+              Open Mira’s card
+            </button>
+          </div>
+        </div>
+        <footer class="opening-controls">
+          <button type="button" id="cut-back">Invitation</button
+          ><button type="button" id="cut-play">Pause</button>
+          <div class="cut-meter">
+            <progress
+              id="cut-progress"
+              aria-label="Prologue progress"
+              max="190"
+              value="0"
+            ></progress
+            ><span id="cut-time" aria-label="Elapsed time">0:00 / 3:10</span>
+          </div>
+          <button type="button" id="cut-skip">Skip to wishes</button>
+        </footer>
+      </section>
+      <section
+        class="film"
+        id="film"
+        data-shot="flight"
+        hidden
+        aria-labelledby="shot-title"
+      >
+        <div class="film-back" aria-hidden="true">
+          <div class="location location-flight"></div>
+          <div class="location location-letters"></div>
+          <div class="location location-finale"></div>
+          <div class="film-shade"></div>
+        </div>
+        <div class="film-top">
+          <span>A BIRTHDAY GIFT</span><span id="film-counter">PROLOGUE</span>
+        </div>
+        <div class="screen" id="screen">
+          <div class="film-goose">
+            <svg viewBox="216 211 562 536" aria-hidden="true">
+              <defs>
+                <path
+                  id="film-silhouette"
+                  d="M230 442Q238 423 251 429L252 404 283 398Q276 383 303 381L319 331 327 322Q315 310 325 298L340 288 350 297 362 304 355 320 345 321 369 389 385 402 405 434Q401 409 416 373L433 299Q442 271 458 302L468 335Q493 298 507 315L512 342 504 358Q524 339 527 359L523 380 512 403 551 355Q581 289 597 246 611 210 630 220Q655 229 653 291L651 301Q669 290 678 309Q685 345 666 393Q690 383 680 411L665 441 645 469Q700 433 715 444Q731 450 724 463Q740 473 728 493Q721 510 703 534L668 568Q665 585 657 598L676 612 697 618Q704 587 714 597L720 621 745 611 757 618 741 637 763 643 733 655 724 677 695 656 657 636 637 626Q608 645 571 652L537 660 508 675 482 675 444 700 438 714 441 729Q433 736 418 722L394 713 340 710 337 700 352 690 342 677 356 671 367 673 349 652 348 640Q353 632 365 639L403 669 428 673 452 653 442 646Q421 633 414 616L407 602 387 588 375 568 369 551 374 531 364 516 340 489 320 466 315 475 310 494 299 513 285 506Q279 492 279 474L266 466 235 452Z"
+                />
+                <clipPath id="film-goose-cut">
+                  <use href="#film-silhouette" />
+                </clipPath>
+              </defs>
+              <use
+                href="#film-silhouette"
+                fill="#fff0cd"
+                stroke="#fff4d7"
+                stroke-width="11"
+                stroke-linejoin="round"
+              />
+              <image
+                href="official-anniversary-bg.jpg"
+                width="1920"
+                height="1080"
+                clip-path="url(#film-goose-cut)"
+              /></svg
+            ><span class="satchel" aria-hidden="true">賀</span>
+          </div>
+          <div class="story" id="story">
+            <div id="shot-art" class="shot-art" hidden></div>
+            <p class="eyebrow" id="shot-label">OPENING CUTSCENE</p>
+            <h2 id="shot-title" tabindex="-1">Special delivery</h2>
+            <div class="shot-copy" id="shot-copy"></div>
+            <button
+              class="envelope"
+              id="envelope"
+              type="button"
+              hidden
+              aria-label="Break the seal and read the letter"
+            >
+              <span class="envelope-face" aria-hidden="true"
+                ><i></i><b>賀</b></span
+              ><span id="seal-label">Break the seal</span>
+            </button>
+            <div id="shot-media" class="shot-media" hidden></div>
+            <figure id="cutaway" class="cutaway" hidden>
+              <img id="cutaway-image" alt="" />
+              <figcaption id="cutaway-caption"></figcaption>
+            </figure>
+            <button
+              class="keepsake"
+              id="keepsake"
+              type="button"
+              aria-controls="cutaway"
+              aria-expanded="false"
+              hidden
+            >
+              See an in-game keepsake
+            </button>
+          </div>
+        </div>
+        <nav class="film-controls" aria-label="Birthday story controls">
+          <button type="button" id="back">Invitation</button>
+          <ol
+            class="film-progress"
+            id="film-progress"
+            aria-label="Letter progress"
+          ></ol>
+          <button type="button" id="advance">Skip intro</button>
+        </nav>
+        <div id="announcement" class="sr-only" role="status"></div>
+      </section>
+      <div class="flash" aria-hidden="true"></div>
+      <footer class="foot">
+        <span>Public test &middot; Sample wishes</span
+        ><span>Art: Where Winds Meet / NetEase Games</span>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+/* 24-frame official landscape reels, driven by the pausable story clock.
+   The original plates are still the fallbacks and the reduced-motion views. */
+@media (prefers-reduced-motion:no-preference) {
+ .cut-screen .cut-back::after {
+  position:absolute; left:50%; top:50%; pointer-events:none;
+  width:max(100%,177.7778cqh); aspect-ratio:16/9;
+  transform:translate(-50%,-50%); background-repeat:no-repeat;
+  background-size:600% 400%;
+  background-position:var(--region-reel-x,0%) var(--region-reel-y,0%);
+ }
+ .cut-screen[data-location=grove] .cut-bamboo::after {content:'';background-image:url('regions/motion/grove.webp');}
+ .cut-screen[data-location=path] .cut-path::after {content:'';background-image:url('regions/motion/path.webp');}
+ .cut-screen[data-location=ferry] .cut-ferry::after {content:'';background-image:url('regions/motion/ferry.webp');}
+ .cut-screen[data-location=river] .cut-river::after {content:'';background-image:url('regions/motion/water.webp');}
+ .cut-screen[data-location=live] .cut-live::after {content:'';background-image:url('regions/motion/water.webp');}
+ .cut-screen[data-location=city] [data-place=city]::after {content:'';background-image:url('regions/motion/kaifeng.webp');}
+ .cut-screen[data-location=palace] [data-place=palace]::after {content:'';background-image:url('regions/motion/palace.webp');}
+ .cut-screen[data-location=hexi] [data-place=hexi]::after {content:'';background-image:url('regions/motion/hexi.webp');}
+ .cut-screen[data-location=qinchuan] [data-place=qinchuan]::after {content:'';background-image:url('regions/motion/qinchuan.webp');}
+ .cut-screen[data-location=hidden] [data-place=hidden]::after {content:'';background-image:url('regions/motion/hidden-mist.webp');}
+ .cut-screen[data-location=homeward] [data-place=homeward]::after {content:'';background-image:url('regions/motion/homeward.webp');}
+ .cut-screen[data-location=wish] .cut-wish::after {content:'';background-image:url('regions/motion/love-tree.webp');}
+}

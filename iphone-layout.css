@@ -1,0 +1,362 @@
+/* Android, iPhone, and compact touch layouts. Desktop keeps the original composition. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+button {
+  -webkit-tap-highlight-color: #a754393b;
+  touch-action: manipulation;
+}
+.opening-film {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@media (max-width: 700px),
+  (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  :root {
+    --phone-edge: 14px;
+    --safe-left: max(var(--phone-edge), env(safe-area-inset-left, 0px));
+    --safe-right: max(var(--phone-edge), env(safe-area-inset-right, 0px));
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  #journey,
+  .river {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  .river {
+    padding: calc(79px + var(--safe-top)) calc(var(--safe-right) + 8px)
+      calc(60px + var(--safe-bottom)) calc(var(--safe-left) + 8px);
+  }
+  .festival-bg::before {
+    inset: max(8px, var(--safe-top)) max(8px, env(safe-area-inset-right, 0px))
+      max(8px, var(--safe-bottom)) max(8px, env(safe-area-inset-left, 0px));
+  }
+  .mast {
+    top: calc(19px + var(--safe-top));
+    left: calc(var(--safe-left) + 8px);
+    max-width: calc(100% - var(--safe-left) - var(--safe-right) - 116px);
+    gap: 10px;
+  }
+  .mast .seal {
+    flex: none;
+  }
+  .mast .brand {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .foot {
+    bottom: calc(15px + var(--safe-bottom));
+    left: calc(var(--safe-left) + 8px);
+    right: calc(var(--safe-right) + 8px);
+    flex-wrap: wrap;
+    line-height: 1.35;
+  }
+  .center,
+  .event-inner,
+  .gooseblock,
+  .screen,
+  .story,
+  .shot-media {
+    min-width: 0;
+  }
+  .event-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gooseblock {
+    width: min(58vw, 265px);
+    max-width: 100%;
+  }
+  .gooseblock p {
+    width: max-content;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    font-size: 0.88rem;
+    padding: 7px 10px;
+  }
+  .center h1 {
+    font-size: clamp(2.2rem, 9vw, 4.1rem);
+    overflow-wrap: anywhere;
+  }
+  .center .dedication {
+    font-size: clamp(0.98rem, 4.15vw, 1.14rem);
+  }
+  .center .action {
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .score-toggle {
+    top: calc(10px + var(--safe-top));
+    right: var(--safe-right);
+    min-height: 44px;
+    min-width: 84px;
+    margin: 0;
+  }
+  .opening-film,
+  .film {
+    padding-left: var(--safe-left);
+    padding-right: var(--safe-right);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opening-top,
+  .film-top {
+    min-width: 0;
+    padding-top: calc(13px + var(--safe-top));
+    padding-right: 96px;
+    padding-bottom: 12px;
+    min-height: calc(62px + var(--safe-top));
+  }
+  .opening-top {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .opening-top h2 {
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .opening-top > span:first-child,
+  .opening-top .opening-length {
+    display: none;
+  }
+  .film-top {
+    gap: 8px;
+    line-height: 1.3;
+    letter-spacing: 0.09em;
+    flex-wrap: wrap;
+    align-content: center;
+  }
+  .film-top > span:first-child {
+    max-width: 100%;
+  }
+  .cut-screen {
+    min-height: 360px;
+    min-height: clamp(320px, 66svh, 600px);
+  }
+  .cut-bird {
+    width: clamp(90px, 31vw, 154px);
+  }
+  .cut-screen .cut-card {
+    width: clamp(69px, 21vw, 142px);
+  }
+  .cut-card-text b {
+    font-size: clamp(1.22rem, 5vw, 2.25rem);
+  }
+  .cut-card-text > span {
+    font-size: clamp(0.53rem, 2.2vw, 0.78rem);
+  }
+  .cut-caption {
+    bottom: 10%;
+    left: 4%;
+    right: 4%;
+  }
+  .cut-caption p {
+    font-size: clamp(0.99rem, 4vw, 1.15rem);
+    line-height: 1.3;
+  }
+  .cut-screen[data-beat="ready"] .cut-caption {
+    bottom: 28%;
+  }
+  .cut-action {
+    bottom: 9%;
+    left: 4%;
+    right: 4%;
+  }
+  .cut-action .action {
+    min-height: 48px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 9px 14px;
+  }
+  .cut-route-stop {
+    left: 4%;
+    top: 11%;
+    max-width: 89%;
+  }
+  .cut-ribbon-wipe {
+    filter: none;
+  }
+  .cut-air i {
+    filter: none;
+    opacity: 0.1;
+  }
+  .opening-controls {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 5px;
+    align-items: stretch;
+    padding: 9px 0 calc(10px + var(--safe-bottom));
+  }
+  .opening-controls button,
+  .film-controls button {
+    min-width: 0;
+    min-height: 44px;
+    padding: 7px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.87rem;
+    line-height: 1.15;
+  }
+  .cut-meter {
+    grid-row: 1;
+    grid-column: 1/-1;
+    min-width: 0;
+    order: 0;
+    margin-bottom: 2px;
+  }
+  .cut-meter progress {
+    min-width: 0;
+  }
+  .opening-controls #cut-back:only-of-type {
+    grid-column: 1/-1;
+  }
+  .film .screen {
+    min-height: 0;
+    min-width: 0;
+    padding: 18px 0 20px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .film:is([data-shot="sealed"], [data-shot="letter"], [data-shot="finale"])
+    .screen {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+  .film:is([data-shot="sealed"], [data-shot="letter"], [data-shot="finale"])
+    .story {
+    max-width: 100%;
+    padding: 19px clamp(13px, 5vw, 24px) 22px;
+  }
+  .film h2 {
+    font-size: clamp(1.85rem, 8vw, 2.85rem);
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  .shot-copy,
+  .cutaway figcaption {
+    overflow-wrap: anywhere;
+    font-size: 1.06rem;
+    line-height: 1.58;
+  }
+  .shot-media video,
+  .cutaway img {
+    max-width: 100%;
+    max-height: 46vh;
+    max-height: 46svh;
+  }
+  .shot-media audio {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+  }
+  .film-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px 0 calc(12px + var(--safe-bottom));
+  }
+  .film-controls #back {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .film-controls #advance {
+    grid-row: 2;
+    grid-column: 2;
+  }
+  .film-progress {
+    grid-row: 1;
+    grid-column: 1/-1;
+    max-width: 100%;
+    min-width: 0;
+    padding: 1px 4px;
+  }
+}
+@media (max-width: 360px) {
+  .mast .brand small {
+    font-size: 0.71rem;
+  }
+  .center h1 {
+    font-size: 2.12rem;
+  }
+  .cut-screen {
+    min-height: 305px;
+    min-height: clamp(296px, 65svh, 540px);
+  }
+}
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  .river {
+    padding-top: calc(70px + var(--safe-top));
+    padding-bottom: calc(48px + var(--safe-bottom));
+  }
+  .event-inner {
+    max-width: 780px;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    gap: 18px;
+  }
+  .gooseblock {
+    width: min(31vw, 66vh);
+  }
+  .center h1 {
+    font-size: clamp(1.9rem, 6vw, 3.45rem);
+  }
+  .cut-screen {
+    min-height: 218px;
+    min-height: clamp(204px, 62svh, 330px);
+  }
+  .cut-bird {
+    width: clamp(90px, 23vh, 128px);
+  }
+  .cut-screen .cut-card {
+    width: clamp(76px, 14vw, 135px);
+  }
+  .cut-route-stop {
+    top: 12%;
+    left: 5%;
+  }
+  .cut-screen[data-beat="ready"] .cut-caption {
+    bottom: 30%;
+  }
+}
+
+/* Touch feedback should not get stuck in the mouse hover pose. */
+@media (hover: none) and (pointer: coarse) {
+  .envelope:hover:not(:active) .envelope-face {
+    transform: none;
+  }
+  .action:hover:not(:active) {
+    box-shadow:
+      inset 0 0 0 2px #fff0be,
+      0 3px 0 #ae744eb0;
+  }
+}
+/* A film plate still fills the frame on WebViews without container units. */
+@supports not (width: 1cqh) {
+  .cut-screen[data-location="hutuo"] .cut-live {
+    width: max(100%, 145vh);
+    min-height: 0;
+    min-width: 100%;
+  }
+  @media (max-width: 700px) {
+    .cut-screen[data-location="hutuo"] .cut-live {
+      width: max(100%, 148vh);
+      width: max(100%, 148svh);
+    }
+  }
+}
+
+/* An optional invitation cue, never an orientation lock. */
+.rotate-hint {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 700px) and (pointer: coarse) {
+  .center .rotate-hint {
+    display: block;
+    max-width: 31ch;
+    margin: 0 auto 0.9rem;
+    color: var(--ink);
+    font: 600 0.84rem/1.4 var(--wwm-body);
+    text-wrap: balance;
+  }
+}

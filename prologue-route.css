@@ -1,0 +1,149 @@
+/* Regional journey: the border and card move on the player's timeline. */
+.cut-screen .cut-region-plate {
+  background-size: cover;
+  background-position: center 55%;
+}
+.cut-region-plate[data-place="city"] {
+  background-image: url("regions/kaifeng.webp");
+  background-position: center 63%;
+}
+.cut-region-plate[data-place="palace"] {
+  background-image: url("regions/palace.webp");
+  background-position: center 58%;
+}
+.cut-region-plate[data-place="hexi"] {
+  background-image: url("regions/hexi.webp");
+  background-position: center 59%;
+}
+.cut-region-plate[data-place="qinchuan"] {
+  background-image: url("regions/qinchuan.webp");
+  background-position: center 58%;
+}
+.cut-region-plate[data-place="hidden"] {
+  background-image: url("regions/hidden.webp");
+  background-position: center 61%;
+}
+.cut-region-plate[data-place="hutuo"] {
+  background-image: url("regions/hutuo.webp");
+  background-position: center 62%;
+}
+.cut-region-plate[data-place="homeward"] {
+  background-image: url("cut-qinghe-ferry.jpg");
+  background-position: center 61%;
+}
+.cut-screen[data-location="city"] [data-place="city"],
+.cut-screen[data-location="palace"] [data-place="palace"],
+.cut-screen[data-location="hexi"] [data-place="hexi"],
+.cut-screen[data-location="qinchuan"] [data-place="qinchuan"],
+.cut-screen[data-location="hidden"] [data-place="hidden"],
+.cut-screen[data-location="hutuo"] [data-place="hutuo"],
+.cut-screen[data-location="homeward"] [data-place="homeward"] {
+  opacity: 1;
+  z-index: -3;
+}
+.cut-screen[data-travel="true"] .cut-reeds,
+.cut-screen[data-travel="true"] .cut-leaf {
+  opacity: 0;
+}
+.cut-screen[data-travel="true"] .cut-bird {
+  filter: drop-shadow(1px 4px 2px #1b140c40);
+}
+.cut-screen[data-travel="true"] .cut-card {
+  box-shadow: 0 3px 7px #2d160c55;
+}
+.cut-route-stop {
+  position: absolute;
+  z-index: 5;
+  left: clamp(15px, 5.3vw, 76px);
+  top: clamp(31px, 11%, 91px);
+  pointer-events: none;
+  text-shadow: 0 2px 13px #100e0c;
+  padding: 0.3em 0.75em 0.35em 0.8em;
+  border-left: 2px solid #e4b373;
+  color: #fff2d5;
+  background: linear-gradient(90deg, #111511b0, transparent);
+  opacity: var(--route-label, 0);
+  max-width: 80%;
+}
+.cut-route-stop strong {
+  display: block;
+  font: 400 clamp(1.15rem, 3vw, 2.75rem)/1.12 var(--wwm-display);
+  letter-spacing: 0.064em;
+}
+.cut-route-stop span {
+  display: block;
+  font: 650 clamp(0.65rem, 1.35vw, 0.94rem)/1.4 var(--wwm-body);
+  color: #ffdfa4;
+  margin-top: 0.25em;
+}
+.cut-route-wind {
+  position: absolute;
+  inset: -10%;
+  z-index: 3;
+  pointer-events: none;
+  opacity: var(--route-wind, 0);
+  background: linear-gradient(
+    118deg,
+    transparent 10%,
+    #f7dfb525 31%,
+    #f8dfad57 45%,
+    #f7e9c32b 56%,
+    transparent 70%
+  );
+  transform: translateX(var(--route-swipe, 0%));
+  mix-blend-mode: screen;
+}
+.cut-screen[data-location="hidden"] .cut-haze {
+  background: radial-gradient(ellipse at 72% 18%, #bfefd266, transparent 58%);
+}
+.cut-screen[data-location="hutuo"] .cut-haze {
+  background: radial-gradient(ellipse at 72% 30%, #dbd3a877, transparent 62%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cut-route-wind {
+    display: none;
+  }
+}
+
+/* Keep all first-act plates in Qinghe; move the original animated reedbank
+   to Hutuo, where the official developer letter locates it. */
+.cut-screen .cut-path {
+  background-image: url("regions/qinghe-path.webp");
+  background-position: center 64%;
+}
+.cut-screen .cut-river {
+  background-image: url("cut-qinghe-ferry.jpg");
+  background-position: left bottom;
+}
+.cut-screen .cut-live {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  left: 0;
+  top: 0;
+  background-image: url("cut-qinghe-ferry.jpg");
+  background-size: cover;
+  background-position: left 82%;
+  transform: translate(var(--camera-x), var(--camera-y)) scale(var(--camera)) !important;
+}
+.cut-screen[data-location="hutuo"] .cut-live {
+  width: max(100%, calc(100cqh * 2.06349));
+  height: auto;
+  aspect-ratio: 520/252;
+  left: 50%;
+  top: 50%;
+  background-image: url("cut-reedbank-motion.webp");
+  background-size: 600% 400%;
+  background-position: var(--reel-x) var(--reel-y);
+  transform: translate(
+      calc(-50% + var(--camera-x)),
+      calc(-50% + var(--camera-y))
+    )
+    scale(var(--camera)) !important;
+  opacity: 1;
+  z-index: -3;
+}
+.cut-screen[data-location="hutuo"] .cut-region-plate[data-place="hutuo"] {
+  opacity: 1;
+  z-index: -4;
+}

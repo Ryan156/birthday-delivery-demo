@@ -1,0 +1,168 @@
+/* Official Chinese site type: FZJinLS-B-GB display and PingFang SC UI. */
+@font-face {
+  font-family: "WWM JinLi";
+  src: url("wwm-cn-headlines.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "WWM PingFang";
+  src: url("wwm-cn-body.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --wwm-display: "WWM JinLi", "WWM PingFang", serif;
+  --wwm-body: "WWM PingFang", "WWM JinLi", sans-serif;
+  font-family: var(--wwm-body);
+}
+body,
+.film,
+.opening-film,
+button {
+  font-family: var(--wwm-body);
+}
+h1,
+h2,
+.cn-heading,
+.seal,
+.satchel,
+.envelope-face b,
+.cut-card-text b,
+.cut-card-stamp {
+  font-family: var(--wwm-display);
+  font-weight: 400;
+}
+.brand b,
+.brand small,
+.eyebrow,
+.film .eyebrow,
+.chapter,
+.foot,
+.film-top,
+.opening-top > span,
+.cut-caption span,
+.cut-meter {
+  font-family: var(--wwm-body);
+}
+.cn-heading {
+  font-size: clamp(1.16rem, 3.7vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: 0.14em;
+  color: #93402c;
+  margin: 0.42rem 0 0;
+}
+.center h1 {
+  letter-spacing: -0.025em;
+  line-height: 1;
+  font-size: clamp(3.1rem, 6.45vw, 7.1rem);
+  margin: 0.14em 0 0.23em;
+}
+.center h1 em {
+  font-style: normal;
+  font-weight: 400;
+}
+.opening-title-cn {
+  display: block;
+  font-family: var(--wwm-display);
+  font-size: clamp(1.18rem, 3vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: 0.09em;
+  color: #f6d3a2;
+}
+.opening-title-en {
+  display: block;
+  font-family: var(--wwm-body);
+  font-size: clamp(0.61rem, 1.3vw, 0.9rem);
+  letter-spacing: 0.09em;
+  color: #e5c099;
+  margin-top: 3px;
+}
+.opening-top h2 {
+  line-height: 1;
+}
+.cut-caption p,
+.shot-copy {
+  font-family: var(--wwm-body);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.cut-caption p {
+  font-size: clamp(1rem, 2.35vw, 1.63rem);
+  line-height: 1.32;
+}
+.film h2 {
+  letter-spacing: -0.018em;
+  font-weight: 400;
+}
+.cut-card-text b {
+  font-style: normal;
+  font-weight: 400;
+}
+.cut-card-text small,
+.cut-card-text > span {
+  font-family: var(--wwm-body);
+}
+/* The official sect illustration already faces right; the original party goose faced left. */
+.cut-pose {
+  transform: scale(1, var(--squash));
+}
+.cut-pose .sect-goose,
+.film-goose .sect-goose {
+  filter: drop-shadow(0 3px 6px #21161488);
+}
+.cut-sleeper {
+  font-family: var(--wwm-display);
+}
+@media (max-width: 700px) {
+  .center h1 {
+    font-size: clamp(2.4rem, 9vw, 4.5rem);
+  }
+  .cn-heading {
+    margin: 0.35rem 0 0;
+  }
+}
+
+/* Type roles cover the whole invitation, player, and every letter state. */
+body,
+button,
+input,
+textarea,
+select,
+summary,
+figcaption,
+.story,
+.shot-copy p,
+.shot-media,
+.film-controls,
+.opening-controls {
+  font-family: var(--wwm-body);
+}
+.brand b,
+.opening-title-en,
+.cut-action button,
+.cut-card-text b,
+.film h2,
+.seal,
+.envelope-face b,
+.center h1 {
+  font-family: var(--wwm-display);
+}
+.center .dedication,
+.center .action,
+.gooseblock .speech,
+.shot-copy,
+.shot-copy p,
+.cut-caption p,
+.film .keepsake {
+  font-family: var(--wwm-body);
+}
+.shot-copy p,
+.center .dedication {
+  line-height: 1.65;
+}
+video::cue {
+  font-family: "WWM PingFang", "WWM JinLi", sans-serif;
+}

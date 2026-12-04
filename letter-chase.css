@@ -1,0 +1,688 @@
+/* An on-letter touch target, with the same coordinates as the illustrated envelope. */
+.cut-catch {
+  position: absolute;
+  z-index: 8;
+  left: var(--cx);
+  top: var(--cy);
+  width: clamp(58px, 18vw, 138px);
+  height: clamp(52px, 10vw, 88px);
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 1px solid #ffdfa0;
+  border-radius: 6px;
+  background: #fff0be10;
+  color: #fff2d4;
+  box-shadow:
+    0 0 0 4px #181b1966,
+    0 0 16px #ffd38a6e;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.cut-catch span {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: block;
+  white-space: nowrap;
+  padding: 6px 10px;
+  font: 700 0.84rem/1.25 var(--wwm-body);
+  letter-spacing: 0.035em;
+  background: #2b211a;
+  color: #fff2d4;
+  border: 1px solid #b98256;
+  border-radius: 3px;
+}
+.cut-catch[data-label-side="above"] span {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+.cut-catch:focus-visible {
+  outline: 2px solid #fff5d7;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .cut-catch:hover {
+    background: #fff0be30;
+  }
+}
+@media (max-height: 440px) and (pointer: coarse) {
+  .cut-catch span {
+    font-size: 0.76rem;
+    top: calc(100% + 3px);
+    padding-block: 4px;
+  }
+  .cut-catch[data-label-side="above"] span {
+    top: auto;
+    bottom: calc(100% + 3px);
+  }
+}
+
+.cut-catch[data-kind="wake"] {
+  left: var(--gx);
+  top: calc(var(--gy) - 12%);
+  width: clamp(64px, 17vw, 146px);
+  height: clamp(58px, 11vw, 104px);
+  border-radius: 50%;
+}
+.cut-screen[data-interaction="wake"] .cut-catch {
+  background: transparent;
+}
+.cut-screen[data-interaction="river"] .cut-catch {
+  border-color: #e5f6e7;
+  box-shadow:
+    0 0 0 3px #1d3d396b,
+    0 0 16px #bfded990;
+}
+.cut-screen[data-interaction="tree"] .cut-catch {
+  border-color: #fff1bc;
+  box-shadow:
+    0 0 0 4px #39271b73,
+    0 0 20px #ffe3a58c;
+}
+
+/* Kaifeng market: the foreground sticker performs in the shot, not in a popup. */
+.cut-market[hidden] {
+  display: none !important;
+}
+.cut-market {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--market-alpha, 0);
+}
+.cut-vendor {
+  position: absolute;
+  z-index: 1;
+  left: var(--vendor-x, 68%);
+  top: var(--vendor-y, 80%);
+  width: clamp(63px, min(18vw, 32cqh), 175px);
+  aspect-ratio: 315/285;
+  transform: translate(-50%, -85%) rotate(var(--vendor-r, 0deg))
+    scaleX(var(--vendor-face, 1));
+  transform-origin: 50% 86%;
+  filter: saturate(0.87) drop-shadow(2px 4px 3px #1d1a17b0);
+}
+.cut-vendor img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  object-fit: contain;
+}
+.cut-vendor img:last-child {
+  visibility: hidden;
+}
+.cut-vendor[data-mood="angry"] img:first-child {
+  visibility: hidden;
+}
+.cut-vendor[data-mood="angry"] img:last-child {
+  visibility: visible;
+}
+.cut-bun-stall {
+  width: clamp(78px, min(22vw, 38cqh), 215px);
+  height: auto;
+  position: absolute;
+  z-index: 2;
+  left: 69%;
+  top: 82%;
+  transform: translate(-50%, -72%) rotate(var(--stall-r, 0deg));
+  transform-origin: center 70%;
+  filter: drop-shadow(1px 4px 4px #2b1e16b0);
+}
+.cut-market-bun {
+  position: absolute;
+  z-index: 3;
+  top: 77%;
+  left: 65.5%;
+  width: clamp(8px, 1.7vw, 18px);
+  aspect-ratio: 1.12;
+  border-radius: 52% 58% 39% 42%;
+  border: 1px solid #86664d;
+  background: radial-gradient(
+    ellipse at 39% 28%,
+    #fff0c5 0,
+    #e7c999 52%,
+    #b47b46 100%
+  );
+  transform: translate(
+      calc(var(--bun-roll, 0) * var(--bun-away, 14cqw)),
+      calc(
+        var(--bun-roll, 0) * var(--bun-drop, 8cqh) - var(--bun-hop, 0) *
+          var(--bun-high, 14cqh)
+      )
+    )
+    rotate(calc(var(--bun-roll, 0) * var(--bun-spin, 180deg)));
+}
+.cut-market-bun:nth-of-type(2) {
+  left: 68.3%;
+  top: 76.6%;
+  --bun-away: 7cqw;
+  --bun-drop: 12cqh;
+  --bun-high: 19cqh;
+  --bun-spin: 130deg;
+}
+.cut-market-bun:nth-of-type(3) {
+  left: 70.4%;
+  top: 77.1%;
+  --bun-away: 18cqw;
+  --bun-drop: 6cqh;
+  --bun-high: 16cqh;
+  --bun-spin: 290deg;
+}
+.cut-market-thump {
+  position: absolute;
+  z-index: 3;
+  left: 64%;
+  top: 70%;
+  width: clamp(21px, 5vw, 56px);
+  aspect-ratio: 1;
+  clip-path: polygon(
+    0 38%,
+    38% 33%,
+    51% 0,
+    63% 31%,
+    98% 25%,
+    79% 53%,
+    100% 73%,
+    64% 71%,
+    51% 100%,
+    39% 68%,
+    3% 82%,
+    24% 56%
+  );
+  background: #ffe4ae;
+  opacity: var(--market-thump, 0);
+  transform: scale(calc(0.55 + var(--market-thump, 0) * 0.55));
+  pointer-events: none;
+}
+
+/* The courtyard and the bubble spell are timed with the existing chase. */
+.cut-lookout[hidden],
+.cut-bubble-stage[hidden] {
+  display: none !important;
+}
+.cut-lookout {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--lookout-alpha, 0);
+}
+.cut-lookout-post {
+  position: absolute;
+  left: 41%;
+  top: 77.7%;
+  transform: translate(-50%, -42%);
+  width: clamp(28px, 10cqw, 92px);
+  height: clamp(9px, 3.8cqh, 33px);
+  background: linear-gradient(#a69c86 0 18%, #645d50 21% 80%, #3d382e 81%);
+  clip-path: polygon(10% 0, 90% 0, 97% 22%, 91% 96%, 9% 96%, 3% 22%);
+  box-shadow: 0 4px 4px #20190ea0;
+}
+.cut-watchman {
+  position: absolute;
+  left: var(--watchman-x, 76%);
+  top: 79%;
+  width: clamp(58px, min(17cqw, 33cqh), 156px);
+  aspect-ratio: 292/234;
+  transform: translate(-50%, -89%) rotate(var(--watchman-r, 0deg))
+    scaleX(var(--watchman-face, -1));
+  transform-origin: 50% 86%;
+}
+.cut-watchman img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  filter: saturate(0.69) drop-shadow(2px 5px 3px #241c1bb7);
+}
+.cut-watchman-lantern {
+  position: absolute;
+  left: 88%;
+  top: 74%;
+  width: 21%;
+  height: 28%;
+  border-radius: 46%;
+  border: 2px solid #75422c;
+  background: radial-gradient(#fff0af, #dfa35f 64%, #a05237);
+  box-shadow: 0 0 10px #ffc76a81;
+}
+.cut-lookout-beam {
+  /* The tip sits between the eyes in the 292 × 234 sprite, not on the scene. */
+  position: absolute;
+  left: 82.2%;
+  top: 45.7%;
+  width: clamp(85px, 30cqw, 315px);
+  height: clamp(29px, 18cqh, 151px);
+  transform-origin: 0 50%;
+  transform: translateY(-50%) rotate(var(--beam-r, 0deg));
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  background: linear-gradient(
+    90deg,
+    #ffe1a579,
+    #ffe1a52b 54%,
+    transparent 100%
+  );
+}
+.cut-bird .cut-pose {
+  filter: grayscale(calc(var(--statue-tone, 0) * 0.8))
+    brightness(calc(1 - var(--statue-tone, 0) * 0.12))
+    drop-shadow(1px 6px 3px #17180f70);
+}
+.cut-bubble-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.cut-bubble-main {
+  position: absolute;
+  left: var(--bubble-x, 0%);
+  top: var(--bubble-y, 100%);
+  width: clamp(95px, min(28cqw, 45cqh), 255px);
+  aspect-ratio: 1;
+  opacity: var(--bubble-shell, 0);
+  transform: translate(-50%, -50%) scale(var(--bubble-grow, 1));
+  border-radius: 50%;
+  border: 1px solid #efeffaab;
+  background:
+    radial-gradient(ellipse at 30% 17%, #fcf4ffad 0, transparent 16%),
+    radial-gradient(ellipse at 63% 87%, #d0abd570, transparent 34%),
+    radial-gradient(
+      ellipse at 50% 48%,
+      transparent 47%,
+      #abdcef2b 64%,
+      #d4eaf7a8 99%
+    );
+  box-shadow:
+    inset 0 0 12px #cae7f69a,
+    0 0 6px #c3e0ec63;
+}
+.cut-bubble-small {
+  position: absolute;
+  left: calc(var(--bubble-x) - 10%);
+  top: calc(var(--bubble-y) + 9%);
+  width: clamp(13px, 4cqw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 32% 20%, #fef0ff9e, transparent 40%), #cbddf440;
+  border: 1px solid #cfe7f9aa;
+  opacity: calc(var(--bubble-shell, 0) * 0.63);
+}
+.cut-bubble-small:nth-of-type(3) {
+  left: calc(var(--bubble-x) + 12%);
+  top: calc(var(--bubble-y) - 18%);
+  width: clamp(8px, 2cqw, 21px);
+}
+.cut-bubble-burst {
+  position: absolute;
+  left: var(--bubble-pop-x, 52%);
+  top: var(--bubble-pop-y, 39%);
+  width: clamp(92px, 24cqw, 235px);
+  aspect-ratio: 1;
+  opacity: var(--bubble-pop, 0);
+  transform: translate(-50%, -50%) scale(calc(1.4 - var(--bubble-pop, 0) * 0.5));
+}
+.cut-bubble-burst i {
+  position: absolute;
+  left: 12%;
+  top: 29%;
+  width: 5%;
+  height: 7%;
+  border-radius: 80% 20%;
+  background: #e3f6ff;
+  transform: rotate(-30deg);
+}
+.cut-bubble-burst i:nth-child(2) {
+  left: 42%;
+  top: 4%;
+  transform: rotate(-65deg);
+}
+.cut-bubble-burst i:nth-child(3) {
+  left: 74%;
+  top: 20%;
+  transform: rotate(29deg);
+}
+.cut-bubble-burst i:nth-child(4) {
+  left: 88%;
+  top: 57%;
+  transform: rotate(54deg);
+}
+.cut-bubble-burst i:nth-child(5) {
+  left: 65%;
+  top: 83%;
+  transform: rotate(45deg);
+}
+.cut-bubble-burst i:nth-child(6) {
+  left: 14%;
+  top: 74%;
+  transform: rotate(12deg);
+}
+
+/* Use the sticker box itself, not a percentage of the scene, as the shell's anchor. */
+.cut-bird .cut-bubble-captured {
+  left: 50%;
+  top: 54%;
+  width: 142%;
+  opacity: var(--bubble-hold, 0);
+  z-index: 2;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--gr, 0deg)));
+  pointer-events: none;
+}
+/* Size inscriptions against the paper. The final zoom scales the text and border together. */
+.cut-screen .cut-card {
+  container-type: inline-size;
+}
+.cut-screen .cut-card-text {
+  inset: 12% 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.15cqw;
+  line-height: 1;
+  text-align: center;
+  white-space: nowrap;
+}
+.cut-screen .cut-card-text small {
+  font-size: 7.2cqw;
+  line-height: 1;
+  letter-spacing: 0.19em;
+}
+.cut-screen .cut-card-text b {
+  font-size: 22cqw;
+  line-height: 0.98;
+}
+.cut-screen .cut-card-text > span {
+  font-size: 8.6cqw;
+  line-height: 1.08;
+  margin-top: 0;
+}
+.cut-screen:is([data-beat="reveal"], [data-beat="ready"]) .cut-card-stamp {
+  font-size: 8.2cqw;
+  line-height: 1;
+  right: 8.5%;
+  bottom: 8.5%;
+  padding: 0;
+}
+
+/* Mystic Arts props, keyed to the chase rather than separate looping effects. */
+.cut-mystic[hidden] {
+  display: none !important;
+}
+.cut-mystic {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--mystic-a, 0);
+}
+.cut-toad-scene {
+  z-index: 2;
+}
+.cut-mystic-toad,
+.cut-mystic-fish {
+  position: absolute;
+  left: var(--crit-x);
+  top: var(--crit-y);
+  height: auto;
+  transform: translate(-50%, -79%) rotate(var(--crit-r));
+  transform-origin: 50% 79%;
+  filter: drop-shadow(0 3px 2px #201b18a0);
+}
+.cut-mystic-toad {
+  width: clamp(40px, min(10cqw, 15cqh), 110px);
+}
+.cut-toad-puddle {
+  position: absolute;
+  left: 25%;
+  top: 79%;
+  width: clamp(68px, min(21cqw, 31cqh), 194px);
+  height: clamp(8px, 3.1cqh, 22px);
+  transform: translate(-50%, -30%);
+  border-radius: 47% 44% 51% 39%;
+  border-top: 1px solid #f5d8a755;
+  background: radial-gradient(
+    ellipse at 40% 36%,
+    #9b886a,
+    #514540 71%,
+    #31282ccc
+  );
+  box-shadow: 0 3px 4px #2a201746;
+}
+.cut-mystic-splatter {
+  position: absolute;
+  left: 25%;
+  top: 80%;
+  width: clamp(76px, min(22cqw, 32cqh), 190px);
+  transform: translate(-50%, -77%) scale(var(--mystic-grow, 0.64));
+  transform-origin: 50% 78%;
+  opacity: var(--mystic-hit, 0);
+}
+.cut-taichi-ring {
+  position: absolute;
+  left: 57%;
+  top: 76%;
+  width: clamp(86px, min(27cqw, 43cqh), 280px);
+  opacity: var(--ring-a, 0);
+  transform: translate(-50%, -50%) scale(var(--ring-s, 1));
+}
+.cut-mystic-fish {
+  width: clamp(48px, min(11cqw, 18cqh), 130px);
+  opacity: var(--fish-a, 0);
+}
+.cut-fish-flick {
+  position: absolute;
+  left: 67%;
+  top: 53%;
+  width: clamp(27px, 6cqw, 72px);
+  transform: translate(-50%, -55%);
+  opacity: var(--mystic-hit, 0);
+}
+
+/* Two stage actors, not a chat overlay. Their poses follow the story clock. */
+.cut-velvet[hidden] {
+  display: none !important;
+}
+.cut-velvet {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--velvet-a, 0);
+}
+.cut-velvet-bird {
+  position: absolute;
+  top: 65%;
+  height: clamp(42px, min(11cqw, 17cqh), 105px);
+  width: clamp(47px, min(15cqw, 20cqh), 136px);
+  transform: translate(-50%, -100%);
+}
+.cut-velvet-left {
+  left: 43%;
+  --actor-face: -1;
+  --actor-r: var(--velvet-left-r, 0deg);
+  --actor-hop: var(--velvet-left-y, 0px);
+  --actor-s: var(--velvet-left-s, 1);
+}
+.cut-velvet-right {
+  left: 61%;
+  --actor-face: 1;
+  --actor-r: var(--velvet-right-r, 0deg);
+  --actor-hop: var(--velvet-right-y, 0px);
+  --actor-s: var(--velvet-right-s, 1);
+}
+.cut-velvet-shadow {
+  position: absolute;
+  bottom: -3%;
+  left: 16%;
+  width: 68%;
+  height: 11%;
+  border-radius: 50%;
+  background: #29211a72;
+  filter: blur(2px);
+}
+.cut-velvet-pose {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 94%;
+  transform: translateY(var(--actor-hop)) rotate(var(--actor-r))
+    scale(var(--actor-face), var(--actor-s));
+  filter: saturate(0.84) drop-shadow(0 2px 2px #231c1d8c);
+}
+.cut-velvet-pose img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+.cut-velvet-pose .cut-velvet-heart,
+.cut-velvet[data-topic="velvet"][data-line="3"] .cut-velvet-idle {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="velvet"][data-line="3"]
+  .cut-velvet-pose
+  .cut-velvet-heart {
+  visibility: visible;
+}
+.cut-velvet-talk {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  width: max-content;
+  max-width: min(51cqw, 228px);
+  transform: translate(-50%, var(--velvet-rise, 0px));
+  padding: 5px 9px 6px;
+  border: 1px solid #b99480;
+  border-radius: 5px;
+  background: #fff0dd;
+  color: #4c2933;
+  box-shadow: 0 3px 9px #3b2625a0;
+  text-align: center;
+  font-family: var(--wwm-body);
+  line-height: 1.25;
+  opacity: var(--velvet-line, 0);
+  visibility: hidden;
+}
+.cut-velvet-talk::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  background: #fff0dd;
+  border-right: 1px solid #b99480;
+  border-bottom: 1px solid #b99480;
+}
+.cut-velvet-talk span {
+  display: block;
+  color: #754053;
+  font-size: 0.63rem;
+  font-weight: 700;
+}
+.cut-velvet-talk b {
+  display: block;
+  margin-top: 2px;
+  font-size: clamp(0.83rem, 2cqw, 1.02rem);
+  font-weight: 700;
+}
+.cut-velvet[data-line="1"] .cut-velvet-ask,
+.cut-velvet[data-line="2"] .cut-velvet-answer,
+.cut-velvet[data-line="3"] .cut-velvet-punch {
+  visibility: visible;
+}
+@media (max-width: 700px) {
+  .cut-velvet-left {
+    left: 41%;
+  }
+  .cut-velvet-right {
+    left: 64%;
+  }
+}
+
+/* Different Yanji poses distinguish the Hexi pair from the Qinghe flirts. */
+.cut-velvet-pose .cut-gvg-pose {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="gvg"] .cut-velvet-pose .cut-gvg-pose {
+  visibility: visible;
+}
+.cut-velvet[data-topic="gvg"] :is(.cut-velvet-idle, .cut-velvet-flirt-pose) {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="gvg"] .cut-velvet-bird {
+  top: 69%;
+}
+.cut-velvet[data-topic="gvg"] .cut-velvet-talk {
+  border-color: #a9a696;
+  background: #f5f0d9;
+  color: #353a32;
+}
+.cut-velvet[data-topic="gvg"] .cut-velvet-talk::after {
+  border-color: #a9a696;
+  background: #f5f0d9;
+}
+.cut-velvet[data-topic="gvg"] .cut-velvet-talk span {
+  color: #4d5a51;
+}
+
+/* A third pair in the mountain mist. Keep the other two casts untouched. */
+.cut-velvet-pose .cut-pearl-pose {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="pearls"] .cut-velvet-pose .cut-pearl-pose {
+  visibility: visible;
+}
+.cut-velvet[data-topic="pearls"] :is(.cut-velvet-idle, .cut-velvet-flirt-pose) {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="pearls"] .cut-velvet-bird {
+  top: 68%;
+}
+.cut-velvet[data-topic="pearls"] .cut-velvet-talk {
+  max-width: min(54cqw, 245px);
+  background: #f2f1e2;
+  color: #303f36;
+  border-color: #88a496;
+}
+.cut-velvet[data-topic="pearls"] .cut-velvet-talk::after {
+  background: #f2f1e2;
+  border-color: #88a496;
+}
+.cut-velvet[data-topic="pearls"] .cut-velvet-talk span {
+  color: #3e6354;
+}
+.cut-velvet[data-line="4"] .cut-velvet-counter {
+  visibility: visible;
+}
+
+/* Qinchuan guild drama plays out behind the letter chase. */
+.cut-velvet-pose .cut-guild-pose {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="divorce"] .cut-velvet-pose .cut-guild-pose {
+  visibility: visible;
+}
+.cut-velvet[data-topic="divorce"]
+  :is(.cut-velvet-idle, .cut-velvet-flirt-pose) {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="divorce"] .cut-velvet-bird {
+  top: 66%;
+}
+.cut-velvet[data-topic="divorce"] .cut-velvet-left {
+  left: 27%;
+}
+.cut-velvet[data-topic="divorce"] .cut-velvet-right {
+  left: 46%;
+}
+.cut-velvet[data-topic="divorce"] .cut-velvet-talk {
+  max-width: min(48cqw, 228px);
+}
