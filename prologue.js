@@ -44,11 +44,9 @@
   return readingClock[readingClock.length-1][to];
  }
  const viewTime=t=>mapTime(t,0), storyTime=t=>mapTime(t,1);
- const detourIn=viewTime(HANGZHOU_AT),detourOut=viewTime(afterDetour(HANGZHOU_AT));
+ // One forward-only score covers the full chase, including the detour.
  function syncScore(t,playing){
-  const viewed=viewTime(t),onDetour=viewed>=detourIn&&viewed<detourOut;
-  const scoreTime=onDetour?detourIn:viewed>=detourOut?viewed-(detourOut-detourIn):viewed;
-  window.BIRTHDAY_SCORE?.sync(scoreTime,playing,onDetour);
+  window.BIRTHDAY_SCORE?.sync(viewTime(t),playing);
  }
  const regionalReels={"grove":"grove","path":"path","ferry":"ferry","river":"water","live":"water","city":"kaifeng","palace":"palace","hexi":"hexi","qinchuan":"qinchuan","hidden":"hidden-mist","hangzhou":"hangzhou","weiyang":"weiyang","qingzhou":"qingzhou","homeward":"homeward","wish":"love-tree"};
  const warmed = new Set();

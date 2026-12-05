@@ -4,15 +4,15 @@
  const ambient=$('qinghe-score'), journey=$('journey-score'), toggle=$('score-toggle'), friend=$('shot-media');
  if(!ambient||!journey||!toggle)return;
 
- let wants=true, friendSpeaking=false, mode='ambient', running=false, target=0, interlude=false;
+ let wants=true, friendSpeaking=false, mode='ambient', running=false, target=0;
  const Context=window.AudioContext||window.webkitAudioContext;
  // The hosted preview returns whole files rather than byte ranges. Decode
  // those files like the honks, but keep native audio for local file previews.
  const useWeb=/^https?:$/.test(location.protocol)&&Context&&typeof fetch==='function';
  const tracks=[ambient,journey];
  const web=new Map(), nativeFailed=new Set(), nativePending=new Set(), nativeBlocked=new Set();
- let ctx=null, contextFailed=false, voice=null, ambientOffset=0, journeyEnded=false;
- const filmGain=t=>.55-.30*Math.min(1,Math.max(0,(t-163-40.900)/13));
+ let ctx=null, contextFailed=false, voice=null, ambientOffset=0, journeyOffset=0, journeyEnded=false;
+ const filmGain=t=>.55-.30*Math.min(1,Math.max(0,(t-257)/18));
  const volumeFor=track=>track===journey?filmGain(target):mode==='letters'?.27:.39;
  ambient.volume=.39;journey.volume=.55;
 
@@ -49,7 +49,9 @@
  function stopWeb(fade=.055){
   if(!voice)return;
   const v=voice;voice=null;
-  if(v.track===ambient)ambientOffset=(v.offset+Math.max(0,ctx.currentTime-v.started))%v.duration;
+  const position=v.offset+Math.max(0,ctx.currentTime-v.started);
+  if(v.track===ambient)ambientOffset=position%v.duration;
+  else journeyOffset=Math.min(position,v.duration);
   const when=ctx.currentTime;
   try{
    v.gain.gain.cancelScheduledValues(when);
@@ -59,7 +61,7 @@
  }
  function startWeb(track,b){
   const loop=track===ambient;
-  const desired=loop?ambientOffset:Math.min(target,Math.max(0,b.duration-.02));
+  const desired=loop?ambientOffset:Math.min(journeyOffset,Math.max(0,b.duration-.02));
   // The story can render slower than real time on a busy phone. Do not
   // restart audible music on render drift; real stops and cue changes do re-sync.
   if(voice?.track===track){
@@ -91,9 +93,6 @@
   track.volume=volumeFor(track);
   if(nativeFailed.has(track)||nativePending.has(track)||nativeBlocked.has(track))return;
   if(!track.paused||track===journey&&track.ended)return;
-  if(track===journey&&track.readyState>=1&&Math.abs(track.currentTime-target)>.10){
-   try{track.currentTime=Math.min(target,Number.isFinite(track.duration)?track.duration:target);}catch{}
-  }
   try{
    const p=track.play();
    if(p&&typeof p.then==='function'){
@@ -107,7 +106,7 @@
   }catch{nativeBlocked.add(track);}
  }
  function apply(){
-  const track=mode==='film'&&!interlude?journey:ambient;
+  const track=mode==='film'?journey:ambient;
   if(!wants||document.hidden||friendSpeaking||(mode==='film'&&!running)){
    stopWeb(friendSpeaking?.30:.055);tracks.forEach(pauseNative);return;
   }
@@ -150,11 +149,11 @@
  }
  window.BIRTHDAY_SCORE=Object.freeze({
   enter(){
-   mode='film';running=false;interlude=false;target=0;journeyEnded=false;nativeBlocked.clear();
+   stopWeb(.22);mode='film';running=false;target=0;journeyOffset=0;journeyEnded=false;nativeBlocked.clear();
    try{journey.currentTime=0;}catch{}
    if(wants)unlock();apply();
   },
-  sync(t,playing,onDetour=false){if(mode!=='film')return;target=t;running=playing;interlude=onDetour;apply();},
+  sync(t,playing){if(mode!=='film')return;target=t;running=playing;apply();},
   leave(reading=false){mode=reading?'letters':'ambient';running=false;apply();}
  });
  paint();apply();
