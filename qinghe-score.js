@@ -4,7 +4,7 @@
  const ambient=$('qinghe-score'), journey=$('journey-score'), toggle=$('score-toggle'), friend=$('shot-media');
  if(!ambient||!journey||!toggle)return;
 
- let wants=true, friendSpeaking=false, mode='ambient', running=false, target=0;
+ let wants=true, friendSpeaking=false, mode='ambient', running=false, target=0, interlude=false;
  const Context=window.AudioContext||window.webkitAudioContext;
  // The hosted preview returns whole files rather than byte ranges. Decode
  // those files like the honks, but keep native audio for local file previews.
@@ -106,7 +106,7 @@
   }catch{nativeBlocked.add(track);}
  }
  function apply(){
-  const track=mode==='film'?journey:ambient;
+  const track=mode==='film'&&!interlude?journey:ambient;
   if(!wants||document.hidden||friendSpeaking||(mode==='film'&&!running)){
    stopWeb();tracks.forEach(pauseNative);return;
   }
@@ -149,11 +149,11 @@
  }
  window.BIRTHDAY_SCORE=Object.freeze({
   enter(){
-   mode='film';running=false;target=0;nativeBlocked.clear();
+   mode='film';running=false;interlude=false;target=0;nativeBlocked.clear();
    try{journey.currentTime=0;}catch{}
    if(wants)unlock();apply();
   },
-  sync(t,playing){if(mode!=='film')return;target=t;running=playing;apply();},
+  sync(t,playing,onDetour=false){if(mode!=='film')return;target=t;running=playing;interlude=onDetour;apply();},
   leave(reading=false){mode=reading?'letters':'ambient';running=false;apply();}
  });
  paint();apply();

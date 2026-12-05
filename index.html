@@ -10,7 +10,6 @@
       name="description"
       content="A birthday dispatch from the jianghu, just for Mira."
     />
-    <meta name="robots" content="noindex,nofollow" />
     <title>A Birthday Delivery | Public Test</title>
     <link rel="stylesheet" href="anniversary.css?v=3" />
     <link rel="stylesheet" href="dispatch.css" />
@@ -20,16 +19,16 @@
     <link rel="stylesheet" href="prologue.css" />
     <link rel="stylesheet" href="prologue-extended.css" />
     <link rel="stylesheet" href="goose-cinematic.css" />
-    <link rel="stylesheet" href="prologue-route.css" />
+    <link rel="stylesheet" href="prologue-route.css?v=5" />
     <link rel="stylesheet" href="prologue-finish.css" />
     <link rel="stylesheet" href="cn-typography.css" />
     <link rel="stylesheet" href="goose-performance.css" />
     <link rel="stylesheet" href="iphone-layout.css" />
-    <link rel="stylesheet" href="letter-chase.css?v=14" />
-    <link rel="stylesheet" href="regional-motion.css?v=2" />
+    <link rel="stylesheet" href="letter-chase.css?v=17" />
+    <link rel="stylesheet" href="regional-motion.css?v=4" />
     <link rel="preload" as="image" href="cut-qinghe-grove.jpg" />
-    <script defer src="qinghe-score.js?v=3"></script>
-    <script defer src="prologue.js?v=17"></script>
+    <script defer src="qinghe-score.js?v=4"></script>
+    <script defer src="prologue.js?v=24"></script>
     <script defer src="dispatch.js"></script>
   </head>
   <body data-scene="river">
@@ -160,6 +159,7 @@
           <div class="cut-back cut-region-plate" data-place="qinchuan"></div>
           <div class="cut-back cut-region-plate" data-place="hidden"></div>
           <div class="cut-back cut-region-plate" data-place="hutuo"></div>
+          <div class="cut-back cut-region-plate" data-place="hangzhou"></div>
           <div class="cut-back cut-region-plate" data-place="homeward"></div>
           <div class="cut-route-wind" aria-hidden="true"></div>
           <div class="cut-air" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -438,6 +438,13 @@
               <i class="cut-velvet-shadow"></i>
               <div class="cut-velvet-pose">
                 <img
+                  class="cut-anniversary-pose"
+                  src="regions/yanji-anniversary-plea.webp"
+                  alt=""
+                  draggable="false"
+                />
+                <img class="cut-luck-pose" src="regions/yanji-gvg-salute.webp" alt="" draggable="false" />
+                <img
                   class="cut-velvet-idle"
                   src="regions/yanji-coy.webp"
                   width="186"
@@ -478,11 +485,11 @@
                   draggable="false"
                 />
               </div>
-              <div class="cut-velvet-talk cut-velvet-ask">
+              <div class="cut-velvet-talk cut-velvet-ask" hidden>
                 <span id="cut-bird-chat-channel-1"></span
                 ><b id="cut-bird-chat-line-1"></b>
               </div>
-              <div class="cut-velvet-talk cut-velvet-punch">
+              <div class="cut-velvet-talk cut-velvet-punch" hidden>
                 <span id="cut-bird-chat-channel-3"></span
                 ><b id="cut-bird-chat-line-3"></b>
               </div>
@@ -490,6 +497,14 @@
             <div class="cut-velvet-bird cut-velvet-right" aria-hidden="true">
               <i class="cut-velvet-shadow"></i>
               <div class="cut-velvet-pose">
+                <img
+                  class="cut-anniversary-pose"
+                  src="regions/yanji-anniversary-prayer.webp"
+                  alt=""
+                  draggable="false"
+                />
+                <img class="cut-luck-pose cut-luck-sulk" src="regions/yanji-gvg-tears.webp" alt="" draggable="false" />
+                <img class="cut-luck-pose cut-luck-collapse" src="regions/yanji-luck-collapse.webp" alt="" draggable="false" />
                 <img
                   class="cut-velvet-flirt-pose"
                   src="regions/yanji-wink.webp"
@@ -523,18 +538,44 @@
                   draggable="false"
                 />
               </div>
-              <div class="cut-velvet-talk cut-velvet-answer">
+              <div class="cut-velvet-talk cut-velvet-answer" hidden>
                 <span id="cut-bird-chat-channel-2"></span
                 ><b id="cut-bird-chat-line-2"></b>
               </div>
-              <div class="cut-velvet-talk cut-velvet-counter">
+              <div class="cut-velvet-talk cut-velvet-counter" hidden>
                 <span id="cut-bird-chat-channel-4"></span
                 ><b id="cut-bird-chat-line-4"></b>
               </div>
             </div>
           </div>
+          <div class="cut-lake-chat" id="cut-lake-chat" hidden role="img" aria-label="Two blue birds talk Arena ping in a moored boat.">
+            <div class="cut-lake-boat" aria-hidden="true">
+              <span class="cut-lake-ripple"></span>
+              <div class="cut-lake-guest cut-lake-guest-left">
+                <img class="cut-lake-actor cut-lake-calm" src="regions/yanji-coy.webp" alt="" draggable="false" />
+                <img class="cut-lake-actor cut-lake-deflect" src="regions/yanji-gvg-salute.webp" alt="" draggable="false" />
+              </div>
+              <div class="cut-lake-guest cut-lake-guest-right">
+                <img class="cut-lake-actor" src="regions/yanji-guild-officer.webp" alt="" draggable="false" />
+              </div>
+              <img class="cut-lake-hull" src="regions/west-lake-rowboat.webp" width="352" height="52" alt="" draggable="false" />
+            </div>
+            <div class="cut-lake-dialogue" aria-hidden="true">
+              <div class="cut-lake-words cut-lake-left" hidden><span>Arena</span><b>I hit Deflect.</b></div>
+              <div class="cut-lake-words cut-lake-right" hidden><span>Arena</span><b>Try pressing it earlier.</b></div>
+              <div class="cut-lake-words cut-lake-left" hidden><span>Arena</span><b>I did. In the CN beta.</b></div>
+              <div class="cut-lake-words cut-lake-right" hidden><span>Arena</span><b>Oh. There it is.</b></div>
+            </div>
+          </div>
           <div class="cut-bird" id="cut-bird" aria-hidden="true">
             <span class="cut-shadow"></span>
+            <img class="cut-rowboat" src="regions/west-lake-rowboat.webp" width="352" height="52" alt="" draggable="false" />
+            <svg class="cut-row-oar" viewBox="0 0 26 110" aria-hidden="true">
+              <path d="M13 7v72" fill="none" stroke="#2f2119" stroke-width="6" stroke-linecap="round"/>
+              <path d="M13 8v73" fill="none" stroke="#b08b5c" stroke-width="3" stroke-linecap="round"/>
+              <path d="M11 75Q12 72 15 75L21 101Q21 107 14 108Q6 107 6 101Z" fill="#825b3a" stroke="#37251c" stroke-width="2"/>
+              <path d="M12 80L10 100" fill="none" stroke="#be9465" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
             <i
               class="cut-bubble-main cut-bubble-captured"
               aria-hidden="true"
@@ -804,10 +845,10 @@
             <progress
               id="cut-progress"
               aria-label="Prologue progress"
-              max="190"
+              max="200"
               value="0"
             ></progress
-            ><span id="cut-time" aria-label="Elapsed time">0:00 / 3:10</span>
+            ><span id="cut-time" aria-label="Elapsed time">0:00 / 3:20</span>
           </div>
           <button type="button" id="cut-skip">Skip to wishes</button>
         </footer>

@@ -27,6 +27,10 @@
   background-image: url("regions/hutuo.webp");
   background-position: center 62%;
 }
+.cut-region-plate[data-place="hangzhou"] {
+  background-image: url("regions/hangzhou.webp?v=2");
+  background-position: center;
+}
 .cut-region-plate[data-place="homeward"] {
   background-image: url("cut-qinghe-ferry.jpg");
   background-position: center 61%;
@@ -37,6 +41,7 @@
 .cut-screen[data-location="qinchuan"] [data-place="qinchuan"],
 .cut-screen[data-location="hidden"] [data-place="hidden"],
 .cut-screen[data-location="hutuo"] [data-place="hutuo"],
+.cut-screen[data-location="hangzhou"] [data-place="hangzhou"],
 .cut-screen[data-location="homeward"] [data-place="homeward"] {
   opacity: 1;
   z-index: -3;
@@ -146,4 +151,85 @@
 .cut-screen[data-location="hutuo"] .cut-region-plate[data-place="hutuo"] {
   opacity: 1;
   z-index: -4;
+}
+
+/* Official hull cut from the CN West Lake boating footage. */
+.cut-rowboat, .cut-row-oar {display:none;position:absolute;pointer-events:none}
+.cut-screen[data-location=hangzhou] .cut-shadow {display:none}
+.cut-screen[data-location=hangzhou] .cut-pose {
+  clip-path: inset(-50% -50% 13% -50%);
+}
+.cut-screen[data-location=hangzhou] .cut-rowboat {
+  display:block;z-index:3;
+  left:50%;top:84%;width:152%;max-width:none;height:auto;
+  transform:translateX(-50%);
+  filter:drop-shadow(0 2px 2px #12212e98);
+}
+.cut-screen[data-location=hangzhou] .cut-row-oar {
+  display:block;z-index:4;
+  left:56%;top:71%;width:12%;height:48%;
+  transform-origin:50% 12%;
+  transform:rotate(var(--row-oar,15deg)) translateY(var(--row-dip,0px));
+  filter:drop-shadow(.5px 1px 1px #39272570);
+}
+
+/* A moored West Lake ferry: no rowing or travel, only a shared waterline bob. */
+.cut-lake-chat[hidden], .cut-lake-words[hidden] { display:none !important; }
+.cut-lake-chat { display:contents; }
+.cut-lake-boat, .cut-lake-dialogue {
+  position:absolute; left:66%; top:63%;
+  width:clamp(92px, min(23cqw, 33cqh), 217px);
+  height:clamp(39px, min(10cqw, 15cqh), 94px);
+  transform:translate(-50%, calc(-100% + var(--lake-bob,0px))) rotate(var(--lake-rock,0deg));
+  transform-origin:50% 94%;
+  pointer-events:none; opacity:var(--lake-chat-in,0);
+}
+.cut-lake-boat { z-index:1; }
+/* Keep the dialogue legible even as the letter crosses the speakers. */
+.cut-lake-dialogue { z-index:4; }
+.cut-lake-hull {
+  position:absolute; z-index:2; left:0; width:100%; height:auto; bottom:-12%;
+  filter:brightness(.91) saturate(.85) drop-shadow(0 2px 2px #15233080);
+}
+.cut-lake-ripple {
+  position:absolute; left:8%; bottom:-14%; width:84%; height:13%;
+  border-radius:50%; background:#d9e8d448; filter:blur(3px);
+}
+.cut-lake-guest { position:absolute; top:0; bottom:6%; width:43%; }
+.cut-lake-guest-left { left:11%; }
+.cut-lake-guest-right { right:10%; }
+.cut-lake-actor {
+  position:absolute; width:100%; height:100%; object-fit:contain; object-position:50% 100%;
+  transform-origin:50% 90%;
+  filter:saturate(.86) drop-shadow(0 2px 2px #14203480);
+}
+.cut-lake-guest-left .cut-lake-actor {
+  transform:translateY(var(--lake-left-y,0px)) rotate(var(--lake-left-r,0deg)) scaleX(-1);
+}
+.cut-lake-guest-right .cut-lake-actor {
+  transform:translateY(var(--lake-right-y,0px)) rotate(var(--lake-right-r,0deg));
+}
+.cut-lake-deflect, .cut-lake-chat:is([data-phase="lag"],[data-phase="catch-up"]) .cut-lake-calm {
+  visibility:hidden;
+}
+.cut-lake-chat:is([data-phase="lag"],[data-phase="catch-up"]) .cut-lake-deflect { visibility:visible; }
+.cut-lake-words {
+  position:absolute; z-index:3; bottom:calc(100% + 6px); width:max-content;
+  max-width:min(44cqw,184px); box-sizing:border-box;
+  padding:4px 7px 5px; text-align:center; line-height:1.22;
+  font-family:var(--wwm-body); color:#244653; background:#edf8f2;
+  border:1px solid #9abdb4; border-radius:5px; box-shadow:0 3px 9px #1b354573;
+  transform:translateX(-50%);
+}
+.cut-lake-words::after {
+  content:""; position:absolute; left:50%; bottom:-4px; width:6px; height:6px;
+  transform:translateX(-50%) rotate(45deg); background:#edf8f2;
+  border-right:1px solid #9abdb4; border-bottom:1px solid #9abdb4;
+}
+.cut-lake-left { left:31%; }
+.cut-lake-right { left:70%; }
+.cut-lake-words span { display:block; color:#466b73; font-weight:700; font-size:clamp(.58rem,1.35cqw,.70rem); }
+.cut-lake-words b { display:block; margin-top:1px; font-size:clamp(.82rem,1.9cqw,1rem); }
+@media (max-width:550px) {
+  .cut-lake-boat, .cut-lake-dialogue { left:64%; }
 }

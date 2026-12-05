@@ -5,20 +5,28 @@
  const label=$('cut-chapter'), caption=$('cut-caption'), chapterMark=$('cut-act-cn'), chapterSub=$('cut-act-en');
  const head=$('cut-head-rig'), wing=$('cut-wing-rig');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const DURATION=190;
- const regionalReels={"grove":"grove","path":"path","ferry":"ferry","river":"water","live":"water","city":"kaifeng","palace":"palace","hexi":"hexi","qinchuan":"qinchuan","hidden":"hidden-mist","homeward":"homeward","wish":"love-tree"};
+ const HANGZHOU_AT=153, HANGZHOU_SPAN=10;
+ const afterHangzhou=t=>t+HANGZHOU_SPAN;
+ const DURATION=afterHangzhou(190);
+ function syncScore(t,playing){
+  const onDetour=t>=HANGZHOU_AT&&t<afterHangzhou(HANGZHOU_AT);
+  const scoreTime=onDetour?HANGZHOU_AT:t>=afterHangzhou(HANGZHOU_AT)?t-HANGZHOU_SPAN:t;
+  window.BIRTHDAY_SCORE?.sync(scoreTime,playing,onDetour);
+ }
+ const regionalReels={"grove":"grove","path":"path","ferry":"ferry","river":"water","live":"water","city":"kaifeng","palace":"palace","hexi":"hexi","qinchuan":"qinchuan","hidden":"hidden-mist","hangzhou":"hangzhou","homeward":"homeward","wish":"love-tree"};
  const warmed = new Set();
  function warmReel(location){
   const asset=regionalReels[location];
   if(reduce.matches||!asset||warmed.has(asset))return;
   const img=new Image();
   warmed.add(asset);img.onerror=()=>warmed.delete(asset);
-  img.src='regions/motion/'+asset+'.webp';
+  img.src='regions/motion/'+asset+'.webp'+(location==='hangzhou'?'?v=2':'');
  }
  const market=$('cut-market'), vendor=$('cut-vendor');
  const lookout=$('cut-lookout'), bubbleStage=$('cut-bubble-stage');
  const toadStage=$('cut-toad-scene'), taichiStage=$('cut-taichi-scene');
  const velvetStage=$('cut-velvet');
+ const lakeChat=$('cut-lake-chat'), lakeLines=[...lakeChat.querySelectorAll('.cut-lake-words')];
  const velvetTalk=[1,2,3,4].map(i=>[$('cut-bird-chat-channel-'+i),$('cut-bird-chat-line-'+i)]);
  const birdChat={
   velvet:{channel:'World \u00b7 Velvet Shade',lines:['LF partner. My place after reset?','Is your spouse offline?','Which one? \u2661'],
@@ -35,7 +43,21 @@
   divorce:{channel:'World \u00b7 Guild drama',
    lines:['50k coins to divorce.',"Then why's the whole guild in voice?",'My ex is screensharing.','Now there\'s a receipts channel.'],
    description:'Two blue birds discuss a partnership breakup spilling into guild voice chat. The goose walks past.',
-   at:[.40,2.06,3.70,10.29],enter:.24}
+   at:[.40,2.06,3.70,10.29],enter:.24},
+  anniversary:{channel:'World \u00b7 Anniversary',
+   lines:["Devs, ten more Lingering Melody? I'm pulling for Veil of Lotus.",
+    'We got 69 anniversary pulls.',
+    "Only 42 are Lingering! The other 27 can't pull Lotus.",
+    "While you're in the mailbox... one Harmonic Core for my Wraithflame?"],
+   description:'Two blue birds petition for more anniversary pulls and a Harmonic Core as the goose walks past.',
+   at:[.45,3.2,5.9,8.3],enter:.25},
+  luck:{channel:'World \u00b7 Celestial Echo',
+   lines:['Harmonic Core. Second ten-pull.',
+    '150 pulls. One core. Congrats.',
+    'My alt got Veil of Lotus in 28.',
+    'Congrats. Muting both accounts.'],
+   description:'One blue bird shows off an early core and a banner outfit. The other goes from a strained congratulations to muting both accounts.',
+   at:[.3,1.95,3.65,5.25],enter:.14}
  };
  const catchButton=$('cut-catch'), catchLabel=$('cut-catch-label'), catchStatus=$('cut-catch-status');
  // The story clock waits at a reachable point on each envelope path.
@@ -44,7 +66,7 @@
   [88,'Kaifeng','It slips over the rooftops.','roof'],
   [123.8,'Qinchuan','Got it!','proud'],
   [147.5,'Hutuo River','The current carries it downstream.','river'],
-  [173.4,'Qinghe Love Tree','This time, the letter stays.','tree']
+  [afterHangzhou(173.4),'Qinghe Love Tree','This time, the letter stays.','tree']
  ].map(([at,place,line,kind='gust'])=>({at,place,line,kind,final:kind==='tree'}));
  let stopIndex=0,waiting=null,released=null;
  // Stage this on the story clock so it holds at Pause and rewinds on replay.
@@ -85,9 +107,9 @@
  let honkIndex=0;
  // Official backgrounds and reaction poses are played from one pausable timeline.
  const beats=[["establish",0,"卷一 · 清河","I · A morning in Qinghe",[""],"grove","rest",0,[1.04,1.12],[[0,27,75,-17,0.62,0.65],[7,28,75,-17,0.62,0.65]],[0,0.9,0.8]],["sleep",7,"竹林旧居","Bamboo Grove",["Not even the wind gets up this early."],"grove","rest",1,[1.18,1.27],[[0,32,74,-20,0.94,0.64],[7,32,74,-20,0.94,0.64]],[0,0.8,0.5]],["wake",14,"竹林旧居","Bamboo Grove",["…Except the goose.","Water. Then back to bed."],"grove","alert",1,[1.23,1.16],[[0,31,73,-19,0.94,0.64],[1.25,31,72,3,0.92,1.04],[2.5,31,70,-11,0.98,1.08],[4.2,36,72,3,0.9,1],[8,42,72,0,0.9,1]],[0.65,0.35,0.9]],["walk",22,"清河小径","The path downhill",["Not that way.","The other way."],"path","alert",1,[1.14,1.27],[[0,19,71,-2,0.7,1],[2.5,39,71,4,0.77,1],[4.7,39,71,-7,0.78,1],[6.1,34,71,-3,0.75,1],[9,63,73,3,0.8,1]],[0.8,1,0.4]],["path",31,"奔水而行","The waterwheels",[""],"ferry","alert",1,[1.1,1.21],[[0,17,74,2,0.56,1],[4,41,74,-4,0.65,1],[9,70,72,1,0.73,1]],[0.8,0.6,0.5]],["sip",40,"卷二 · 水边","II · At the water",["Just one sip.","Maybe two."],"live","squint",1,[1.14,1.25],[[0,32,70,0,1.07,1],[1.65,34,73,25,1.07,0.88],[3.3,34,74,28,1.07,0.85],[4.7,33,72,3,1.06,1],[6.1,34,74,27,1.07,0.87],[8,34,73,25,1.04,0.9],[10,31,71,-6,1,1]],[0.4,0.7,0.7]],["leaf",50,"芦苇间","Among the reeds",["A leaf.","The goose goes back for another sip."],"river","squint",0,[1.63,1.8],[[0,31,73,0,0.9,1],[7,31,73,0,0.9,1]],[0.75,1,0.7]],["drift",57,"随流而来","Something in the current",["Wait. That’s not a leaf."],"river","startled",1,[1.15,1.26],[[0,28,74,-4,0.98,1],[2.75,26,72,-16,1.04,1.1],[4.2,28,74,6,0.99,1],[9,34,75,10,1,1]],[0.85,1,0.3]],["miss",66,"水花初起","The first attempt",["Almost.","Honk."],"live","startled",1,[1.3,1.24],[[0,35,74,6,0.99,1],[2,51,74,27,1,0.9],[3.3,48,77,13,1.03,1],[4.9,37,70,-14,1.03,1.07],[7.5,38,73,0,0.97,1],[10,44,73,2,0.95,1]],[0.7,0.25,0.6]]].map(([id,start,cn,label,lines,location,eye,bird,camera,pose,light])=>({id,start,cn,label,lines,location,eye,bird,camera,pose,light}));
- const route = [["launch",76,"清河 · 河畔","Qinghe · Riverside",["The wind has other plans."],"path","alert",1,[1.17,1.3],[[0,20,75,-5,0.74,1],[2,38,76,7,0.77,1],[4,65,73,9,0.83,1],[7,92,73,8,0.84,1]],[0.44,0.84,0.56],[[0,94,59,-18,0.62,1],[1.2,76,49,-26,0.62,1],[3.5,86,34,20,0.56,1],[7,109,36,7,0.52,1]],"A gust takes the letter"],["city",83,"开封","Kaifeng",[""],"city","alert",1,[1.06,1.15],[[0,12,80,-3,0.63,1],[3.2,35,78,4,0.66,1],[5.8,48,79,-3,0.7,1],[8.1,62,78,2,0.71,1],[11,86,78,5,0.75,1]],[0.61,0.73,0.53],[[0,-8,36,7,0.52,1],[2.9,35,43,19,0.59,1],[5.3,54,48,-16,0.63,1],[8.1,80,39,-22,0.57,1],[11,108,32,10,0.5,1]],"Through the city rooftops"],["palace",94,"开封皇宫","Kaifeng Imperial Palace",["Of course it went over the gate."],"palace","squint",1,[1.09,1.17],[[0,18,80,0,0.59,1],[3.3,37,77,6,0.65,1],[5.55,46,77,-8,0.71,1],[7.65,57,75,-4,0.72,1],[12,91,72,5,0.75,1]],[0.57,0.73,0.75],[[0,-8,32,10,0.5,1],[3,38,40,-17,0.51,1],[6.7,55,37,14,0.5,1],[9.4,73,27,-32,0.48,1],[12,109,35,8,0.51,1]],"Over the palace walls"],["desert",106,"河西","Hexi",[""],"hexi","alert",1,[1.07,1.16],[[0,12,81,-3,0.57,1],[3.3,40,80,8,0.63,1],[6.25,48,77,-2,0.68,1],[8.1,65,75,6,0.68,1],[12,91,74,10,0.73,1]],[0.86,1,0.76],[[0,-8,35,8,0.51,1],[2.4,32,33,-28,0.57,1],[4.65,54,46,34,0.67,1],[7.7,72,43,10,0.62,1],[12,109,47,-10,0.54,1]],"Caught in the desert wind"],["plains",118,"河西 · 秦川","Qinchuan",["So close."],"qinchuan","squint",1,[1.08,1.16],[[0,14,78,8,0.66,1],[3.4,36,77,4,0.74,1],[6.3,52,75,21,0.85,0.87],[7.2,53,74,-9,0.83,1.04],[9,63,76,4,0.78,1],[12,90,73,9,0.77,1]],[0.76,0.84,0.46],[[0,-8,47,-10,0.54,1],[3.3,53,46,-6,0.62,1],[6.1,63,61,19,0.68,1],[7.2,68,57,-10,0.63,1],[9.8,85,35,-33,0.55,1],[12,109,31,11,0.47,1]],"Low over the grasslands"],["mountain",130,"不见山","Hidden Mountain",[""],"hidden","alert",1,[1.13,1.23],[[0,14,78,-3,0.58,1],[4,42,75,4,0.65,1],[7,54,71,-9,0.71,1],[9,66,72,5,0.74,1],[12,90,70,9,0.77,1]],[0.39,0.59,0.81],[[0,-8,31,11,0.47,1],[3.1,37,40,24,0.57,1],[6.7,63,34,-25,0.56,1],[9.5,81,38,14,0.55,1],[12,109,55,-19,0.53,1]],"Into the mist"],["hutuo",142,"不见山 · 滹沱","Hutuo River",[""],"hutuo","squint",1,[1.09,1.19],[[0,15,80,3,0.67,1],[3,37,78,5,0.71,1],[5.8,49,76,-7,0.76,1],[7.8,61,77,15,0.76,0.88],[11,93,75,5,0.84,1]],[0.49,0.65,0.6],[[0,-8,55,-19,0.53,1],[3,41,53,13,0.62,1],[5.7,61,62,20,0.66,1],[7.7,76,45,-29,0.61,1],[11,109,39,12,0.52,1]],"The river turns it home"],["homeward",153,"清河","Back in Qinghe",["Wait. I know this way."],"homeward","alert",1,[1.1,1.2],[[0,11,80,4,0.59,1],[4,32,78,4,0.67,1],[7,53,75,7,0.72,1],[10,66,75,5,0.77,1]],[0.4,0.7,0.56],[[0,-8,39,12,0.52,1],[3,36,42,-15,0.56,1],[6,63,40,8,0.6,1],[9,75,35,-13,0.63,1],[10,79,35,-12,0.64,1]],"Back where it began"],["catch",163,"清河 · 祈缘树","Qinghe · Love Tree",["This time, the goose waits."],"wish","squint",1,[1.05,1.16],[[0,34,78,2,0.69,1],[3.7,39,78,-6,0.78,1],[6.1,45,76,-2,0.81,1],[9,45,77,5,0.82,1]],[0.58,0.83,0.66],[[0,79,35,-12,0.64,1],[3.5,69,40,19,0.66,1],[6.2,60,54,-12,0.71,1],[9,56,71,2,0.74,1]],"Under the Love Tree"],["settle",172,"清河 · 祈缘树","Qinghe · Love Tree",[""],"wish","alert",1,[1.16,1.2],[[0,45,77,5,0.82,1],[3,39,77,-9,0.86,1],[6,34,74,-5,0.86,1]],[0.83,0.93,0.63],[[0,56,71,2,0.74,1],[3.8,57,65,-7,0.79,1],[6,59,57,-8,0.88,1]],""],["reveal",178,"清河 · 祈缘树","Qinghe · Love Tree",["“For Mira.”","There’s more than one wish inside."],"wish","rest",1,[1.2,1.25],[[0,34,74,-5,0.86,1],[5,25,72,-4,0.77,1],[12,23,71,0,0.8,1]],[0.87,1,0.55],[[0,59,57,-8,0.88,1],[3,62,45,-2,1.3,1],[8,64,43,1,1.58,1],[12,64,43,0,1.6,1]],""]].map(([id,start,cn,label,lines,location,eye,bird,camera,pose,light,letter,waypoint])=>({id,start,cn,label,lines,location,eye,bird,camera,pose,light,letter,waypoint}));
+ const route = [["launch",76,"清河 · 河畔","Qinghe · Riverside",["The wind has other plans."],"path","alert",1,[1.17,1.3],[[0,20,75,-5,0.74,1],[2,38,76,7,0.77,1],[4,65,73,9,0.83,1],[7,92,73,8,0.84,1]],[0.44,0.84,0.56],[[0,94,59,-18,0.62,1],[1.2,76,49,-26,0.62,1],[3.5,86,34,20,0.56,1],[7,109,36,7,0.52,1]],"A gust takes the letter"],["city",83,"开封","Kaifeng",[""],"city","alert",1,[1.06,1.15],[[0,12,80,-3,0.63,1],[3.2,35,78,4,0.66,1],[5.8,48,79,-3,0.7,1],[8.1,62,78,2,0.71,1],[11,86,78,5,0.75,1]],[0.61,0.73,0.53],[[0,-8,36,7,0.52,1],[2.9,35,43,19,0.59,1],[5.3,54,48,-16,0.63,1],[8.1,80,39,-22,0.57,1],[11,108,32,10,0.5,1]],"Through the city rooftops"],["palace",94,"开封皇宫","Kaifeng Imperial Palace",["Of course it went over the gate."],"palace","squint",1,[1.09,1.17],[[0,18,80,0,0.59,1],[3.3,37,77,6,0.65,1],[5.55,46,77,-8,0.71,1],[7.65,57,75,-4,0.72,1],[12,91,72,5,0.75,1]],[0.57,0.73,0.75],[[0,-8,32,10,0.5,1],[3,38,40,-17,0.51,1],[6.7,55,37,14,0.5,1],[9.4,73,27,-32,0.48,1],[12,109,35,8,0.51,1]],"Over the palace walls"],["desert",106,"河西","Hexi",[""],"hexi","alert",1,[1.07,1.16],[[0,12,81,-3,0.57,1],[3.3,40,80,8,0.63,1],[6.25,48,77,-2,0.68,1],[8.1,65,75,6,0.68,1],[12,91,74,10,0.73,1]],[0.86,1,0.76],[[0,-8,35,8,0.51,1],[2.4,32,33,-28,0.57,1],[4.65,54,46,34,0.67,1],[7.7,72,43,10,0.62,1],[12,109,47,-10,0.54,1]],"Caught in the desert wind"],["plains",118,"河西 · 秦川","Qinchuan",["So close."],"qinchuan","squint",1,[1.08,1.16],[[0,14,78,8,0.66,1],[3.4,36,77,4,0.74,1],[6.3,52,75,21,0.85,0.87],[7.2,53,74,-9,0.83,1.04],[9,63,76,4,0.78,1],[12,90,73,9,0.77,1]],[0.76,0.84,0.46],[[0,-8,47,-10,0.54,1],[3.3,53,46,-6,0.62,1],[6.1,63,61,19,0.68,1],[7.2,68,57,-10,0.63,1],[9.8,85,35,-33,0.55,1],[12,109,31,11,0.47,1]],"Low over the grasslands"],["mountain",130,"不见山","Hidden Mountain",[""],"hidden","alert",1,[1.13,1.23],[[0,14,78,-3,0.58,1],[4,42,75,4,0.65,1],[7,54,71,-9,0.71,1],[9,66,72,5,0.74,1],[12,90,70,9,0.77,1]],[0.39,0.59,0.81],[[0,-8,31,11,0.47,1],[3.1,37,40,24,0.57,1],[6.7,63,34,-25,0.56,1],[9.5,81,38,14,0.55,1],[12,109,55,-19,0.53,1]],"Into the mist"],["hutuo",142,"不见山 · 滹沱","Hutuo River",[""],"hutuo","squint",1,[1.09,1.19],[[0,15,80,3,0.67,1],[3,37,78,5,0.71,1],[5.8,49,76,-7,0.76,1],[7.8,61,77,15,0.76,0.88],[11,93,75,5,0.84,1]],[0.49,0.65,0.6],[[0,-8,55,-19,0.53,1],[3,41,53,13,0.62,1],[5.7,61,62,20,0.66,1],[7.7,76,45,-29,0.61,1],[11,109,39,12,0.52,1]],"The river turns it home"],["hangzhou",HANGZHOU_AT,"\u6c5f\u5357 \u00b7 \u676d\u5dde","Jiangnan: Hangzhou",["Across West Lake. One stroke at a time.","Then the lake breeze turns north."],"hangzhou","alert",1,[1.02,1.08],[[0,12,84,-6,.57,1],[2.2,29,80,-3,.61,1],[4.4,43,76,4,.65,1],[7,63,78,-7,.70,1],[10,90,75,6,.75,1]],[.18,.54,.68],[[0,-4,49,8,.51,1],[2.5,26,53,-11,.57,1],[4.3,52,47,18,.61,1],[7.2,74,33,-21,.54,1],[10,107,36,8,.53,1]],"South by ferry, north on the wind"],["homeward",afterHangzhou(153),"清河","Back in Qinghe",["Wait. I know this way."],"homeward","alert",1,[1.1,1.2],[[0,11,80,4,0.59,1],[4,32,78,4,0.67,1],[7,53,75,7,0.72,1],[10,66,75,5,0.77,1]],[0.4,0.7,0.56],[[0,-8,39,12,0.52,1],[3,36,42,-15,0.56,1],[6,63,40,8,0.6,1],[9,75,35,-13,0.63,1],[10,79,35,-12,0.64,1]],"Back where it began"],["catch",afterHangzhou(163),"清河 · 祈缘树","Qinghe · Love Tree",["This time, the goose waits."],"wish","squint",1,[1.05,1.16],[[0,34,78,2,0.69,1],[3.7,39,78,-6,0.78,1],[6.1,45,76,-2,0.81,1],[9,45,77,5,0.82,1]],[0.58,0.83,0.66],[[0,79,35,-12,0.64,1],[3.5,69,40,19,0.66,1],[6.2,60,54,-12,0.71,1],[9,56,71,2,0.74,1]],"Under the Love Tree"],["settle",afterHangzhou(172),"清河 · 祈缘树","Qinghe · Love Tree",[""],"wish","alert",1,[1.16,1.2],[[0,45,77,5,0.82,1],[3,39,77,-9,0.86,1],[6,34,74,-5,0.86,1]],[0.83,0.93,0.63],[[0,56,71,2,0.74,1],[3.8,57,65,-7,0.79,1],[6,59,57,-8,0.88,1]],""],["reveal",afterHangzhou(178),"清河 · 祈缘树","Qinghe · Love Tree",["“For Mira.”","There’s more than one wish inside."],"wish","rest",1,[1.2,1.25],[[0,34,74,-5,0.86,1],[5,25,72,-4,0.77,1],[12,23,71,0,0.8,1]],[0.87,1,0.55],[[0,59,57,-8,0.88,1],[3,62,45,-2,1.3,1],[8,64,43,1,1.58,1],[12,64,43,0,1.6,1]],""]].map(([id,start,cn,label,lines,location,eye,bird,camera,pose,light,letter,waypoint])=>({id,start,cn,label,lines,location,eye,bird,camera,pose,light,letter,waypoint}));
  beats.push(...route);
- const travelIds=new Set(['launch','city','palace','desert','plains','mountain','hutuo','homeward']);
+ const travelIds=new Set(['launch','city','palace','desert','plains','mountain','hutuo','hangzhou','homeward']);
  const place=$('cut-route-stop');
  // Reblock the miss and recovery: load backwards, reach, overshoot, recoil, and reset.
  beats.find(b=>b.id==='miss').pose=[[0,35,74,6,.99,1],[.62,37,74,-4,1,.96],[1.42,33,75,-13,1.03,.87],[2.45,50,74,24,1.04,1.03],[3.24,53,76,29,1.06,.88],[3.62,46,70,-16,1.13,1.1],[4.55,40,67,-19,1.11,1.08],[5.5,39,71,-8,1.01,.95],[7.5,38,73,0,.97,1],[10,44,73,2,.95,1]];
@@ -136,7 +158,38 @@
   let ix=beats.length-1;while(ix>0&&t<beats[ix].start)ix--;
   const b=beats[ix], span=(beats[ix+1]?.start??DURATION)-b.start, d=t-b.start, f=clamp(d/span);
   // At 8 frames/s; waits, pause and replay naturally follow the same clock.
-  const sceneryFrame=motion?Math.floor(t*8)%24:0;
+  const westLake=b.id==='hangzhou';
+  // Jiangnan: freeze only the Deflect sprite. The timeline, boat and second bird
+  // keep moving; a late, two-step pose correction sells the dropped packets.
+  lakeChat.hidden=!westLake;
+  if(westLake){
+   const line=d<.30?0:d<2.4?1:d<4.8?2:d<7.35?3:4;
+   const lag=d>=1.85&&d<7.12;
+   const snap=d>=7.12&&d<8.18;
+   const phase=lag?'lag':snap?'catch-up':'idle';
+   if(lakeChat.dataset.phase!==phase)lakeChat.dataset.phase=phase;
+   if(lakeChat.dataset.line!==String(line)){
+    lakeChat.dataset.line=String(line);
+    lakeLines.forEach((bubble,i)=>{bubble.hidden=i+1!==line;});
+    lakeChat.setAttribute('aria-label','Two blue birds talk Arena ping in a moored boat.'+(line?' '+lakeLines[line-1].lastElementChild.textContent:''));
+   }
+   const late=motion&&snap?pulse(d,7.29,.14,.54):0;
+   const chirp=motion?Math.sin(d*16)**2:0;
+   for(const [key,value] of Object.entries({
+    '--lake-chat-in':motion?ease(clamp(d/.38)):1,
+    '--lake-bob':(motion?Math.sin(d*2.6)*2:0)+'px',
+    '--lake-rock':(motion?Math.sin(d*2.1)*1.4:0)+'deg',
+    '--lake-left-r':(lag?-13:snap?8+late*16:motion?Math.sin(d*4)*2-(line===1?chirp*5:0):0)+'deg',
+    '--lake-left-y':(lag?-1:snap?-late*6:0)+'px',
+    '--lake-right-r':(motion?Math.sin(d*3.6)*2+((line===2||line===4)?chirp*6:0):0)+'deg',
+    '--lake-right-y':(motion&&(line===2||line===4)?-chirp*2.5:0)+'px'
+   }))lakeChat.style.setProperty(key,value);
+  }
+  const stroke=motion&&westLake?Math.sin(d*5.35):0;
+  const lakeCut=span*.51;
+  const afterLakeCut=d>lakeCut;
+  const lakeFrame=afterLakeCut?24+Math.min(23,Math.floor((d-lakeCut)*24/(span-lakeCut))):Math.min(23,Math.floor(d*24/lakeCut));
+  const sceneryFrame=motion?(westLake?lakeFrame:Math.floor(t*8)%24):0;
   if(motion&&t>beats[ix].start+1&&beats[ix+1])warmReel(beats[ix+1].location);
   const travelling=travelIds.has(b.id);
   const poseT=motion?d:travelling?span*.53:f<.5?0:span;
@@ -156,7 +209,10 @@
   if(motion&&expression==='alert'&&t%3.2<.085)expression='rest';
   const sleepy=b.id==='sleep'||(b.id==='wake'&&d<1.4);
   if(motion&&sleepy)squash+=Math.sin(t*2.3)*.032;
-  if(motion&&(travelling||['walk','path'].includes(b.id))){
+  if(motion&&westLake){
+   y+=Math.sin(d*2.7)*.40+stroke*.23;angle=mix(angle,0,.84)+stroke*1.35;squash=1+stroke*.012;
+  }
+  if(motion&&!westLake&&(travelling||['walk','path'].includes(b.id))){
    const stepping=(b.id!=='walk'||d<2.9||d>4.7)&&(b.id!=='plains'||d<5.7||d>7.3)&&!(b.id==='palace'&&d>5.3&&d<7.6);
    if(stepping){
     const fast=travelling&&b.id!=='palace'&&b.id!=='mountain';
@@ -175,7 +231,7 @@
   }
   let [cx,cy,cr,cs,ca]=b.letter?(motion&&travelling?glide:sample)(b.letter,motion?d:ready?span:span*.57):sample(cardKeys,motion?t:b.start);
   if(t<57)ca=0;
-  if(motion&&t>=58.5&&t<172){
+  if(motion&&t>=58.5&&t<afterHangzhou(172)){
    const wind=travelling?1.55:.64;
    cy+=Math.sin(t*2.62)*wind;cr+=Math.sin(t*2.08)*(travelling?7:2.8);
   }
@@ -253,11 +309,11 @@
    lookout.style.setProperty('--beam-r',(face*(gaze-lean))+'deg');
   }
   // Phantom Bubbles: the letter skims away while the courier unexpectedly takes flight.
-  const bubbleScene=b.id==='homeward'&&t>=154.1;
+  const bubbleScene=b.id==='homeward'&&t>=afterHangzhou(154.1);
   bubbleStage.hidden=!bubbleScene;
   let floatUp=0, bubbleHold=0;
   if(bubbleScene){
-   const u=t-154.1;
+   const u=t-afterHangzhou(154.1);
    const caught=u>=1.22, popped=u>=4.67;
    const floatTime=motion?u:!caught?0:!popped?3.8:u<5.38?4.95:5.7;
    const [balloonLift,spin]=sample([[0,0,0],[1.22,0,0],[1.66,6,-11],[2.58,18,-23],[3.60,24,22],[4.55,25,-9],
@@ -328,7 +384,7 @@
     '--mystic-hit':flick}))taichiStage.style.setProperty(k,v);
   }
   // Background chatter uses the same stage, but separate casts and locations.
-  const chatKey=b.id==='path'?'velvet':b.id==='desert'?'gvg':b.id==='mountain'?'pearls':b.id==='plains'?'divorce':'';
+  const chatKey=b.id==='path'?'velvet':b.id==='desert'?'gvg':b.id==='mountain'?'pearls':b.id==='plains'?'divorce':b.id==='hutuo'?'anniversary':b.id==='launch'?'luck':'';
   const topic=chatKey&&d>=birdChat[chatKey].enter?chatKey:'';
   velvetStage.hidden=!topic;
   if(topic){
@@ -337,12 +393,15 @@
     velvetStage.dataset.topic=topic;
     velvetTalk.forEach(([channel,line],i)=>{channel.textContent=chat.channel;line.textContent=chat.lines[i]??'';});
    }
-   // Keep the actors visible, but give the Qinchuan catch and honk their own space.
-   const lineNumber=topic==='divorce'&&proudScene?0:chat.at.reduce((count,mark)=>count+Number(d>=mark),0);
+   // Once the Qinchuan catch begins, do not replay the interrupted line after the honk.
+   const qinchuanBreak=topic==='divorce'&&t>=proudAt-.85&&d<chat.at[3];
+   const giveCatchRoom=qinchuanBreak||(topic==='anniversary'&&waiting?.kind==='river');
+   const lineNumber=giveCatchRoom?0:chat.at.reduce((count,mark)=>count+Number(d>=mark),0);
    const line=String(lineNumber),at=chat.at[lineNumber-1]??chat.at[0];
    const progress=motion?ease(clamp((d-at)/.18)):1;
    if(velvetStage.dataset.line!==line||velvetStage.dataset.description!==topic+line){
     velvetStage.dataset.line=line;velvetStage.dataset.description=topic+line;
+    velvetTalk.forEach(([,text],i)=>{text.parentElement.hidden=i+1!==lineNumber;});
     const speech=chat.lines[Number(line)-1];
     velvetStage.setAttribute('aria-label',chat.description+(speech?' '+speech:''));
    }
@@ -354,11 +413,11 @@
    for(const [k,v] of Object.entries({
     '--velvet-a':sway,'--velvet-rise':(6*(1-progress))+'px','--velvet-line':line==='0'?0:progress,
     '--velvet-left-r':(-2.5*idle-(speakingLeft?syllable*7:0))+'deg',
-    '--velvet-right-r':(2*idle+(speakingRight?syllable*8:0))+'deg',
+    '--velvet-right-r':(2*idle+(speakingRight?syllable*8:0)+(topic==='luck'&&line==='4'&&motion?pulse(d,5.42,.14,.48)*11:0))+'deg',
     '--velvet-left-y':(speakingLeft?-syllable*3.5:0)+'px',
     '--velvet-right-y':(speakingRight?-syllable*4:0)+'px',
     '--velvet-left-s':1+(speakingLeft?syllable*.07:0),
-    '--velvet-right-s':1+(speakingRight?syllable*.08:0)
+    '--velvet-right-s':1+(speakingRight?syllable*.08:0) + (topic==='anniversary'&&line==='4'&&motion?pulse(d,8.52,.14,.42)*.12:0)
    }))velvetStage.style.setProperty(k,v);
   }
   if(ready)[cx,cy,cr,cs,ca]=b.letter[b.letter.length-1].slice(1);
@@ -366,7 +425,7 @@
   const folding=motion&&proudPhase!=='hold'?(travelling?Math.sin(t*3.4)*24+Math.sin(t*1.19)*11:b.id==='catch'?-12*(1-ease(f)):0):0;
   const tilt=motion&&proudPhase!=='hold'?(travelling?Math.cos(t*2.7)*19:b.id==='catch'?24*ease(f):b.id==='settle'?24*(1-ease(f)):0):0;
   // A few match cuts on the same gust, not a full-screen transition at every stop.
-  const seams=[83,106,130,153];
+  const seams=[83,106,130,HANGZHOU_AT,afterHangzhou(HANGZHOU_AT)];
   const seam=motion?seams.find(s=>Math.abs(t-s)<.55):null;
   const seamT=seam==null?0:ease(clamp((t-seam+.55)/1.10));
   const seamA=seam==null?0:Math.sin(Math.PI*seamT)*.76;
@@ -376,7 +435,7 @@
   const inWater=t>=57&&t<76;
   const ring=motion?lap(t*1.15):0;
   const atRiverCatch=b.id==='hutuo'&&(waiting?.kind==='river'||released?.kind==='river'&&sinceRelease<1.65);
-  const rippleAlpha=atRiverCatch?(motion?(waiting?.kind==='river'?.56:(1-ring)*.7):.46):
+  const rippleAlpha=westLake?(motion?.47*(1-ring):.27):atRiverCatch?(motion?(waiting?.kind==='river'?.56:(1-ring)*.7):.46):
    motion&&(drink||inWater||b.id==='leaf')?(1-ring)*(drink?.82:.64):0;
   const splash=motion?Math.max(0,1-Math.abs(t-69.35)/.72):0;
   const reaction=(b.id==='drift'&&d>1.35&&d<6.7)||(b.id==='miss'&&d>3.5&&d<6.7)||(b.id==='catch'&&d>5.05&&d<7.6)||(b.id==='walk'&&d>3.2&&d<5.65);
@@ -392,7 +451,7 @@
   const ink=cue=>pulse(t,cue.at+cue.attack,cue.attack,cue.decay);
   const comicA=motion?Math.max(ink(honks[0]),landed?ink(honks[2]):0):0, comicB=motion?ink(honks[1]):0;
   const honkCaption=!motion&&honks.some(cue=>t>=cue.at&&t<cue.at+cue.attack+cue.decay);
-  const reveal=motion ? pulse(t,179.7,.68,5.6) : 0;
+  const reveal=motion ? pulse(t,afterHangzhou(179.7),.68,5.6) : 0;
   const lean=motion?(
    b.id==='wake'?sample([[0,0],[.64,-6],[1.03,-15],[1.95,8],[3.15,0],[8,0]],d)[0]:
    b.id==='sip'?sample([[0,-7],[.95,-10],[1.9,24],[3.5,19],[4.35,-11],[5.35,0],[6.2,24],[7.55,16],[8.43,-12],[10,0]],d)[0]:
@@ -407,29 +466,30 @@
  // discovery the water glints first; the card, then the goose, takes focus.
  const bamboo=motion?(
    b.location==='grove' ? sample([[0,.82],[3.8,.65],[7,.52],[14,.45],[21.8,.18],[22,0]],t)[0]
-   : b.location==='wish' ? sample([[163,.42],[169,.30],[178,.24],[187,.15],[190,.13]],t)[0] : 0
+   : b.location==='wish' ? sample([[163,.42],[169,.30],[178,.24],[187,.15],[190,.13]],t-HANGZHOU_SPAN)[0] : 0
  ):0;
  const frameSlide=motion?(b.location==='grove'?Math.min(t*1.21,27):Math.min(Math.max(d*2,0),20)):0;
- const glint=motion?Math.max(pulse(t,59.85,.54,.84),pulse(t,171.5,.27,.73),pulse(t,181.5,.48,1.08)):0;
- const focus=motion?(b.id==='drift'?pulse(t,59.85,1.45,2.05):b.id==='catch'?pulse(t,170.66,1.05,2.05):0):0;
- const pickup=motion?pulse(t,171.45,.55,1.52):0;
+ const glint=motion?Math.max(pulse(t,59.85,.54,.84),pulse(t,afterHangzhou(171.5),.27,.73),pulse(t,afterHangzhou(181.5),.48,1.08)):0;
+ const focus=motion?(b.id==='drift'?pulse(t,59.85,1.45,2.05):b.id==='catch'?pulse(t,afterHangzhou(170.66),1.05,2.05):0):0;
+ const pickup=motion?pulse(t,afterHangzhou(171.45),.55,1.52):0;
  const follow=motion&&(travelling||['drift','miss','catch'].includes(b.id))?clamp((cx-55)*.081,-2.3,2.5):0;
  const peck=motion&&(b.id==='miss'||b.id==='catch') ? Math.max(0,lean)*.22:0;
   // The lifted feather tips trail the torso by a fraction of a step.
-  const feather=motion?(-2.3*foot+Math.sin(d*4.7)*.9*load-5*pulse(t,69.57,.15,.72)+ (landed?12*pulse(t,124.55,.50,1.04):0)-2.8*pulse(t,171.7,.30,.85)):0;
-  if(wing)wing.setAttribute('transform','rotate('+((1-stone)*feather+floatUp*7).toFixed(2)+' 62 78)');
+  const feather=motion?(-2.3*foot+Math.sin(d*4.7)*.9*load-5*pulse(t,69.57,.15,.72)+ (landed?12*pulse(t,124.55,.50,1.04):0)-2.8*pulse(t,afterHangzhou(171.7),.30,.85)):0;
+  if(wing)wing.setAttribute('transform','rotate('+((1-stone)*feather+floatUp*7+stroke*11).toFixed(2)+' 62 78)');
   if(head)head.setAttribute('transform','translate('+peck.toFixed(2)+' 0) rotate('+((1-stone)*(lean+12*shoulder)+floatUp*11).toFixed(2)+' 131 108)');
   const podium=b.id==='reveal'||b.id==='ready'||b.id==='catch';
   const lightPosition=podium?cx:b.id==='miss'?x+10:x+4;
   const values={
    '--seam-a':seamA,'--seam-x':(-116+232*seamT)+'%','--air-x':drift+'px','--air-y':(motion?Math.cos(t*.38)*7:0)+'px',
    '--statue-tone':stone,'--bubble-hold':bubbleHold,
-   '--paper-turn':folding+'deg','--paper-tilt':tilt+'deg','--lift-flap':motion?(-34*ease(clamp((t-178.5)/2.5)))+'deg':'0deg',
-   '--paper-rest':b.location==='wish'?clamp((t-168)/4.2)*.52:0,
+   '--paper-turn':folding+'deg','--paper-tilt':tilt+'deg','--lift-flap':motion?(-34*ease(clamp((t-afterHangzhou(178.5))/2.5)))+'deg':'0deg',
+   '--paper-rest':b.location==='wish'?clamp((t-afterHangzhou(168))/4.2)*.52:0,
    '--foot':foot,'--ease-dolly':motion?Math.sin(Math.PI*f)*load*.014:0,
 
+   '--row-oar':(15+stroke*32)+'deg','--row-dip':(Math.max(0,stroke)*4)+'px',
    '--gx':x+'%','--gy':y+'%','--gr':angle+'deg','--gs':scale,'--face':face,'--facing':-face,'--squash':squash,'--bird-alpha':b.bird,
-   '--cx':cx+'%','--cy':cy+'%','--cr':cr+'deg','--cs':cs,'--card-alpha':ca,'--name-reveal':ready?1:ease(clamp((t-178.2)/2.7)),
+   '--cx':cx+'%','--cy':cy+'%','--cr':cr+'deg','--cs':cs,'--card-alpha':ca,'--name-reveal':ready?1:ease(clamp((t-afterHangzhou(178.2))/2.7)),
    '--route-label':b.waypoint?(motion?ease(clamp(d/.62))*ease(clamp((span-d)/.85)):1):0,
    '--route-wind':(motion&&travelling?Math.max(pulse(d,.31,.31,.73),pulse(d,span-.4,.46,.39),gust)*.53:gust*.5),
    '--route-swipe':(f*186-38)+'%',
@@ -442,10 +502,10 @@
    '--spot-x':clamp(lightPosition,18,84)+'%', '--spot-power':podium?.24+reveal*.45:b.id==='miss'?.14+impact*.28:.13,
    '--ink-1':comicA,'--ink-2':comicB,'--ink-lift-1':(1-comicA)*12+'px','--ink-lift-2':(1-comicB)*15+'px',
    '--ground-x':x+'%','--ground-y':(y+scale*3.8+foot*2.2)+'%','--ground-size':scale,'--ground-alpha':b.bird*(sleepy?.58:.7)*(1-foot*.36),
-   '--region-reel-x':(sceneryFrame%6*20)+'%','--region-reel-y':(Math.floor(sceneryFrame/6)*100/3)+'%',
+   '--region-reel-x':(sceneryFrame%6*20)+'%','--region-reel-y':(Math.floor(sceneryFrame/6)*100/(westLake?7:3))+'%',
    '--reel-x':((frameIndex%6)*20)+'%','--reel-y':(Math.floor(frameIndex/6)*100/3)+'%',
    '--dawn':light*.6,'--zzz':sleepy?(motion?.49+.3*Math.sin(t*1.25):.72):0,'--zzz-rise':motion?(-3-(t*7%24))+'px':'0px',
-   '--rx':(drink?x+13:b.id==='leaf'?74-(d*5.4):cx)+'%','--ry':(drink?y-5:b.id==='leaf'?68:cy+3)+'%','--ring':.4+ring*1.38,'--ring-alpha':rippleAlpha,'--strike':splash,
+   '--rx':(westLake?x-9:drink?x+13:b.id==='leaf'?74-(d*5.4):cx)+'%','--ry':(westLake?y+6:drink?y-5:b.id==='leaf'?68:cy+3)+'%','--ring':.4+ring*1.38,'--ring-alpha':rippleAlpha,'--strike':splash,
    '--leaf-x':(b.id==='leaf'?89-d*8.5:motion?(t*2.4%110)-8:72)+'%','--leaf-angle':(motion?Math.sin(t)*15:6)+'deg','--reed-lean':(motion?Math.sin(t*1.14)*2.5:0)+'deg',
    '--reaction-alpha':reaction?(motion?.66+.34*Math.sin(t*5)**2:1):0,'--reaction-hop':(motion?Math.sin(t*5)*-3:0)+'px',
    '--title-alpha':titleAlpha,'--title-rise':(motion?9*(1-titleAlpha):0)+'px','--iris':motion?Math.max(0,1-t/1.35,(b.id==='carry'?.65*(1-clamp(d/.92)):0)):0,
@@ -477,7 +537,7 @@
   if(actCue!==activeAct){actCue=activeAct;chapterMark.textContent=chapter?.cn??'';chapterSub.textContent=chapter?.en??'';}
   const s=Math.floor(t);
   if(shownSecond!==s){shownSecond=s;$('cut-progress').value=s;$('cut-time').textContent=time(s)+' / '+time(DURATION);}
-  window.BIRTHDAY_SCORE?.sync(t,running);
+  syncScore(t,running);
   open.hidden=!ready;skip.hidden=ready;pause.hidden=ready;
  }
  function tick(now){
@@ -494,7 +554,7 @@
   if(elapsed+1e-6>=DURATION){elapsed=DURATION;running=false;frame=0;render();open.focus({preventScroll:true});return;}
   render();frame=requestAnimationFrame(tick);
  }
- function clock(){window.GOOSE_HONKS?.prepare();running=true;last=null;window.BIRTHDAY_SCORE?.sync(elapsed,true);pause.textContent='Pause';frame=requestAnimationFrame(tick);}
+ function clock(){window.GOOSE_HONKS?.prepare();running=true;last=null;syncScore(elapsed,true);pause.textContent='Pause';frame=requestAnimationFrame(tick);}
  function stopClock(){window.GOOSE_HONKS?.stop();running=false;if(frame)cancelAnimationFrame(frame);frame=0;last=null;}
  function offerCatch(){
   const actions={wake:'Wake the goose',roof:'Free the letter',river:'Lift the letter',proud:'Catch it!',tree:'Collect the letter'};
@@ -529,7 +589,7 @@
  function pausePlayback(){
   if(!running)return;
   stopClock();
-  window.BIRTHDAY_SCORE?.sync(elapsed,false);
+  syncScore(elapsed,false);
   pause.textContent='Resume';
  }
  pause.addEventListener('click',()=>{if(!callbacks||waiting||elapsed>=DURATION)return;if(running)pausePlayback();else if(!document.hidden)clock();});

@@ -550,6 +550,9 @@
   .cut-velvet-heart {
   visibility: visible;
 }
+.cut-velvet-talk[hidden] {
+  display: none !important;
+}
 .cut-velvet-talk {
   position: absolute;
   bottom: calc(100% + 8px);
@@ -685,4 +688,77 @@
 }
 .cut-velvet[data-topic="divorce"] .cut-velvet-talk {
   max-width: min(48cqw, 228px);
+}
+
+/* Anniversary requests stay on the near bank, away from the fish and letter. */
+.cut-velvet-pose .cut-anniversary-pose,
+.cut-velvet[data-topic="anniversary"] :is(.cut-velvet-idle, .cut-velvet-flirt-pose) {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="anniversary"] .cut-anniversary-pose {
+  visibility: visible;
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-bird {
+  top: 68%;
+  height: clamp(40px, min(10.5cqw, 16cqh), 95px);
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-left {
+  left: max(100px, 19%);
+  --actor-face: 1;
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-right {
+  left: clamp(138px, 33%, 45%);
+  --actor-face: -1;
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-talk {
+  max-width: min(46cqw, 230px);
+  bottom: calc(100% + 6px);
+}
+.cut-velvet[data-topic="anniversary"] :is(.cut-velvet-talk, .cut-velvet-talk::after) {
+  border-color: #b29a65;
+  background: #fff3d5;
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-talk b {
+  color: #453624;
+}
+.cut-velvet[data-topic="anniversary"] .cut-velvet-talk span {
+  color: #79511f;
+}
+
+/* Salty draw chat stays on the far side as the goose runs past. */
+.cut-velvet-pose .cut-luck-pose,
+.cut-velvet[data-topic="luck"] :is(.cut-velvet-idle, .cut-velvet-flirt-pose) {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="luck"] .cut-luck-pose {
+  visibility: visible;
+}
+.cut-velvet[data-topic="luck"] .cut-luck-collapse,
+.cut-velvet[data-topic="luck"][data-line="4"] .cut-luck-sulk {
+  visibility: hidden;
+}
+.cut-velvet[data-topic="luck"][data-line="4"] .cut-luck-collapse {
+  visibility: visible;
+}
+.cut-velvet[data-topic="luck"] .cut-velvet-bird {
+  top: 61%;
+  height: clamp(40px, min(10cqw, 15cqh), 94px);
+}
+.cut-velvet[data-topic="luck"] .cut-velvet-left {
+  left: max(100px, 21%);
+}
+.cut-velvet[data-topic="luck"] .cut-velvet-right {
+  left: clamp(143px, 35%, 46%);
+}
+.cut-velvet[data-topic="luck"] :is(.cut-velvet-talk, .cut-velvet-talk::after) {
+  background: #e9eee5;
+  border-color: #819486;
+}
+.cut-velvet[data-topic="luck"] .cut-velvet-talk {
+  max-width: min(46cqw, 218px);
+  bottom: calc(100% + 5px);
+  color: #293c34;
+}
+.cut-velvet[data-topic="luck"] .cut-velvet-talk span {
+  color: #36584d;
 }
