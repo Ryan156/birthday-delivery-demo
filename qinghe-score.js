@@ -11,7 +11,7 @@
  const useWeb=/^https?:$/.test(location.protocol)&&Context&&typeof fetch==='function';
  const tracks=[ambient,journey];
  const web=new Map(), nativeFailed=new Set(), nativePending=new Set(), nativeBlocked=new Set();
- let ctx=null, contextFailed=false, voice=null, ambientOffset=0;
+ let ctx=null, contextFailed=false, voice=null, ambientOffset=0, journeyEnded=false;
  const filmGain=t=>.55-.30*Math.min(1,Math.max(0,(t-163-40.900)/13));
  const volumeFor=track=>track===journey?filmGain(target):mode==='letters'?.27:.39;
  ambient.volume=.39;journey.volume=.55;
@@ -60,16 +60,17 @@
  function startWeb(track,b){
   const loop=track===ambient;
   const desired=loop?ambientOffset:Math.min(target,Math.max(0,b.duration-.02));
+  // The story can render slower than real time on a busy phone. Do not
+  // restart audible music on render drift; real stops and cue changes do re-sync.
   if(voice?.track===track){
-   if(loop||Math.abs(voice.offset+Math.max(0,ctx.currentTime-voice.started)-target)<.55){
-    const v=volumeFor(track);
-    if(Math.abs(v-voice.level)>.012){
-     voice.level=v;voice.gain.gain.setTargetAtTime(v,ctx.currentTime,.16);
-    }
-    return;
+   const v=volumeFor(track);
+   if(Math.abs(v-voice.level)>.012){
+    voice.level=v;voice.gain.gain.setTargetAtTime(v,ctx.currentTime,.16);
    }
+   return;
   }
-  stopWeb();
+  if(!loop&&journeyEnded)return;
+  stopWeb(.34);
   try{
    const src=ctx.createBufferSource(),gain=ctx.createGain();
    src.buffer=b;src.loop=loop;src.connect(gain);gain.connect(ctx.destination);
@@ -78,7 +79,7 @@
    const level=volumeFor(track);
    gain.gain.setTargetAtTime(level,when,.075);
    const playing={src,gain,track,offset:desired,started:when,duration:b.duration,level};
-   src.onended=()=>{if(voice===playing)voice=null;src.disconnect();gain.disconnect();};
+   src.onended=()=>{if(voice===playing){voice=null;if(!loop)journeyEnded=true;}src.disconnect();gain.disconnect();};
    src.start(when,desired);
    voice=playing;
   }catch{const a=web.get(track);if(a)a.state='failed';}
@@ -89,10 +90,10 @@
  function playNative(track){
   track.volume=volumeFor(track);
   if(nativeFailed.has(track)||nativePending.has(track)||nativeBlocked.has(track))return;
-  if(track===journey&&track.readyState>=1&&Math.abs(track.currentTime-target)>.45){
+  if(!track.paused||track===journey&&track.ended)return;
+  if(track===journey&&track.readyState>=1&&Math.abs(track.currentTime-target)>.10){
    try{track.currentTime=Math.min(target,Number.isFinite(track.duration)?track.duration:target);}catch{}
   }
-  if(!track.paused)return;
   try{
    const p=track.play();
    if(p&&typeof p.then==='function'){
@@ -149,7 +150,7 @@
  }
  window.BIRTHDAY_SCORE=Object.freeze({
   enter(){
-   mode='film';running=false;interlude=false;target=0;nativeBlocked.clear();
+   mode='film';running=false;interlude=false;target=0;journeyEnded=false;nativeBlocked.clear();
    try{journey.currentTime=0;}catch{}
    if(wants)unlock();apply();
   },
