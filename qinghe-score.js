@@ -12,7 +12,7 @@
  const tracks=[ambient,journey];
  const web=new Map(), nativeFailed=new Set(), nativePending=new Set(), nativeBlocked=new Set();
  let ctx=null, contextFailed=false, voice=null, ambientOffset=0;
- const filmGain=t=>.55-.30*Math.min(1,Math.max(0,(t-163)/13));
+ const filmGain=t=>.55-.30*Math.min(1,Math.max(0,(t-163-40.900)/13));
  const volumeFor=track=>track===journey?filmGain(target):mode==='letters'?.27:.39;
  ambient.volume=.39;journey.volume=.55;
 
@@ -46,15 +46,15 @@
    if(ctx.state!=='running'&&ctx.state!=='closed')ctx.resume()?.then(apply,()=>{});
   }catch{contextFailed=true;}
  }
- function stopWeb(){
+ function stopWeb(fade=.055){
   if(!voice)return;
   const v=voice;voice=null;
   if(v.track===ambient)ambientOffset=(v.offset+Math.max(0,ctx.currentTime-v.started))%v.duration;
   const when=ctx.currentTime;
   try{
    v.gain.gain.cancelScheduledValues(when);
-   v.gain.gain.setTargetAtTime(.001,when,.015);
-   v.src.stop(when+.055);
+   v.gain.gain.setTargetAtTime(.001,when,fade*.26);
+   v.src.stop(when+fade);
   }catch{try{v.src.stop();}catch{}}
  }
  function startWeb(track,b){
@@ -108,7 +108,7 @@
  function apply(){
   const track=mode==='film'&&!interlude?journey:ambient;
   if(!wants||document.hidden||friendSpeaking||(mode==='film'&&!running)){
-   stopWeb();tracks.forEach(pauseNative);return;
+   stopWeb(friendSpeaking?.30:.055);tracks.forEach(pauseNative);return;
   }
   const asset=web.get(track);
   if(useWeb&&!contextFailed&&ctx?.state!=='closed'&&asset?.state!=='failed'){

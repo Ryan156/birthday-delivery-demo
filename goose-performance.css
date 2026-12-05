@@ -1,138 +1,24 @@
 /* Qinghe audio stays above all scenes, including the invitation. */
-.score-toggle {
-  position: fixed;
-  z-index: 12;
-  right: max(14px, env(safe-area-inset-right));
-  top: max(10px, env(safe-area-inset-top));
-  min-height: 38px;
-  padding: 7px 11px;
-  border: 1px solid #c18f60;
-  border-radius: 5px;
-  background: #2c211b;
-  color: #f9dbaf;
-  font: 650 0.79rem/1.2 var(--wwm-body);
-  box-shadow: 0 2px 8px #1e140b45;
-  white-space: nowrap;
-}
-.score-toggle:is(:hover, :focus-visible) {
-  background: #503629;
-}
-.score-toggle[aria-pressed="true"] {
-  background: #4a3024;
-  color: #ffedc5;
-}
-.score-toggle:disabled {
-  opacity: 0.65;
-  cursor: default;
-}
-.opening-top,
-.film-top {
-  padding-right: 94px;
-}
-@media (max-width: 620px) {
-  .opening-top {
-    justify-content: flex-start;
-    gap: 9px;
-  }
-  .opening-top > span:first-child {
-    display: none;
-  }
-  .film-top {
-    gap: 8px;
-  }
-  .film-top > span:first-child {
-    max-width: 40%;
-    line-height: 1.17;
-  }
-}
+.score-toggle{position:fixed;z-index:12;right:max(14px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));min-height:38px;padding:7px 11px;border:1px solid #c18f60;border-radius:5px;background:#2c211b;color:#f9dbaf;font:650 .79rem/1.2 var(--wwm-body);box-shadow:0 2px 8px #1e140b45;white-space:nowrap}
+.score-toggle:is(:hover,:focus-visible){background:#503629}
+.score-toggle[aria-pressed=true]{background:#4a3024;color:#ffedc5}
+.score-toggle:disabled{opacity:.65;cursor:default}
+.opening-top,.film-top{padding-right:94px}
+@media(max-width:620px){.opening-top{justify-content:flex-start;gap:9px}.opening-top>span:first-child{display:none}.film-top{gap:8px}.film-top>span:first-child{max-width:40%;line-height:1.17}}
 /* A small character reaction layer over the real official sticker, not an invented second sticker. */
-.cut-pose .eye {
-  display: none;
-}
-.cut-screen[data-expression="alert"] .eye-alert,
-.cut-screen[data-expression="squint"] .eye-squint,
-.cut-screen[data-expression="startled"] .eye-startled {
-  display: block;
-}
-.cut-screen[data-expression="startled"] .cut-pose {
-  filter: drop-shadow(0 3px 5px #1d130eab);
-}
-.cut-reaction {
-  opacity: var(--reaction-alpha, 0);
-  position: absolute;
-  left: 69%;
-  top: 4%;
-  width: 42px;
-  transform: translateY(var(--reaction-hop, 0px)) rotate(8deg);
-  z-index: 3;
-  color: #ffdf94;
-  filter: drop-shadow(0 1px 1px #4b2c18);
-  pointer-events: none;
-}
-.cut-reaction svg {
-  width: 100%;
-  display: block;
-}
-.cut-reaction .question,
-.cut-reaction .surprise {
-  display: none;
-}
-.cut-screen[data-expression="squint"] .cut-reaction .question,
-.cut-screen[data-expression="startled"] .cut-reaction .surprise {
-  display: block;
-}
-@media (max-width: 620px) {
-  .cut-reaction {
-    width: 28px;
-  }
-}
+.cut-pose .eye{display:none}
+.cut-screen[data-expression=alert] .eye-alert,.cut-screen[data-expression=squint] .eye-squint,.cut-screen[data-expression=startled] .eye-startled{display:block}
+.cut-screen[data-expression=startled] .cut-pose{filter:drop-shadow(0 3px 5px #1d130eab)}
+.cut-reaction{opacity:var(--reaction-alpha,0);position:absolute;left:69%;top:4%;width:42px;transform:translateY(var(--reaction-hop,0px)) rotate(8deg);z-index:3;color:#ffdf94;filter:drop-shadow(0 1px 1px #4b2c18);pointer-events:none}
+.cut-reaction svg{width:100%;display:block}
+.cut-reaction .question,.cut-reaction .surprise{display:none}
+.cut-screen[data-expression=squint] .cut-reaction .question,.cut-screen[data-expression=startled] .cut-reaction .surprise{display:block}
+@media(max-width:620px){.cut-reaction{width:28px}}
 /* The birthday-hat goose is visible in the letter itself and the finale. */
-.film[data-shot="letter"] .film-goose {
-  width: clamp(100px, 14vw, 172px);
-  left: auto;
-  right: 0;
-  top: auto;
-  bottom: 0;
-  opacity: 0.96;
-  transform: rotate(3deg);
-  animation: little-landing 0.8s both;
-}
-.film:is([data-shot="letter"], [data-shot="sealed"], [data-shot="finale"])
-  .film-goose
-  .satchel {
-  display: none;
-}
-@media (min-width: 701px) and (max-width: 1000px) {
-  .film[data-shot="letter"] .film-goose {
-    width: clamp(74px, 11vw, 115px);
-    right: -2%;
-    bottom: 0;
-    z-index: 0;
-  }
-  .film[data-shot="letter"] .story {
-    margin-bottom: 30px;
-  }
-}
-@media (max-width: 700px) {
-  .film:is([data-shot="letter"], [data-shot="sealed"], [data-shot="finale"])
-    .screen {
-    grid-template-rows: auto 1fr;
-    align-content: center;
-    gap: 5px;
-    padding-top: 15px;
-  }
-  .film:is([data-shot="letter"], [data-shot="sealed"], [data-shot="finale"])
-    .film-goose {
-    display: block;
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    z-index: 0;
-    transform: rotate(5deg);
-    animation: none;
-    width: 83px;
-    margin: 0 auto;
-  }
+.film[data-shot=letter] .film-goose{width:clamp(100px,14vw,172px);left:auto;right:0;top:auto;bottom:0;opacity:.96;transform:rotate(3deg);animation:little-landing .8s both}
+.film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-goose .satchel{display:none}
+@media(min-width:701px) and (max-width:1000px){.film[data-shot=letter] .film-goose{width:clamp(74px,11vw,115px);right:-2%;bottom:0;z-index:0}.film[data-shot=letter] .story{margin-bottom:30px}}
+@media(max-width:700px){
+ .film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .screen{grid-template-rows:auto 1fr;align-content:center;gap:5px;padding-top:15px}
+ .film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-goose{display:block;position:relative;left:auto;right:auto;top:auto;bottom:auto;z-index:0;transform:rotate(5deg);animation:none;width:83px;margin:0 auto}
 }

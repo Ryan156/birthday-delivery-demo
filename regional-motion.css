@@ -19,6 +19,8 @@
  .cut-screen[data-location=qinchuan] [data-place=qinchuan]::after {content:'';background-image:url('regions/motion/qinchuan.webp');}
  .cut-screen[data-location=hidden] [data-place=hidden]::after {content:'';background-image:url('regions/motion/hidden-mist.webp');}
  .cut-screen[data-location=hangzhou] [data-place=hangzhou]::after {content:'';background-image:url('regions/motion/hangzhou.webp?v=2');background-size:600% 800%;}
+ .cut-screen[data-location=weiyang] [data-place=weiyang]::after {content:'';background-image:url('regions/motion/weiyang.webp');background-size:600% 800%;}
+ .cut-screen[data-location=qingzhou] [data-place=qingzhou]::after {content:'';background-image:url('regions/motion/qingzhou.webp');background-size:600% 800%;}
  .cut-screen[data-location=homeward] [data-place=homeward]::after {content:'';background-image:url('regions/motion/homeward.webp');}
  .cut-screen[data-location=wish] .cut-wish::after {content:'';background-image:url('regions/motion/love-tree.webp');}
 }

@@ -1,171 +1,56 @@
 /* Regional journey: the border and card move on the player's timeline. */
-.cut-screen .cut-region-plate {
-  background-size: cover;
-  background-position: center 55%;
-}
-.cut-region-plate[data-place="city"] {
-  background-image: url("regions/kaifeng.webp");
-  background-position: center 63%;
-}
-.cut-region-plate[data-place="palace"] {
-  background-image: url("regions/palace.webp");
-  background-position: center 58%;
-}
-.cut-region-plate[data-place="hexi"] {
-  background-image: url("regions/hexi.webp");
-  background-position: center 59%;
-}
-.cut-region-plate[data-place="qinchuan"] {
-  background-image: url("regions/qinchuan.webp");
-  background-position: center 58%;
-}
-.cut-region-plate[data-place="hidden"] {
-  background-image: url("regions/hidden.webp");
-  background-position: center 61%;
-}
-.cut-region-plate[data-place="hutuo"] {
-  background-image: url("regions/hutuo.webp");
-  background-position: center 62%;
-}
-.cut-region-plate[data-place="hangzhou"] {
-  background-image: url("regions/hangzhou.webp?v=2");
-  background-position: center;
-}
-.cut-region-plate[data-place="homeward"] {
-  background-image: url("cut-qinghe-ferry.jpg");
-  background-position: center 61%;
-}
-.cut-screen[data-location="city"] [data-place="city"],
-.cut-screen[data-location="palace"] [data-place="palace"],
-.cut-screen[data-location="hexi"] [data-place="hexi"],
-.cut-screen[data-location="qinchuan"] [data-place="qinchuan"],
-.cut-screen[data-location="hidden"] [data-place="hidden"],
-.cut-screen[data-location="hutuo"] [data-place="hutuo"],
-.cut-screen[data-location="hangzhou"] [data-place="hangzhou"],
-.cut-screen[data-location="homeward"] [data-place="homeward"] {
-  opacity: 1;
-  z-index: -3;
-}
-.cut-screen[data-travel="true"] .cut-reeds,
-.cut-screen[data-travel="true"] .cut-leaf {
-  opacity: 0;
-}
-.cut-screen[data-travel="true"] .cut-bird {
-  filter: drop-shadow(1px 4px 2px #1b140c40);
-}
-.cut-screen[data-travel="true"] .cut-card {
-  box-shadow: 0 3px 7px #2d160c55;
-}
-.cut-route-stop {
-  position: absolute;
-  z-index: 5;
-  left: clamp(15px, 5.3vw, 76px);
-  top: clamp(31px, 11%, 91px);
-  pointer-events: none;
-  text-shadow: 0 2px 13px #100e0c;
-  padding: 0.3em 0.75em 0.35em 0.8em;
-  border-left: 2px solid #e4b373;
-  color: #fff2d5;
-  background: linear-gradient(90deg, #111511b0, transparent);
-  opacity: var(--route-label, 0);
-  max-width: 80%;
-}
-.cut-route-stop strong {
-  display: block;
-  font: 400 clamp(1.15rem, 3vw, 2.75rem)/1.12 var(--wwm-display);
-  letter-spacing: 0.064em;
-}
-.cut-route-stop span {
-  display: block;
-  font: 650 clamp(0.65rem, 1.35vw, 0.94rem)/1.4 var(--wwm-body);
-  color: #ffdfa4;
-  margin-top: 0.25em;
-}
-.cut-route-wind {
-  position: absolute;
-  inset: -10%;
-  z-index: 3;
-  pointer-events: none;
-  opacity: var(--route-wind, 0);
-  background: linear-gradient(
-    118deg,
-    transparent 10%,
-    #f7dfb525 31%,
-    #f8dfad57 45%,
-    #f7e9c32b 56%,
-    transparent 70%
-  );
-  transform: translateX(var(--route-swipe, 0%));
-  mix-blend-mode: screen;
-}
-.cut-screen[data-location="hidden"] .cut-haze {
-  background: radial-gradient(ellipse at 72% 18%, #bfefd266, transparent 58%);
-}
-.cut-screen[data-location="hutuo"] .cut-haze {
-  background: radial-gradient(ellipse at 72% 30%, #dbd3a877, transparent 62%);
-}
-@media (prefers-reduced-motion: reduce) {
-  .cut-route-wind {
-    display: none;
-  }
-}
+.cut-screen .cut-region-plate{background-size:cover;background-position:center 55%}
+.cut-region-plate[data-place=city]{background-image:url('regions/kaifeng.webp');background-position:center 63%}
+.cut-region-plate[data-place=palace]{background-image:url('regions/palace.webp');background-position:center 58%}
+.cut-region-plate[data-place=hexi]{background-image:url('regions/hexi.webp');background-position:center 59%}
+.cut-region-plate[data-place=qinchuan]{background-image:url('regions/qinchuan.webp');background-position:center 58%}
+.cut-region-plate[data-place=hidden]{background-image:url('regions/hidden.webp');background-position:center 61%}
+.cut-region-plate[data-place=hutuo]{background-image:url('regions/hutuo.webp');background-position:center 62%}
+.cut-region-plate[data-place=homeward]{background-image:url('cut-qinghe-ferry.jpg');background-position:center 61%}
+.cut-screen[data-location=city] [data-place=city],.cut-screen[data-location=palace] [data-place=palace],
+.cut-screen[data-location=hexi] [data-place=hexi],.cut-screen[data-location=qinchuan] [data-place=qinchuan],
+.cut-screen[data-location=hidden] [data-place=hidden],.cut-screen[data-location=hutuo] [data-place=hutuo],
+.cut-screen[data-location=homeward] [data-place=homeward]{opacity:1;z-index:-3}
+.cut-screen[data-travel=true] .cut-reeds,.cut-screen[data-travel=true] .cut-leaf{opacity:0}
+.cut-screen[data-travel=true] .cut-bird{filter:drop-shadow(1px 4px 2px #1b140c40)}
+.cut-screen[data-travel=true] .cut-card{box-shadow:0 3px 7px #2d160c55}
+.cut-route-stop{position:absolute;z-index:5;left:clamp(15px,5.3vw,76px);top:clamp(31px,11%,91px);pointer-events:none;text-shadow:0 2px 13px #100e0c;
+ padding:.3em .75em .35em .8em;border-left:2px solid #e4b373;color:#fff2d5;background:linear-gradient(90deg,#111511b0,transparent);
+ opacity:var(--route-label,0);max-width:80%}
+.cut-route-stop strong{display:block;font:400 clamp(1.15rem,3vw,2.75rem)/1.12 var(--wwm-display);letter-spacing:.064em}
+.cut-route-stop span{display:block;font:650 clamp(.65rem,1.35vw,.94rem)/1.4 var(--wwm-body);color:#ffdfa4;margin-top:.25em}
+.cut-route-wind{position:absolute;inset:-10%;z-index:3;pointer-events:none;opacity:var(--route-wind,0);
+ background:linear-gradient(118deg,transparent 10%,#f7dfb525 31%,#f8dfad57 45%,#f7e9c32b 56%,transparent 70%);
+ transform:translateX(var(--route-swipe,0%));mix-blend-mode:screen}
+.cut-screen[data-location=hidden] .cut-haze{background:radial-gradient(ellipse at 72% 18%,#bfefd266,transparent 58%)}
+.cut-screen[data-location=hutuo] .cut-haze{background:radial-gradient(ellipse at 72% 30%,#dbd3a877,transparent 62%)}
+@media(prefers-reduced-motion:reduce){.cut-route-wind{display:none}}
+
 
 /* Keep all first-act plates in Qinghe; move the original animated reedbank
    to Hutuo, where the official developer letter locates it. */
-.cut-screen .cut-path {
-  background-image: url("regions/qinghe-path.webp");
-  background-position: center 64%;
-}
-.cut-screen .cut-river {
-  background-image: url("cut-qinghe-ferry.jpg");
-  background-position: left bottom;
-}
-.cut-screen .cut-live {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  left: 0;
-  top: 0;
-  background-image: url("cut-qinghe-ferry.jpg");
-  background-size: cover;
-  background-position: left 82%;
-  transform: translate(var(--camera-x), var(--camera-y)) scale(var(--camera)) !important;
-}
-.cut-screen[data-location="hutuo"] .cut-live {
-  width: max(100%, calc(100cqh * 2.06349));
-  height: auto;
-  aspect-ratio: 520/252;
-  left: 50%;
-  top: 50%;
-  background-image: url("cut-reedbank-motion.webp");
-  background-size: 600% 400%;
-  background-position: var(--reel-x) var(--reel-y);
-  transform: translate(
-      calc(-50% + var(--camera-x)),
-      calc(-50% + var(--camera-y))
-    )
-    scale(var(--camera)) !important;
-  opacity: 1;
-  z-index: -3;
-}
-.cut-screen[data-location="hutuo"] .cut-region-plate[data-place="hutuo"] {
-  opacity: 1;
-  z-index: -4;
-}
+.cut-screen .cut-path{background-image:url('regions/qinghe-path.webp');background-position:center 64%}
+.cut-screen .cut-river{background-image:url('cut-qinghe-ferry.jpg');background-position:left bottom}
+.cut-screen .cut-live{width:100%;height:100%;aspect-ratio:auto;left:0;top:0;background-image:url('cut-qinghe-ferry.jpg');background-size:cover;background-position:left 82%;transform:translate(var(--camera-x),var(--camera-y)) scale(var(--camera))!important}
+.cut-screen[data-location=hutuo] .cut-live{width:max(100%,calc(100cqh * 2.06349));height:auto;aspect-ratio:520/252;left:50%;top:50%;background-image:url('cut-reedbank-motion.webp');background-size:600% 400%;background-position:var(--reel-x) var(--reel-y);transform:translate(calc(-50% + var(--camera-x)),calc(-50% + var(--camera-y))) scale(var(--camera))!important;opacity:1;z-index:-3}
+.cut-screen[data-location=hutuo] .cut-region-plate[data-place=hutuo]{opacity:1;z-index:-4}
+
+.cut-region-plate[data-place=hangzhou]{background-image:url('regions/hangzhou.webp?v=2');background-position:center}
+.cut-screen[data-location=hangzhou] [data-place=hangzhou]{opacity:1;z-index:-3}
 
 /* Official hull cut from the CN West Lake boating footage. */
 .cut-rowboat, .cut-row-oar {display:none;position:absolute;pointer-events:none}
-.cut-screen[data-location=hangzhou] .cut-shadow {display:none}
-.cut-screen[data-location=hangzhou] .cut-pose {
+.cut-screen:is([data-location=hangzhou],[data-location=qingzhou]) .cut-shadow {display:none}
+.cut-screen:is([data-location=hangzhou],[data-location=qingzhou]) .cut-pose {
   clip-path: inset(-50% -50% 13% -50%);
 }
-.cut-screen[data-location=hangzhou] .cut-rowboat {
+.cut-screen:is([data-location=hangzhou],[data-location=qingzhou]) .cut-rowboat {
   display:block;z-index:3;
   left:50%;top:84%;width:152%;max-width:none;height:auto;
   transform:translateX(-50%);
   filter:drop-shadow(0 2px 2px #12212e98);
 }
-.cut-screen[data-location=hangzhou] .cut-row-oar {
+.cut-screen:is([data-location=hangzhou],[data-location=qingzhou]) .cut-row-oar {
   display:block;z-index:4;
   left:56%;top:71%;width:12%;height:48%;
   transform-origin:50% 12%;
@@ -232,4 +117,79 @@
 .cut-lake-words b { display:block; margin-top:1px; font-size:clamp(.82rem,1.9cqw,1rem); }
 @media (max-width:550px) {
   .cut-lake-boat, .cut-lake-dialogue { left:64%; }
+}
+
+.cut-region-plate[data-place=weiyang]{background-image:url('regions/weiyang.webp');background-position:center}
+.cut-screen[data-location=weiyang] [data-place=weiyang]{opacity:1;z-index:-3}
+
+.cut-region-plate[data-place=qingzhou]{background-image:url('regions/qingzhou.webp');background-position:center}
+.cut-screen[data-location=qingzhou] [data-place=qingzhou]{opacity:1;z-index:-3}
+
+/* Weiyang: lightness stunt on the story clock, behind the envelope and goose. */
+.cut-lightness[hidden] {display:none !important}
+.cut-lightness {position:absolute;inset:0;z-index:1;pointer-events:none}
+.cut-lightness > svg {position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.cut-lightness-ink,.cut-lightness-step {
+  fill:none;stroke:#f4eed6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 3px #e6d3a7a8);
+}
+#cut-lightness-tail-b {stroke:#d3ecf4;stroke-width:1.65}
+.cut-lightness-step {stroke:#f7dec0;stroke-width:1.2}
+.cut-lightness-bird {
+  position:absolute;left:var(--lx,0%);top:var(--ly,0%);opacity:var(--la,0);
+  width:clamp(51px,min(11.2cqw,18cqh),132px);aspect-ratio:1;
+  transform:translate(-50%,-50%) rotate(var(--lb,0deg)) scale(var(--ls,1))
+    scaleY(var(--lq,1));
+  filter:drop-shadow(0 3px 4px #0a14249c);
+}
+.cut-lightness-bird img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;}
+.cut-lightness-bird[data-phase=ready] .cut-lightness-air,
+.cut-lightness-bird[data-phase=air] .cut-lightness-ready {display:none}
+@media(prefers-reduced-motion:reduce) {.cut-lightness > svg {display:none}}
+
+/* Qingzhou's airborne Guardian Palm: behind the letter and the rowing goose. */
+.cut-palm[hidden]{display:none !important}
+.cut-palm{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cut-palm-apparition{
+  position:absolute;left:70%;top:32%;width:clamp(140px,min(37cqw,62cqh),480px);
+  aspect-ratio:390/400;opacity:var(--palm-shine,0);
+  transform:translate(-50%,-48%) scale(var(--palm-reveal,1));
+}
+.cut-palm-apparition img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  filter:brightness(1.22) drop-shadow(0 0 7px #fbb72a6b);
+}
+.cut-palm-aureole{
+  position:absolute;left:50%;top:35%;width:77%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#fff0a435 0%,#f8c8641b 58%,#ffe29355 60%,transparent 64%);
+  transform:translate(-50%,-50%);
+}
+.cut-palm-skiff{
+  position:absolute;left:82%;top:71%;width:clamp(45px,min(10.4cqw,17cqh),125px);
+  transform:translate(-50%,var(--palm-skiff-y,0px));filter:brightness(.80) saturate(.76);
+}
+.cut-palm-actor{
+  position:absolute;left:var(--palm-x,82%);top:var(--palm-y,67%);
+  width:clamp(49px,min(10.8cqw,16cqh),119px);aspect-ratio:1;
+  opacity:var(--palm-actor-in,1);
+  transform:translate(-50%,-50%) rotate(var(--palm-r,0deg)) scale(var(--palm-s,1)) scaleY(var(--palm-q,1));
+  clip-path:inset(-35% -25% calc(var(--palm-wet,0)*100%) -25%);
+  filter:drop-shadow(0 0 calc(7px*var(--palm-shine,0)) #ffe08bab);
+}
+.cut-palm-actor img{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cut-palm-actor[data-phase=ready] .cut-palm-ready,
+.cut-palm-actor[data-phase=air] .cut-palm-air,
+.cut-palm-actor[data-phase=wet] .cut-palm-dunk{display:block}
+.cut-palm-splash{
+  position:absolute;left:69%;top:77%;width:clamp(66px,min(14cqw,21cqh),155px);
+  transform:translate(-50%,-86%);overflow:visible;
+}
+.cut-palm-splash path{opacity:var(--palm-splash,0);stroke:#f3f5e1;fill:#bcdee69c;stroke-width:1.6;stroke-linecap:round}
+.cut-palm-splash path:last-child{fill:none}
+.cut-palm-ripples{opacity:var(--palm-ripple,0);stroke:#dbe4df;stroke-width:1.2;fill:none}
+.cut-palm-plop{
+  position:absolute;left:66%;top:68%;opacity:var(--palm-plop,0);
+  color:#f7eddb;font-size:clamp(13px,2.4cqw,24px);font-style:italic;
+  text-shadow:0 1px 5px #172a3f,0 0 8px #1f3347;
+  transform:translate(-50%,var(--palm-plop-y,0px)) rotate(-8deg);
 }
