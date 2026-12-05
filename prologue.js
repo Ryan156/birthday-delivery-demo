@@ -44,9 +44,9 @@
   return readingClock[readingClock.length-1][to];
  }
  const viewTime=t=>mapTime(t,0), storyTime=t=>mapTime(t,1);
- // One forward-only score covers the full chase, including the detour.
+ // A single regional mix follows the reading clock and carries Qinghe into the wishes.
  function syncScore(t,playing){
-  window.BIRTHDAY_SCORE?.sync(viewTime(t),playing);
+  window.BIRTHDAY_SCORE?.sync(viewTime(t),playing,t>=DURATION);
  }
  const regionalReels={"grove":"grove","path":"path","ferry":"ferry","river":"water","live":"water","city":"kaifeng","palace":"palace","hexi":"hexi","qinchuan":"qinchuan","hidden":"hidden-mist","hangzhou":"hangzhou","weiyang":"weiyang","qingzhou":"qingzhou","homeward":"homeward","wish":"love-tree"};
  const warmed = new Set();
@@ -730,7 +730,7 @@
  }
  function tick(now){
   if(!running)return;
-  const delta=last===null?0:Math.min(100,Math.max(0,now-last))/1000;
+  const delta=last===null?0:Math.max(0,now-last)/1000;
   const next=storyTime(viewTime(elapsed)+delta);
   const stop=stops[stopIndex];
   if(stop&&next>=stop.at){
