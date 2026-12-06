@@ -1,0 +1,306 @@
+/* Move the envelope and its decals as one piece. */
+.sticker-envelope-wrap{
+ position:relative;
+ display:block;
+ transform-origin:center bottom;
+ transition:transform .22s ease;
+}
+.sticker-envelope-wrap .envelope-face{width:clamp(176px,33vw,220px)}
+.envelope:is(:hover,:active) .sticker-envelope-wrap .envelope-face{transform:none}
+@media(hover:hover) and (pointer:fine){
+ .envelope:hover .sticker-envelope-wrap{transform:translateY(-5px) rotate(-3deg)}
+}
+.envelope:active .sticker-envelope-wrap{transform:scale(.97) rotate(2deg)}
+
+.wish-stickers{
+ --sticker-size:clamp(64px,10vw,92px);
+ position:relative;
+ display:block;
+ isolation:isolate;
+ pointer-events:none;
+ user-select:none;
+ width:calc(1.47 * var(--sticker-size));
+ height:var(--sticker-size);
+}
+.wish-stickers img{
+ display:block;
+ position:absolute;
+ inset:0 auto auto 0;
+ width:var(--sticker-size);
+ height:var(--sticker-size);
+ object-fit:contain;
+ transform:rotate(-13deg);
+ filter:drop-shadow(0 2px 1px #4f2d3260);
+}
+.wish-stickers img:nth-child(2){left:auto;right:0;top:12%;height:82%;width:50%;transform:rotate(15deg)}
+.wish-stickers img:nth-child(3){left:56%;top:45%;height:56%;width:35%;transform:rotate(12deg)}
+.wish-stickers--envelope{
+ position:absolute;
+ z-index:2;
+ right:clamp(-24px,-2.5vw,-14px);
+ bottom:1px;
+ transform:rotate(-3deg);
+}
+
+/* A top margin gives the corner art space without shifting the heading. */
+.film[data-shot=letter] .story:has(.wish-stickers--paper:not([hidden])){
+ --paper-sticker-size:clamp(66px,8.8vw,92px);
+ --paper-sticker-top:clamp(9px,1.45vw,18px);
+ padding-top:calc(.92 * var(--paper-sticker-size) + var(--paper-sticker-top));
+}
+.film[data-shot=letter] .story:has(.wish-stickers--paper:not([hidden]))::before{margin-bottom:10px}
+.wish-stickers--paper{
+ --sticker-size:var(--paper-sticker-size,66px);
+ position:absolute;
+ z-index:1;
+ top:var(--paper-sticker-top,9px);
+ right:clamp(14px,3.3vw,32px);
+}
+.wish-stickers[data-kit="milk-and-cores"] img:first-child{left:2%;top:13%;height:83%;width:47%}
+.wish-stickers[data-kit="milk-and-cores"] img:nth-child(2){right:4%;top:0}
+.wish-stickers[data-kit="milk-and-cores"] img:nth-child(3){left:54%;top:51%;height:53%}
+.wish-stickers[data-kit="core-stack"][data-charm] img.wish-plush{
+ inset:0 auto auto 0;width:73%;height:100%;transform:rotate(-8deg);z-index:2;
+}
+.wish-stickers[data-kit="core-stack"][data-charm] img:nth-child(2){
+ inset:auto 0 19% auto;width:40%;height:56%;transform:rotate(16deg);z-index:1;
+}
+.wish-stickers[data-kit="core-stack"] .wish-sticker-quantity{z-index:3;}
+.wish-sticker-quantity{
+ position:absolute;
+ bottom:-1%;
+ right:0;
+ transform:rotate(9deg);
+ border:2px solid #fff9ea;
+ border-radius:5px;
+ background:#8f3c2a;
+ box-shadow:0 1px 2px #552d267a;
+ color:#fff1cc;
+ padding:2px 5px;
+ font:800 clamp(.75rem,1.9vw,1.02rem)/1 var(--wwm-body);
+ letter-spacing:.035em;
+}
+@media(max-width:760px) and (orientation:landscape){
+ .wish-stickers--envelope{--sticker-size:68px}
+ .film[data-shot=letter] .story:has(.wish-stickers--paper:not([hidden])){--paper-sticker-size:66px}
+}
+@media(max-width:420px) and (orientation:portrait){
+ .wish-stickers--paper{right:12px}
+ .wish-stickers--envelope{right:-21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .envelope:is(:hover,:active) .sticker-envelope-wrap{transform:none;transition:none}
+}
+
+/* Idle motion for the wishes. Keep the seal button and navigation stationary. */
+@media(prefers-reduced-motion:no-preference){
+ .film{
+  --wish-envelope-lift:-7px;
+  --wish-paper-lift:-4px;
+  --wish-goose-lift:-8px;
+ }
+ .film[data-shot=sealed] .sticker-envelope-wrap{
+  animation:wish-envelope-float 4.4s ease-in-out .38s infinite;
+ }
+ .film[data-shot=letter] .story.reveal{
+  animation:card-open .62s cubic-bezier(.16,.67,.32,1) both,
+   wish-paper-float 5.6s ease-in-out .62s infinite;
+ }
+ .film:is([data-shot=sealed],[data-shot=letter],[data-shot=finale]) .film-goose svg{
+  transform-box:fill-box;
+  transform-origin:45% 87%;
+  animation:wish-goose-float 4s ease-in-out .38s infinite;
+ }
+ @media(max-width:760px),(max-height:500px){
+  .film{
+   --wish-envelope-lift:-5px;
+   --wish-paper-lift:-3px;
+   --wish-goose-lift:-6px;
+  }
+ }
+}
+@keyframes wish-envelope-float{
+ 0%,100%{translate:0 0;rotate:0deg}
+ 50%{translate:0 var(--wish-envelope-lift);rotate:1deg}
+}
+@keyframes wish-paper-float{
+ 0%,100%{translate:0 0}
+ 50%{translate:0 var(--wish-paper-lift)}
+}
+@keyframes wish-goose-float{
+ 0%,100%{transform:translateY(0) rotate(0)}
+ 50%{transform:translateY(var(--wish-goose-lift)) rotate(1.5deg)}
+}
+
+/* A one-shot reaction on opening a sealed letter. The card never waits. */
+@media(prefers-reduced-motion:no-preference){
+ .wish-stickers--paper.seal-reaction > *{
+  --seal-delay:.10s;
+  animation:wish-seal-pop .42s cubic-bezier(.19,.66,.3,1) var(--seal-delay) both;
+ }
+ .wish-stickers--paper.seal-reaction > :nth-child(2){--seal-delay:.16s}
+ .wish-stickers--paper.seal-reaction > :nth-child(3){--seal-delay:.22s}
+ .wish-stickers--paper.seal-reaction > :nth-child(4){--seal-delay:.27s}
+ .wish-stickers--paper[data-kit="milk-and-cores"].seal-reaction > :first-child{
+  transform-origin:50% 86%;
+  animation:wish-seal-wobble .54s ease-out .06s both;
+ }
+ .wish-stickers--paper[data-kit="early-core"].seal-reaction > :first-child{--seal-delay:.23s}
+ .wish-stickers--paper[data-kit="early-core"].seal-reaction > :nth-child(2){
+  animation:wish-seal-early-core .36s ease-out both;
+ }
+}
+@keyframes wish-seal-pop{
+ 0%{opacity:0;translate:0 7px;scale:.9}
+ 63%{opacity:1;translate:0 -2px;scale:1.04}
+ 100%{opacity:1;translate:0 0;scale:1}
+}
+@keyframes wish-seal-wobble{
+ 0%{opacity:0;translate:0 3px;rotate:-7deg}
+ 29%{opacity:1;translate:0 0;rotate:9deg}
+ 58%{rotate:-6deg}
+ 80%{rotate:3deg}
+ 100%{opacity:1;translate:0 0;rotate:0deg}
+}
+@keyframes wish-seal-early-core{
+ 0%{opacity:0;translate:0 -10px;scale:.92}
+ 48%{opacity:1;translate:0 2px;scale:1.04}
+ 72%{translate:0 -2px}
+ 100%{opacity:1;translate:0 0;scale:1}
+}
+
+/* Pressed wax and a shared, slightly crooked courier stamp. */
+.envelope-face .letter-seal{
+ --wax-light:#b55c45;
+ --wax-dark:#7b2c25;
+ --wax-edge:#a44234;
+ width:clamp(35px,5.4vw,43px);
+ top:56%;
+ border:1px solid var(--wax-edge);
+ border-radius:46% 53% 45% 49%;
+ background:radial-gradient(circle at 36% 25%,var(--wax-light),var(--wax-dark) 78%);
+ color:#fff0c7;
+ box-shadow:inset 0 1px 2px #fff3c45c,inset 0 -2px 2px #29201959,0 2px 3px #56382777;
+ transform:translate(-50%,-50%) rotate(-6deg);
+}
+.letter-seal::before{content:'';position:absolute;inset:3px;border:1px solid currentColor;border-radius:50%;opacity:.42}
+.letter-seal[data-kit="milk-and-cores"]{--wax-light:#af6439;--wax-dark:#80361e;--wax-edge:#91432a}
+.letter-seal[data-kit="warm-wishes"]{--wax-light:#b95c70;--wax-dark:#823448;--wax-edge:#9f465b}
+.letter-seal[data-kit="snow-pup"]{--wax-light:#738488;--wax-dark:#3a535c;--wax-edge:#4a626d}
+.letter-seal[data-kit="early-core"]{--wax-light:#42716d;--wax-dark:#244744;--wax-edge:#30605b}
+.letter-seal[data-kit="artist"]{--wax-light:#c45041;--wax-dark:#922923;--wax-edge:#a7382c}
+.letter-seal[data-kit="core-stack"]{--wax-light:#9d6a32;--wax-dark:#623319;--wax-edge:#854b27}
+.letter-seal[data-kit="mirror-luck"]{--wax-light:#7e7185;--wax-dark:#48384d;--wax-edge:#644e6b}
+.letter-seal-art{display:none;width:74%;height:74%;filter:drop-shadow(0 1px 0 #28160490)}
+.letter-seal[data-kit] .letter-seal-art{display:block}
+.letter-seal[data-kit] .letter-seal-fallback{display:none}
+.goose-delivery-stamp{
+ position:absolute;z-index:2;
+ top:12%;left:7%;
+ width:clamp(34px,6.5vw,48px);
+ height:auto;aspect-ratio:1;
+ color:#883e2c;opacity:.83;
+ transform:rotate(-13deg);
+}
+
+/* Keep the guessing clues above the fold on short landscape screens. */
+@media(orientation:landscape) and (min-width:540px) and (max-height:480px){
+ .film[data-shot=sealed] .screen{
+  grid-template-columns:clamp(66px,13vw,120px) minmax(0,1fr);
+  grid-template-rows:auto;
+  gap:8px;
+  align-content:center;
+  padding:10px 0;
+ }
+ .film[data-shot=sealed] .film-goose{
+  display:block;position:relative;
+  inset:auto;z-index:0;
+  width:clamp(56px,10vw,102px);
+  margin:0;animation:none;
+ }
+ .film[data-shot=sealed] .story{padding:12px 16px 13px}
+ .film[data-shot=sealed] h2{font-size:clamp(1.65rem,4.6vw,2.15rem);margin:3px 0 4px}
+ .film[data-shot=sealed] .envelope{margin:0 auto;gap:4px;padding:4px 7px}
+ .film[data-shot=sealed] .sticker-envelope-wrap .envelope-face{width:clamp(155px,32vw,182px)}
+}
+@media(orientation:landscape) and (min-width:540px) and (max-height:480px){
+ .film[data-shot=sealed] .film-controls{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:8px;padding:7px 0 calc(8px + env(safe-area-inset-bottom,0px));
+ }
+ .film[data-shot=sealed] .film-controls #back{grid-row:1;grid-column:1}
+ .film[data-shot=sealed] .film-controls #advance{grid-row:1;grid-column:3}
+ .film[data-shot=sealed] .film-progress{grid-row:1;grid-column:2;max-width:none}
+}
+
+/* Plush charms follow the two wishes from envelope to paper. */
+.wish-stickers--envelope[data-charm]{
+ --plave-size:clamp(74px,12vw,102px);
+ width:calc(1.16 * var(--plave-size));
+ height:var(--plave-size);
+ right:clamp(-25px,-3vw,-16px);
+ bottom:4px;
+}
+.wish-stickers--envelope[data-charm] .wish-plush{
+ inset:0 auto auto 0;
+ width:78%;height:100%;
+ transform:rotate(9deg);
+ z-index:2;
+}
+.wish-stickers--envelope[data-charm] img:nth-child(2){
+ inset:auto 0 5% auto;
+ width:34%;height:44%;
+ opacity:.91;
+ transform:rotate(18deg);
+ z-index:1;
+}
+@media(orientation:landscape) and (max-height:480px){
+ .wish-stickers--envelope[data-charm]{--plave-size:76px}
+}
+
+/* Keep the plush clear of the title and let the corner art settle together. */
+.wish-stickers--paper[data-charm] .wish-plush{
+ width:76%;height:100%;
+ transform:rotate(-8deg);
+ z-index:2;
+}
+.wish-stickers--paper[data-charm] img:nth-child(2){
+ inset:auto 0 4% auto;
+ width:36%;height:48%;
+ z-index:1;
+}
+
+/* Bocchi’s plush is the main clue; the early Core stays in front. */
+.wish-stickers[data-kit="early-core"][data-charm] .wish-plush{
+ filter:drop-shadow(0 2px 1px #72474575);
+}
+.wish-stickers[data-kit="early-core"][data-charm] img:nth-child(2){
+ right:0;
+ width:40%;
+ height:48%;
+ z-index:3;
+}
+
+/* Give the taller plush photo room on both pieces of stationery. */
+.wish-stickers[data-kit="early-core"][data-charm] .wish-plush{
+ transform:rotate(-5deg);
+}
+
+/* Keep the shirt print as the lead clue, with the milk joke beside it. */
+.wish-stickers[data-kit="milk-and-cores"][data-charm] img.wish-plush{
+ inset:0 auto auto 0;width:77%;height:100%;
+ transform:rotate(-9deg);z-index:2;
+}
+.wish-stickers[data-kit="milk-and-cores"][data-charm] img:nth-child(2){
+ inset:auto 0 2% auto;width:47%;height:47%;
+ transform:rotate(10deg);z-index:3;
+}
+@media(prefers-reduced-motion:no-preference){
+ .wish-stickers--paper[data-kit="milk-and-cores"][data-charm].seal-reaction > .wish-plush{
+  animation:wish-seal-pop .42s cubic-bezier(.19,.66,.3,1) .10s both;
+ }
+ .wish-stickers--paper[data-kit="milk-and-cores"][data-charm].seal-reaction > :nth-child(2){
+  transform-origin:50% 86%;
+  animation:wish-seal-wobble .54s ease-out .06s both;
+ }
+}

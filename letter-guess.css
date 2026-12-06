@@ -1,0 +1,59 @@
+/* Goose Post: optional sender guesses, with the original envelope in view. */
+.film[data-shot=sealed][data-shot] .story[data-guessing] {
+ display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr);
+ align-items:center;column-gap:clamp(16px,4vw,40px);
+ padding:clamp(17px,3.5vw,35px);
+}
+.story[data-guessing] :is(.eyebrow,h2){grid-column:1/-1}
+.film .story[data-guessing] h2{font-size:clamp(1.65rem,5vw,3.45rem);margin:3px 0 12px}
+.film .story[data-guessing] .envelope{margin:0;min-width:0;width:100%;font-size:.86rem;cursor:default}
+.film .story[data-guessing] .envelope-face{width:clamp(118px,24vw,194px)}
+.letter-guess{min-width:0;font-family:var(--wwm-body)}
+.letter-guess-clue{font-size:.9rem;line-height:1.25;color:#5c3929}
+#letter-guess-status{font-size:.82rem;color:#752f21;font-weight:bold;min-height:1.2em;margin:4px 0 7px}
+.letter-guess-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.letter-guess-options button{
+ min-height:44px;min-width:0;padding:3px 4px;border:1px solid #a26948;border-radius:3px;
+ background:#ffebbf;box-shadow:inset 0 0 0 1px #fff5d5;color:#542e22;
+ font:700 .88rem/1.15 var(--wwm-body);overflow-wrap:anywhere;
+}
+.letter-guess-options button:is(:hover,:focus-visible):not([aria-disabled=true]){background:#f9d99e;outline:2px solid #813d2b;outline-offset:1px}
+.letter-guess-options button[aria-disabled=true]{background:#ebd3aa;color:#735344;text-decoration:line-through;cursor:default;box-shadow:none}
+.letter-guess-result{display:flex;align-items:center;justify-content:center;gap:7px;margin:4px auto 11px;color:#7c3827;font:700 .88rem/1.3 var(--wwm-body);text-align:center}
+.guess-goose-cheer{width:clamp(76px,14vw,96px);height:auto;aspect-ratio:282/275;flex:none;overflow:visible;display:block;filter:drop-shadow(0 2px 2px #69442b42)}
+.guess-cheer-bounce,.guess-cheer-head,.guess-cheer-wing,.guess-cheer-heart,.guess-cheer-trail{transform-box:view-box}
+.guess-cheer-bounce{transform-origin:53% 91%;animation:guess-cheer-hop 1.42s ease-out both}
+.guess-cheer-head{transform-origin:53% 44%;animation:guess-cheer-honk 1.42s ease-in-out both}
+.guess-cheer-wing{transform-origin:34% 42%;animation:guess-cheer-wave 1.42s ease-in-out both}
+.guess-cheer-heart{transform-origin:72% 26%;animation:guess-cheer-heart-pop 1.42s ease-out both}
+.guess-cheer-trail{opacity:0;transform-origin:79% 16%;animation:guess-cheer-trail-pop 1.42s ease-out both}
+@keyframes guess-cheer-hop{0%{transform:translateY(4%) scale(.96,1.02)}12%{transform:scale(1.075,.90)}32%{transform:translateY(-13%) rotate(8deg) scale(.96,1.06)}50%{transform:translateY(1%) rotate(-3deg) scale(1.075,.94)}68%{transform:translateY(-5%) rotate(3deg)}100%{transform:none}}
+@keyframes guess-cheer-honk{0%,100%{transform:none}17%{transform:rotate(-8deg)}33%{transform:translateY(-3%) rotate(-18deg)}53%{transform:rotate(8deg)}70%{transform:rotate(-8deg)}}
+@keyframes guess-cheer-wave{0%,100%{transform:none}16%{transform:rotate(12deg)}33%{transform:rotate(-21deg)}53%{transform:rotate(12deg)}67%{transform:rotate(-13deg)}}
+@keyframes guess-cheer-heart-pop{0%,18%{opacity:0;transform:translate(-4%,7%) scale(.4)}42%{opacity:1;transform:translate(2%,-10%) rotate(10deg) scale(1.15)}68%{transform:translate(1%,-5%) rotate(-5deg) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes guess-cheer-trail-pop{0%,28%{opacity:0;transform:translateY(7%) scale(.65)}51%{opacity:.95;transform:translateY(-7%) rotate(9deg) scale(1.12)}87%,100%{opacity:0;transform:translate(4%,-12%) scale(.86)}}
+.letter-guess-result[data-result=right] .guess-goose-pout,.letter-guess-result[data-result=pout] .guess-goose-cheer{display:none}
+.letter-guess-result:is([data-result=right],[data-result=pout]){gap:12px;margin:4px auto 12px;max-width:34ch;text-align:left}
+.guess-goose-pout{width:clamp(76px,14vw,96px);height:auto;aspect-ratio:530/391;flex:none;overflow:visible;display:block;filter:drop-shadow(0 2px 2px #69442b42);transform:rotate(-3deg)}
+.guess-pout-posture,.guess-pout-head,.guess-pout-sigh{transform-box:view-box}
+.guess-pout-posture{transform-origin:62% 92%;animation:guess-goose-slump 1.45s both}
+.guess-pout-head{transform-origin:55% 60%;animation:guess-goose-head-dip 1.45s both}
+.guess-pout-sigh{opacity:0;animation:guess-goose-sigh 1.45s both}
+@keyframes guess-goose-slump{0%{transform:translateY(-4%) rotate(3deg)}18%{transform:scaleY(1.045)}50%{transform:translateY(1.5%) scaleY(.90) rotate(-4deg)}67%{transform:scaleY(.95) rotate(-1deg)}100%{transform:translateY(.4%) scaleY(.96) rotate(-2deg)}}
+@keyframes guess-goose-head-dip{0%{transform:none}18%{transform:rotate(9deg) translateY(-1.4%)}44%{transform:translate(-.6%,2.5%) rotate(-24deg)}59%{transform:translateY(1.3%) rotate(-14deg)}72%{transform:translateY(1.9%) rotate(-19deg)}100%{transform:translateY(1%) rotate(-13deg)}}
+@keyframes guess-goose-sigh{0%,34%{opacity:0;transform:translate(3%,5%) scale(.88)}46%{opacity:.66}73%,100%{opacity:0;transform:translate(-8%,11%) scale(1.05)}}
+@media (max-width:480px) and (orientation:portrait){
+ .film[data-shot=sealed][data-shot] .story[data-guessing]{grid-template-columns:minmax(0,1fr);row-gap:6px}
+ .film .story[data-guessing] h2{margin:0}
+ .film .story[data-guessing] .envelope{padding:3px;gap:4px}
+}
+@media (orientation:landscape) and (max-height:480px){
+ .film[data-shot=sealed][data-shot] .story[data-guessing]{padding:11px 16px;column-gap:clamp(10px,3vw,23px)}
+ .film .story[data-guessing] h2{font-size:clamp(1.55rem,4.5vw,2.15rem);margin:2px 0 7px}
+ .letter-guess-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .letter-guess-options button{min-height:38px;font-size:.8rem}
+}
+@media (orientation:landscape) and (max-height:480px){
+ .film[data-shot=letter]:has(.letter-guess-result[data-result]:not([hidden])) .film-goose{display:none}
+ .film[data-shot=letter]:has(.letter-guess-result[data-result]:not([hidden])) .screen{grid-template-rows:auto}
+}

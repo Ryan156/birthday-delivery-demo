@@ -60,6 +60,7 @@
  const market=$('cut-market'), vendor=$('cut-vendor');
  const lookout=$('cut-lookout'), bubbleStage=$('cut-bubble-stage');
  const toadStage=$('cut-toad-scene'), taichiStage=$('cut-taichi-scene');
+ const TAI_CHI_AT=149.28;
  const velvetStage=$('cut-velvet');
  const lakeChat=$('cut-lake-chat'), lakeLines=[...lakeChat.querySelectorAll('.cut-lake-words')];
  const palm=$('cut-palm'), palmActor=$('cut-palm-actor');
@@ -344,7 +345,7 @@
   const poseT=motion?d:travelling?span*.53:f<.5?0:span;
   const posed=travelling&&motion?glide(b.pose,poseT):sample(b.pose,poseT);
   let [x,y,angle,scale,squash]=posed, face=-1;
-  let foot=0, load=0;
+  let foot=0, load=0, taiWing=0, taiHead=0;
 
   let expression=b.eye;
   if(b.id==='wake'){expression=d<.75?'rest':d<2.3?'startled':'alert';}
@@ -489,7 +490,7 @@
   }
   // Two visual riffs on Mystic Arts. They use the story clock, including on pause and replay.
   const toadScene=b.id==='walk'&&d>=1.9;
-  const taichiScene=b.id==='hutuo'&&released?.kind==='river'&&t>=149.28;
+  const taichiScene=b.id==='hutuo'&&released?.kind==='river'&&t>=TAI_CHI_AT;
   toadStage.hidden=!toadScene;taichiStage.hidden=!taichiScene;
   if(toadScene){
    const u=d-1.9, pose=motion?u:u<1.56?.7:u<3.10?2.48:u<4.95?3.56:5.8;
@@ -522,24 +523,41 @@
     '--toad-spark-a':sparks,'--toad-spark-rise':(motion?-32*ease(clamp(after/.85)):0)+'px'}))toadStage.style.setProperty(k,v);
   }
   if(taichiScene){
-   const u=t-149.28, pose=motion?u:u<1.05?.65:u<2.05?1.78:u<2.78?2.45:3.35;
-   const [fx,fy,fr]=sample([[0,57,82,-24],[1.05,57,82,-52],[1.39,61,65,-48],[1.78,63,57,-24],
-    [2.08,71,50,13],[2.37,76,58,31],[2.76,79,79,69],[3.18,80,87,80]],pose);
-   const [gx,gy,gr,ss]=sample([[0,56,77,8,1],[.65,51,77,-10,.81],[1.1,51,75,15,.98],
-    [1.56,52,73,-10,1.07],[1.79,51,73,-19,1.05],[2.14,49,77,-17,.88],
-    [2.55,52,76,-6,.95],[3.14,66,75,6,1],[3.66,84,75,7,1]],pose);
-   const weight=ease(clamp(u/.55))*(1-ease(clamp((u-2.78)/.86)));
+   // Real viewer seconds, not the expanded dialogue clock. The cast snaps,
+   // the fish rolls into one quick tail strike, then the river settles.
+   const u=audienceTime-viewTime(TAI_CHI_AT);
+   const wind=.43, tailHit=.99, plop=1.48;
+   const p=motion?u:u<wind?.24:u<.73?.54:u<1.26?tailHit:u<1.8?plop:2.05;
+   const [fx,fy,fr]=sample([[0,57.5,80,-42],[wind,57.5,80,-69],[.57,58,62,-56],
+     [.74,61.3,56,-112],[.87,65.8,61,32],[tailHit,71,65.5,14],
+     [1.13,74,68,47],[1.31,76,70,74],[plop,78,83,87],[1.63,78.5,88,92]],p);
+   const [gx,gy,gr,ss]=sample([[0,57,77,4,1],[.24,52,78,-14,.86],[wind,53,74,15,1.08],
+     [.62,52,74,3,1.02],[.85,51,74,-4,.99],[tailHit,51,74,-5,1],
+     [1.15,49,75,-22,.88],[1.38,50,77,-12,.93],[1.64,54,76,2,1],
+     [2.14,66,75,5,1]],p);
+   const weight=ease(clamp(u/.24))*(1-ease(clamp((u-1.57)/.64)));
    x=mix(x,gx,weight);y=mix(y,gy,weight);angle=mix(angle,gr,weight);squash=mix(squash,ss,weight);
    foot*=1-weight;load*=1-weight;
-   if(weight>.5)expression=u<1.67?'squint':'startled';
-   const [lx,ly,lr]=sample([[0,72,47,-22],[.65,68,51,-6],[1.24,65,53,-2],[1.78,67,53,-4],
-    [2.05,75,38,38],[2.55,88,28,75],[3.16,101,34,36],[3.66,111,40,9]],pose);
-   cx=mix(cx,lx,weight);cy=mix(cy,ly,weight);cr=mix(cr,lr,weight);
-   const ripple=motion?Math.max(pulse(u,.91,.3,1.27),pulse(u,2.78,.07,.76)*.56,.22*ease(clamp((u-2.7)/.4))):u<2.85?.63:.32;
-   const fishAlpha=motion?ease(clamp((u-1.04)/.22))*ease(clamp((2.93-u)/.31)):u>=1.05&&u<2.78?1:0;
-   const flick=motion?pulse(u,1.80,.035,.34):u>=1.05&&u<2.05?.9:0;
+   if(weight>.45)expression=u<tailHit?'squint':'startled';
+   taiWing=motion?-19*pulse(u,.24,.22,.16)+34*pulse(u,.445,.11,.18)-13*pulse(u,1.1,.13,.22):0;
+   taiHead=motion?11*pulse(u,.45,.08,.20)-12*pulse(u,1.09,.10,.24):0;
+   const [lx,ly,lr]=sample([[0,69,49,-12],[wind,65,53,-5],[.76,64,52,-4],[tailHit,69,52,8],
+     [1.12,79,40,45],[1.29,92,29,88],[1.48,108,30,145],[1.65,115,36,179]],p);
+   const lock=ease(clamp(u/.25));
+   cx=mix(cx,lx,lock);cy=mix(cy,ly,lock);cr=mix(cr,lr,lock);
+   ca*=1-ease(clamp((u-1.44)/.23));
+   const releaseFx=motion?pulse(u,wind+.07,.16,.81):u>=.37&&u<1.25?.78:0;
+   const landingFx=motion?pulse(u,plop,.075,.48):u>=1.26&&u<1.8?.64:0;
+   const air=motion?pulse(u,tailHit-.05,.15,.27):u>=.73&&u<1.26?.84:0;
+   const flick=motion?pulse(u,tailHit+.035,.065,.26):u>=.88&&u<1.26?.9:0;
+   const fishAlpha=motion?ease(clamp((u-.38)/.145))*ease(clamp((1.56-u)/.14)):u>=.37&&u<1.53?1:0;
    for(const [k,v] of Object.entries({'--mystic-a':1,'--crit-x':fx+'%','--crit-y':fy+'%','--crit-r':fr+'deg',
-    '--fish-a':fishAlpha,'--ring-a':ripple,'--ring-s':motion?.55+clamp((u-.58)/1.85)*.65:1,
+    '--fish-a':fishAlpha,'--ring-a':Math.max(releaseFx,landingFx*.78),'--ring-s':motion?mix(.51,1.42,ease(clamp((u-.34)/1.05))):1,
+    '--ring-x':u<1.30?'57.5%':'78%','--ring-y':u<1.30?'77%':'82%',
+    '--gather-a':motion?Math.max(pulse(u,.25,.2,.17),pulse(u,.46,.08,.17)*.7):u<.52?.77:0,
+    '--gather-x':(x+4)+'%','--gather-y':(y-10)+'%',
+    '--jet-a':Math.max(releaseFx,landingFx),'--jet-s':u<1.3?mix(.60,1.17,ease(clamp((u-.4)/.31))):.65,
+    '--air-turn':air,'--air-spin':(motion?mix(-60,51,ease(clamp((u-.73)/.42))):8)+'deg',
     '--mystic-hit':flick}))taichiStage.style.setProperty(k,v);
   }
   // Background chatter uses the same stage, but separate casts and locations.
@@ -636,9 +654,18 @@
  const follow=motion&&(travelling||['drift','miss','catch'].includes(b.id))?clamp((cx-55)*.081,-2.3,2.5):0;
  const peck=motion&&(b.id==='miss'||b.id==='catch') ? Math.max(0,lean)*.22:0;
   // The lifted feather tips trail the torso by a fraction of a step.
+  // Return to the pose from the bamboo grove: a last yawn, then tuck down.
+  const settlingNap=b.id==='reveal'&&d>=8.2;
+  const nap=settlingNap?(motion?ease(clamp((d-9.46)/1.45)):1):0;
+  const napYawn=motion&&settlingNap?pulse(d,8.98,.39,.49):0;
+  if(nap||napYawn){
+   x-=nap*4.05;y+=nap*2.45;scale*=1-.055*nap;angle+=7.5*nap-4.1*napYawn;
+   squash-=.24*nap-.034*napYawn;
+   if(motion&&!ready)squash+=.011*nap*Math.sin(d*2.1);
+  }
   const feather=motion?(-2.3*foot+Math.sin(d*4.7)*.9*load-5*pulse(t,69.57,.15,.72)+ (landed?12*pulse(t,124.55,.50,1.04):0)-2.8*pulse(t,afterDetour(171.7),.30,.85)):0;
-  if(wing)wing.setAttribute('transform','rotate('+((1-stone)*feather+floatUp*7+stroke*11).toFixed(2)+' 62 78)');
-  if(head)head.setAttribute('transform','translate('+peck.toFixed(2)+' 0) rotate('+((1-stone)*(lean+12*shoulder)+floatUp*11).toFixed(2)+' 131 108)');
+  if(wing)wing.setAttribute('transform','rotate('+((1-stone)*feather+floatUp*7+stroke*11+taiWing-6.4*nap).toFixed(2)+' 62 78)');
+  if(head)head.setAttribute('transform','translate('+(peck-9*nap).toFixed(2)+' '+(7*nap).toFixed(2)+') rotate('+((1-stone)*(lean+12*shoulder)+floatUp*11+taiHead+19*nap-8*napYawn).toFixed(2)+' 131 108)');
   // Reactions follow the story clock, including pauses and replays. Leave the
   // stone pose alone and use only held expressions in reduced-motion mode.
   const billCue=(cue,peak)=>peak*pulse(t,cue.at+.105,.13,.23);
@@ -659,7 +686,8 @@
   if(motion&&blinkPhase>4.73&&blinkPhase<4.85&&stone===0&&
       !waiting&&!ready&&!sleepy&&!rowing&&lost<0&&call<.1&&yawn<.1&&
       (expression==='alert'||expression==='squint'))expression='rest';
-  poseBill((1-stone)*Math.max(call,yawn*.44));
+  if(nap>.28)expression='asleep';
+  poseBill((1-stone)*Math.max(call,yawn*.44,napYawn*.53));
   if(motion&&stone===0&&(recoil||checkBack||yawn)){
    squash+=.033*yawn-.072*recoil+.030*checkBack;
    angle+=-4.8*recoil+3.1*checkBack;
@@ -692,6 +720,7 @@
    '--ground-x':x+'%','--ground-y':(y+scale*3.8+foot*2.2)+'%','--ground-size':scale,'--ground-alpha':b.bird*(sleepy?.58:.7)*(1-foot*.36),
    '--region-reel-x':(sceneryFrame%6*20)+'%','--region-reel-y':(Math.floor(sceneryFrame/6)*100/(westLake||weiyang||coast?7:3))+'%',
    '--reel-x':((frameIndex%6)*20)+'%','--reel-y':(Math.floor(frameIndex/6)*100/3)+'%',
+   '--nap-note':nap>.7?(motion?.90:.78):0,'--nap-rise':(motion?-3*ease(clamp(d-10.5)):0)+'px',
    '--dawn':light*.6,'--zzz':sleepy?(motion?.49+.3*Math.sin(t*1.25):.72):0,'--zzz-rise':motion?(-3-(t*7%24))+'px':'0px',
    '--rx':(rowing?x-9:drink?x+13:b.id==='leaf'?74-(d*5.4):cx)+'%','--ry':(rowing?y+6:drink?y-5:b.id==='leaf'?68:cy+3)+'%','--ring':.4+ring*1.38,'--ring-alpha':rippleAlpha,'--strike':splash,
    '--leaf-x':(b.id==='leaf'?89-d*8.5:motion?(t*2.4%110)-8:72)+'%','--leaf-angle':(motion?Math.sin(t)*15:6)+'deg','--reed-lean':(motion?Math.sin(t*1.14)*2.5:0)+'deg',

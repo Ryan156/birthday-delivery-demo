@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 118">
+<!-- Hand-drawn plush charm, based on the VLAST MMMM figure. -->
+<defs>
+ <linearGradient id="fur" x1="0" y1="0" x2=".22" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fffdf8"/><stop offset="1" stop-color="#e6dad2"/></linearGradient>
+ <linearGradient id="ear" x2=".18" y2="1"><stop stop-color="#c8c9ca"/><stop offset="1" stop-color="#90949b"/></linearGradient>
+</defs>
+<g fill="none" stroke-linecap="round">
+ <path d="M44 18c-7-4-11-8-8-12 3-4 12-4 16 0 4 5-1 9-7 12" stroke="#fff8ec" stroke-width="7"/>
+ <path d="M44 18c-7-4-11-8-8-12 3-4 12-4 16 0 4 5-1 9-7 12" stroke="#936838" stroke-width="3.5"/>
+ <path d="m43 14 5 5m-7-2 7-2" stroke="#ad6e47" stroke-width="2.5"/>
+</g>
+<g stroke="#fffcf5" stroke-width="6" stroke-linejoin="round" paint-order="stroke fill">
+ <path d="M22 70c-9 7-13 16-12 21 1 6 8 6 13 3l3 14c1 6 14 6 18 2l2-3 2 3c5 4 17 4 19-1l3-15c6 4 13 1 13-5 0-6-5-14-13-19Z" fill="url(#fur)"/>
+ <path d="M15 38C8 33 6 23 12 18c5-5 15-6 21 0 5 5 4 12 0 17ZM56 34c-4-7-3-13 3-17 8-6 18-2 21 5 3 7-2 14-8 17Z" fill="url(#ear)"/>
+ <path d="M45 19c20 0 32 10 37 29 4 14 4 25-8 31-12 6-45 7-58 1C5 75 3 63 7 48 12 30 24 19 45 19Z" fill="url(#fur)"/>
+</g>
+<g fill="none" stroke-linecap="round">
+ <path d="M20 18l-4 3m8 0-3 3m46-7 4 2m-6 1 5 3" stroke="#7c8188" opacity=".65" stroke-width="1.1"/>
+ <path d="M19 80c13 4 39 5 53-1m-47 22 2 6m42-7-2 7m-27-9c2-1 4-1 7 0" stroke="#aa8c82" opacity=".62" stroke-width="1.2" stroke-dasharray="2 2.5"/>
+</g>
+<path d="M27 108c5 2 10 2 15 0-2 6-16 6-17 1Zm23 0c5 2 10 2 16-1l-1 3c-3 3-11 3-15 0Z" fill="url(#ear)" opacity=".8"/>
+<ellipse cx="24" cy="63" rx="8" ry="4" fill="#f5a5ae" opacity=".62"/>
+<ellipse cx="66" cy="63" rx="8" ry="4" fill="#f5a5ae" opacity=".62"/>
+<path d="m23 48 10 2m24 0 10-2" fill="none" stroke="#44313c" stroke-width="3" stroke-linecap="round"/>
+<ellipse cx="30" cy="56" rx="4.5" ry="7.2" fill="#aa263a"/>
+<ellipse cx="60" cy="56" rx="4.5" ry="7.2" fill="#aa263a"/>
+<path d="m27 58 4-4m26 4 4-4" fill="none" stroke="#fff8f8" stroke-width="1.7" stroke-linecap="round"/>
+<circle cx="45" cy="61" r="1.25" fill="#493540"/>
+<path d="M40 69q5-7 10 0" fill="none" stroke="#493540" stroke-width="2.3" stroke-linecap="round"/>
+</svg>
