@@ -5,6 +5,9 @@
  const letters = Array.isArray(cfg.letters) ? cfg.letters.filter(x => x && typeof x === 'object') : [];
  const intro = $('river'), film = $('film'), story = $('story'), title = $('shot-title');
  const advance = $('advance'), back = $('back'), envelope = $('envelope'), keepsake = $('keepsake');
+ const envelopeDisplay = $('envelope-display'), postmark = $('goose-postmark'), receipt = $('goose-stamp-receipt');
+ const pressedPostmarks = new Set();
+ let stampTimer, stampContext, stampClip;
  const spotlight = $('spotlight-invite')
  const archiveInvite = $('goose-archive-invite'), archiveList = $('goose-archive-list');
  let archiveReading = false;
@@ -134,7 +137,7 @@
   delete story.dataset.guessing;
   guessPanel.hidden = true; guessResult.hidden = true;
   clearTimeout(timer); timer = null; shot = next; film.dataset.shot = shot;
-  artReset(); envelope.hidden = true; advance.disabled = false;
+  artReset(); envelopeDisplay.hidden = true; clearTimeout(stampTimer); receipt.textContent = ''; delete envelopeDisplay.dataset.stamping; advance.disabled = false;
   archiveInvite.hidden = true; archiveList.hidden = true;
   advance.hidden = next === 'archive' || next === 'postcard' || (next === 'letter' && archiveReading);
   postcard?.render(next, Boolean(spotlight && local(spotlight.dataset.video)));
@@ -155,7 +158,7 @@
     $('shot-label').textContent = 'A LETTER FOR YOU';
     title.textContent = 'A sealed wish';
     paragraphs('');
-    envelope.hidden = false;
+    envelopeDisplay.hidden = false; envelopeDisplay.toggleAttribute('data-stamped', pressedPostmarks.has(index));
     advance.textContent = canGuess() ? 'Guess the sender' : 'Read letter';
     $('seal-label').textContent = canGuess() ? 'Tap to guess' : 'Break the seal';
     envelope.setAttribute('aria-label', canGuess() ? 'Guess who sent this letter' : 'Break the seal and read the letter');
@@ -329,6 +332,47 @@
  });
  $('begin').addEventListener('click', start);
  advance.addEventListener('click', forward); back.addEventListener('click', previous);
+
+ // A short paper-and-wood impact, independent of the soundtrack.
+ function stampThump() {
+  const AudioEngine = window.AudioContext || window.webkitAudioContext;
+  if (!AudioEngine) return;
+  try {
+   stampContext ||= new AudioEngine();
+   const ctx = stampContext, hz = ctx.sampleRate;
+   if (!stampClip) {
+    stampClip = ctx.createBuffer(1, Math.ceil(hz*.13), hz);
+    const samples = stampClip.getChannelData(0);
+    let previous = 0, seed = 421;
+    for(let i=0;i<samples.length;i++){
+     const t=i/hz, body = Math.sin(2*Math.PI*(139*t-260*t*t))*Math.exp(-t*48);
+     seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+     previous=.67*previous+.33*(seed/2147483648-1);
+     samples[i]=Math.min(1,t*1900)*(.55*body+.38*previous*Math.exp(-t*105));
+    }
+   }
+   if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
+   const click = ctx.createBufferSource(), gain = ctx.createGain();
+   click.buffer=stampClip; gain.gain.value=.24;
+   click.connect(gain); gain.connect(ctx.destination);
+   click.onended=()=>{click.disconnect();gain.disconnect();};
+   click.start(ctx.currentTime+.075);
+  } catch {}
+ }
+ postmark.addEventListener('click', () => {
+  if (shot !== 'sealed') return;
+  pressedPostmarks.add(index);
+  envelopeDisplay.setAttribute('data-stamped', '');
+  envelopeDisplay.removeAttribute('data-stamping');
+  void postmark.offsetWidth;
+  envelopeDisplay.setAttribute('data-stamping', '');
+  stampThump();
+  receipt.textContent = 'Honk. Official Qinghe paperwork.';
+  clearTimeout(stampTimer);
+  stampTimer = setTimeout(() => {
+   envelopeDisplay.removeAttribute('data-stamping'); receipt.textContent = '';
+  }, 2700);
+ });
  envelope.addEventListener('click', startGuess);
  keepsake.addEventListener('click', () => {
   if (!imageData) return;

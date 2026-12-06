@@ -63,3 +63,50 @@
  .film[data-shot=archive] .film-controls #back{grid-row:1;grid-column:1}
  .film[data-shot=archive] .film-progress{grid-row:1;grid-column:2;max-width:none}
 }
+
+
+/* The imprint and its hit area share the envelope coordinate system. */
+#envelope-display{--postmark-size:clamp(32px,6.3vw,45px)}
+#envelope-display[hidden]{display:none}
+#envelope-display .envelope-hit,#envelope-display .goose-postmark{
+ position:absolute;border:0;padding:0;margin:0;background:transparent;color:inherit;
+ appearance:none;cursor:pointer;touch-action:manipulation;
+}
+#envelope-display .envelope-hit{inset:0 0 -28px;z-index:4;border-radius:3px}
+#envelope-display .goose-postmark{
+ top:calc(13% - 6px);left:calc(8% - 6px);z-index:5;
+ width:calc(var(--postmark-size) + 12px);height:calc(var(--postmark-size) + 12px);
+ display:grid;place-items:center;border-radius:2px;color:#8f302a;
+}
+#envelope-display .goose-postmark .goose-delivery-stamp{
+ position:static;width:var(--postmark-size);height:auto;transform:rotate(-9deg);
+}
+#envelope-display :is(.envelope-hit,.goose-postmark):focus-visible{outline:2px solid #d4ac61;outline-offset:2px}
+#envelope-display .goose-ink-print{
+ position:absolute;z-index:2;top:15%;left:33%;
+ width:clamp(20px,4.4vw,32px);height:auto;color:#8f302a;opacity:0;
+ transform:rotate(19deg);pointer-events:none;mix-blend-mode:multiply;
+}
+#envelope-display[data-stamped] .goose-ink-print{opacity:.82}
+#envelope-display[data-stamping] .goose-ink-print{animation:gooseInkPress 300ms both}
+#envelope-display[data-stamping] .goose-delivery-stamp{animation:gooseSealStrike 300ms both}
+.goose-stamp-receipt{
+ position:absolute;z-index:6;left:50%;bottom:5%;transform:translateX(-50%);
+ width:max-content;max-width:94%;padding:4px 7px;pointer-events:none;opacity:0;
+ color:#fff0ce;background:#26352e;border:1px solid #b39b6d;
+ box-shadow:inset 0 0 0 1px #141d18,0 2px 5px #33231e6e;
+ font:600 clamp(.67rem,1.7vw,.82rem)/1.25 var(--wwm-body);
+ transition:opacity .16s;
+}
+.goose-stamp-receipt:not(:empty){opacity:1}
+@keyframes gooseSealStrike{
+ 0%{transform:translateY(-7px) rotate(-16deg) scale(1.13)}
+ 29%{transform:translateY(2px) rotate(-9deg) scale(.94)}
+ 56%{transform:translateY(-1.5px) rotate(-9deg) scale(1.02)}
+ 100%{transform:rotate(-9deg)}
+}
+@keyframes gooseInkPress{0%,27%{opacity:0}33%{opacity:.96}100%{opacity:.82}}
+@media(prefers-reduced-motion:reduce){
+ #envelope-display[data-stamping] :is(.goose-delivery-stamp,.goose-ink-print){animation:none}
+ .goose-stamp-receipt{transition:none}
+}
