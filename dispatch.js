@@ -350,8 +350,8 @@
  const normalHonk = gooseSpeech.textContent.trim();
  let gooseSecretUntil = 0;
  goose.addEventListener('click', () => {
-  if (goose.classList.contains('secret-honk')) gooseSecretUntil = performance.now() + 1400;
-  const honkLine = performance.now() < gooseSecretUntil ? 'HONK. I’m a courier, not a doorbell.' : normalHonk;
+  if (goose.classList.contains('secret-honk')) gooseSecretUntil = performance.now() + 1900;
+  const honkLine = performance.now() < gooseSecretUntil ? 'Still poking? Honking Havoc. No cooldown.' : normalHonk;
   if (gooseSpeech.textContent.trim() !== honkLine) gooseSpeech.textContent = honkLine;
   clearTimeout(gooseTimer); goose.classList.remove('honk'); void goose.offsetWidth; goose.classList.add('honk');
   $('goose-speech').hidden = false; goose.setAttribute('aria-expanded','true');
