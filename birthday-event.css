@@ -157,3 +157,67 @@ body[data-scene="river"] .foot{
  #river .eyebrow::after{display:none}
  #river .goose-invitation{max-width:calc(100% + 34px);padding-inline:9px}
 }
+
+/* Give portrait its own header / stage / credits rows instead of overlaying them. */
+@media (orientation:portrait) and (max-width:700px){
+ body[data-scene="river"]{
+  --portrait-top:max(60px,calc(env(safe-area-inset-top,0px) + 56px));
+  --portrait-bottom:max(47px,calc(env(safe-area-inset-bottom,0px) + 41px));
+ }
+ body[data-scene="river"] #journey{
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;
+  min-height:100vh;min-height:100svh;min-height:100dvh;
+ }
+ body[data-scene="river"] .mast{
+  position:relative;top:auto;left:auto;margin:0 var(--event-right) 0 var(--event-x);
+  max-width:none;height:auto;min-height:var(--portrait-top);
+  padding:env(safe-area-inset-top,0px) 106px 0 2px;
+ }
+ body[data-scene="river"] .mast .brand{overflow-wrap:normal;gap:0}
+ body[data-scene="river"] .mast .brand b{white-space:nowrap;font-size:1.04rem;letter-spacing:.055em}
+ body[data-scene="river"] .mast .brand small{display:none}
+ body[data-scene="river"] .score-toggle{
+  top:max(8px,calc(env(safe-area-inset-top,0px) + 5px));min-height:44px
+ }
+ body[data-scene="river"] .festival-bg::before{top:var(--portrait-top);bottom:var(--portrait-bottom)}
+ body[data-scene="river"] .festival-bg::after{top:calc(var(--portrait-top) - 3px);bottom:calc(var(--portrait-bottom) - 3px)}
+ body[data-scene="river"] #river{
+  min-height:0;padding:clamp(10px,2.4svh,24px) calc(var(--event-right) + 11px);
+  padding-left:calc(var(--event-x) + 11px);
+ }
+ #river .event-inner{gap:clamp(15px,3.4svh,28px)}
+ #river .gooseblock{width:min(59vw,29svh,231px)}
+ #river .goose-invitation{
+  max-width:calc(100% + 48px);padding:5px 10px;
+ }
+ #river .eyebrow{letter-spacing:.078em;font-size:.75rem}
+ #river .cn-heading{font-size:clamp(1.14rem,3.3svh,1.48rem);margin:.34em 0 0}
+ #river h1{
+  font-size:clamp(1.88rem,min(9.5vw,6.2svh),4.3rem);
+  letter-spacing:-.025em;overflow-wrap:normal;line-height:1.02;
+ }
+ #river .dedication{font-size:clamp(1rem,4.2vw,1.2rem)}
+ #river #begin{min-height:46px;margin:clamp(9px,2svh,16px) 0 8px}
+ #river .rotate-hint{
+  display:block;margin:0 auto;color:#ebdcc1;max-width:none;
+  font:400 .81rem/1.35 var(--wwm-body);text-wrap:balance;
+ }
+ #river .home-chapter{display:none}
+ body[data-scene="river"] .foot{
+  position:relative;inset:auto;min-height:var(--portrait-bottom);margin:0 var(--event-right) 0 var(--event-x);
+  padding:5px 0 max(4px,env(safe-area-inset-bottom,0px));
+  flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:1px;
+  font-size:.68rem;letter-spacing:.04em;text-align:center;line-height:1.2;
+ }
+ body[data-scene="river"] .foot span:last-child{text-align:center;letter-spacing:0}
+}
+@media (orientation:portrait) and (max-width:700px) and (max-height:510px){
+ body[data-scene="river"] #river{padding-block:8px}
+ #river .event-inner{gap:13px}
+ #river .gooseblock{width:min(53vw,26svh,145px)}
+ #river .goose-invitation{font-size:.76rem}
+ #river h1 br{display:none}
+ #river h1 em::before{content:" "}
+ #river h1{font-size:clamp(1.58rem,min(7.4vw,5.5svh),2.35rem)}
+ #river #begin{margin:6px 0;padding-block:4px;min-height:44px}
+}
