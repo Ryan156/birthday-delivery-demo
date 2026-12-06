@@ -1,0 +1,159 @@
+/* Birthday event invitation. The cinematic, letter collection and extras keep their own skins. */
+body[data-scene="river"]{
+ --event-ink:#131c18;--event-gold:#e8d4a0;--event-paper:#fff2d6;
+ --event-line:#c0a87983;
+ --event-x:max(clamp(20px,4.4vw,72px),calc(env(safe-area-inset-left,0px) + 12px));
+ --event-right:max(clamp(20px,4.4vw,72px),calc(env(safe-area-inset-right,0px) + 12px));
+ --event-top:max(19px,calc(env(safe-area-inset-top,0px) + 8px));
+ --event-bottom:max(17px,calc(env(safe-area-inset-bottom,0px) + 6px));
+ color:var(--event-paper);background:var(--event-ink);
+}
+body[data-scene="river"] .festival-bg{
+ background:
+  linear-gradient(0deg,#121b17 0%,#14201b2b 23%,transparent 72%,#141e19e8 100%),
+  linear-gradient(90deg,#29352c44 0%,#1a261e32 29%,#142018f5 70%,#111a16 100%),
+  url("cut-qinghe-ferry.jpg") 34% center/cover no-repeat,#25362c;
+}
+body[data-scene="river"] .festival-bg::before{
+ inset:calc(var(--event-top) + 43px) var(--event-right) calc(var(--event-bottom) + 20px) var(--event-x);
+ border:1px solid var(--event-line);outline:1px solid #ccb88630;outline-offset:4px;
+}
+body[data-scene="river"] .festival-bg::after{
+ inset:calc(var(--event-top) + 40px) calc(var(--event-right) - 3px) calc(var(--event-bottom) + 17px) calc(var(--event-x) - 3px);
+ width:auto;height:auto;transform:none;mask:none;
+ background:
+  linear-gradient(var(--event-gold),var(--event-gold)) 0 0/16px 1px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 0 0/1px 16px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 100% 0/16px 1px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 100% 0/1px 16px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 0 100%/16px 1px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 0 100%/1px 16px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 100% 100%/16px 1px,
+  linear-gradient(var(--event-gold),var(--event-gold)) 100% 100%/1px 16px;
+ background-repeat:no-repeat;
+}
+body[data-scene="river"] .mast{
+ top:var(--event-top);left:var(--event-x);height:37px;max-width:calc(100% - var(--event-x) - var(--event-right) - 115px);gap:10px;
+}
+body[data-scene="river"] .mast .seal{
+ width:30px;height:30px;outline-offset:2px;border-color:#c1815c;outline-color:#8b5342;
+ background:#792f2d;color:#ffdfab;font-size:19px;
+}
+body[data-scene="river"] .brand{display:flex;align-items:center;gap:clamp(10px,2.5vw,27px)}
+body[data-scene="river"] .brand b{color:var(--event-gold);font-size:1rem;letter-spacing:.1em}
+body[data-scene="river"] .brand small{
+ margin:0;padding:.5em 0 .45em;color:var(--event-paper);font-size:.82rem;letter-spacing:.035em;
+ border-bottom:1px solid var(--event-gold);white-space:nowrap;
+}
+body[data-scene="river"] .score-toggle{
+ top:var(--event-top);right:var(--event-right);min-height:37px;border-radius:0;
+ border-color:var(--event-line);background:#25322bea;color:#fff0ce;box-shadow:none;
+}
+body[data-scene="river"] .score-toggle:is(:hover,:focus-visible){background:#415044}
+body[data-scene="river"] :is(.score-toggle,#goose,#begin):focus-visible{outline:2px solid #fff0ae;outline-offset:4px}
+body[data-scene="river"] .foot{
+ bottom:var(--event-bottom);left:var(--event-x);right:var(--event-right);color:#e7d6b7;
+ font-size:.67rem;letter-spacing:.08em;
+}
+#river{
+ min-height:100svh;
+ padding:calc(var(--event-top) + 66px) calc(var(--event-right) + clamp(16px,3.6vw,58px))
+ calc(var(--event-bottom) + 41px) calc(var(--event-x) + clamp(16px,3.6vw,58px));
+}
+#river .event-inner{
+ grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);max-width:1220px;
+ gap:clamp(22px,6.2vw,104px);text-align:left;
+}
+#river .gooseblock{width:min(100%,49svh,470px);margin-inline:auto;isolation:isolate}
+#river .goose{
+ max-width:none;filter:drop-shadow(0 14px 10px #17241885);
+}
+#river .goose-halo{
+ z-index:-1;width:105%;aspect-ratio:1;
+ border:1px solid #ffe2a569;outline:1px solid #f7dc9e36;outline-offset:7px;
+ background:radial-gradient(ellipse,#ffd18d69 0%,#ffdca529 59%,transparent 72%);color:#fff0bc;
+}
+#river .goose-halo::after{inset:6%;border-color:#ffe9af36}
+#river .goose-halo span{text-shadow:0 0 12px #ffc96ea8}
+#river .goose-invitation{
+ color:#563225;border-color:#9f693a;background:#fff0c8;box-shadow:inset 0 0 0 2px #e3bf86,0 4px 9px #25241652;
+ border-radius:1px;font-size:clamp(.84rem,1.47vw,.98rem);padding:6px 13px;
+}
+#river .goose-invitation::before{background:#fff0c8;border-color:#9f693a}
+#river .goose:is(:hover,:active,:focus-visible) .goose-invitation{background:#ffe2a2}
+#river #goose-speech{
+ max-width:min(90vw,360px);width:max-content;white-space:normal;text-align:center;
+ background:#fff0c8;color:#563225;border-color:#9f693a;border-radius:1px;box-shadow:0 4px 9px #25241652;
+}
+#river .eyebrow,.home-chapter{
+ display:flex;align-items:center;gap:10px;color:var(--event-gold);
+ font:650 clamp(.75rem,1.22vw,.88rem)/1.25 var(--wwm-body);letter-spacing:.13em;
+}
+#river .eyebrow::before{
+ content:"";width:7px;height:7px;flex:none;transform:rotate(45deg);border:1px solid currentColor;
+}
+#river .eyebrow::after{content:"";width:min(108px,16vw);height:1px;background:linear-gradient(90deg,#c8ad76,transparent)}
+#river .cn-heading{color:#f4d795;font-size:clamp(1.38rem,3vw,2.63rem);margin:.48em 0 0}
+#river h1{
+ color:#fff4d9;font-size:clamp(3rem,6.5vw,6.85rem);line-height:.98;
+ margin:.14em 0 .17em;text-shadow:0 3px 17px #07140c7a;
+}
+#river h1 em{color:#f4dfaf}
+#river .dedication{color:#f4e5cb;font-size:clamp(1.12rem,2vw,1.47rem);line-height:1.35}
+#river #begin{
+ min-height:49px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;
+ padding:7px clamp(15px,2.6vw,27px);margin:clamp(12px,2.7vh,26px) 0 clamp(10px,2.4vh,20px);
+ color:#24271a;background:linear-gradient(105deg,#cabb8c,#f7e6b8 53%,#d6ba81);
+ border:1px solid #f5e2b0;border-radius:0;box-shadow:inset 0 0 0 2px #94743d5e,0 5px 14px #0c140d5e;
+ font:650 1rem/1.2 var(--wwm-body);
+}
+#river #begin:is(:hover,:focus-visible){background:#ffedbf;box-shadow:inset 0 0 0 2px #94743d64,0 5px 18px #07130d83}
+#river #begin:active{translate:0 1px}
+#river .home-delivery-stamp{
+ display:block;width:31px;height:31px;flex:none;color:#8e3228;
+ transform:rotate(-8deg);transition:transform .22s ease-out;
+}
+#river #begin:is(:hover,:focus-visible) .home-delivery-stamp{transform:translateY(-2px) rotate(-12deg)}
+#river #begin:active .home-delivery-stamp{transform:translateY(-5px) rotate(-16deg)}
+#river .rotate-hint{color:#ebdcc1}
+#river .home-chapter{color:#e5d2a8;letter-spacing:.09em}
+#river .home-chapter span{color:#dba67b;padding:0}
+@media (max-width:700px) and (orientation:portrait){
+ body[data-scene="river"] .festival-bg{background:
+  linear-gradient(180deg,#17201aea,#17241b36 20%,#17231b96 43%,#17211ae8 63%,#111a16 100%),
+  url("cut-qinghe-ferry.jpg") 35% center/cover no-repeat,#223229;
+ }
+ #river{padding-top:calc(var(--event-top) + 64px);padding-bottom:calc(var(--event-bottom) + 36px)}
+ #river .event-inner{max-width:430px;grid-template-columns:minmax(0,1fr);gap:24px;text-align:center}
+ #river .gooseblock{width:min(61vw,32svh,245px)}
+ #river .eyebrow,#river .home-chapter{justify-content:center}
+ #river .eyebrow::after{display:none}
+ #river h1{font-size:clamp(2.55rem,10vw,4.65rem)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ body[data-scene="river"]{--event-top:max(7px,env(safe-area-inset-top,0px));--event-bottom:max(7px,env(safe-area-inset-bottom,0px))}
+ body[data-scene="river"] .festival-bg::before{top:calc(var(--event-top) + 44px);bottom:calc(var(--event-bottom) + 16px)}
+ body[data-scene="river"] .festival-bg::after{top:calc(var(--event-top) + 41px);bottom:calc(var(--event-bottom) + 13px)}
+ body[data-scene="river"] .score-toggle{min-height:40px}
+ #river{padding-top:calc(var(--event-top) + 48px);padding-bottom:calc(var(--event-bottom) + 21px)}
+ #river .event-inner{gap:clamp(16px,5vw,66px)}
+ #river .gooseblock{width:min(100%,56svh,355px)}
+ #river h1{font-size:clamp(2.02rem,min(6vw,13svh),4rem)}
+ #river .cn-heading{font-size:clamp(1.14rem,5.6svh,1.82rem);margin:.3em 0 0}
+ #river .dedication{font-size:1.05rem}
+ #river #begin{min-height:44px;margin:8px 0 7px;padding-block:5px}
+ #river .home-chapter{font-size:.67rem}
+ #river .goose-invitation{font-size:.84rem}
+}
+@media(orientation:landscape) and (max-height:335px){
+ #river h1 br{display:none}
+ #river h1 em::before{content:" "}
+ #river h1{font-size:clamp(1.77rem,4.6vw,2.55rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ #river .home-delivery-stamp{transition:none}
+}
+@media (max-width:760px) and (orientation:landscape) and (max-height:540px){
+ #river .eyebrow::after{display:none}
+ #river .goose-invitation{max-width:calc(100% + 34px);padding-inline:9px}
+}
