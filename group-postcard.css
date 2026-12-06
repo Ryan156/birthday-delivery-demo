@@ -1,0 +1,46 @@
+/* The last keepsake uses the same ink, brass and paper as the Letter Box. */
+.postcard-invite{
+ display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;
+ min-height:46px;width:min(100%,27rem);margin:8px auto 0;padding:5px 11px;
+ color:var(--jianghu-ivory);text-align:left;background:#212c27;border:1px solid #9f8c65;border-radius:0;
+}
+.postcard-invite svg{width:100%;display:block;color:#a44438;transform:rotate(-6deg)}
+.postcard-invite b,.postcard-invite small{display:block}
+.postcard-invite b{font:400 1.05rem/1.2 var(--wwm-display)}
+.postcard-invite small{color:var(--jianghu-muted);font:600 .72rem/1.22 var(--wwm-body);margin-top:2px}
+.postcard-invite:is(:hover,:focus-visible),.postcard-controls button:is(:hover,:focus-visible){border-color:var(--jianghu-gold);background:#3d4a3e}
+.postcard-arrow{color:var(--jianghu-brass);font-size:1.36rem}
+.film[data-shot=postcard] .location-finale{opacity:1;transform:scale(1)}
+.film[data-shot=postcard] .screen{min-height:0;padding:clamp(9px,3vh,32px) 0;grid-template-columns:minmax(0,1fr)}
+.film[data-shot=postcard] .story{width:min(100%,890px);padding:clamp(9px,2.4vw,25px);background:#18231fd9;border:1px solid var(--jianghu-line)}
+.film[data-shot=postcard] h2{font-size:clamp(1.65rem,4.8vw,3.4rem);margin:3px 0 9px}
+.postcard-print{margin:0;background:#e0d2b2;color:#352d22;padding:clamp(5px,1.3vw,11px)}
+.postcard-picture{position:relative;background:#111917;display:grid;place-items:center;min-width:0}
+.postcard-picture img{display:block;max-width:100%;width:auto;height:auto;max-height:54svh;object-fit:contain}
+.postcard-picture p{min-height:100px;display:grid;place-items:center;color:var(--jianghu-ivory)}
+.postcard-print figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;text-align:left;padding:5px 2px 0;font:650 .81rem/1.25 var(--wwm-body)}
+.postcard-credit{color:#664138;white-space:nowrap;letter-spacing:.04em}
+.postcard-controls{margin-top:6px;display:grid;grid-template-columns:44px minmax(0,240px) 44px auto;gap:5px;align-items:center;justify-content:center}
+.postcard-controls button{border-radius:0;border:1px solid #a38f666d;background:#25322b;color:var(--jianghu-ivory);height:44px;min-width:44px}
+.postcard-controls>button{font:400 1.6rem/1 var(--wwm-body)}
+.postcard-strip{position:relative;display:flex;gap:4px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px;max-width:100%}
+.postcard-strip button{position:relative;flex:0 0 49px;overflow:hidden;padding:0;font-size:.75rem}
+.postcard-strip button[aria-current=true]{border-color:var(--jianghu-gold);outline:1px solid var(--jianghu-brass);outline-offset:1px}
+.postcard-strip img{display:block;position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover}
+.postcard-strip button:focus-visible{outline-offset:1px}
+#postcard-count{font:650 .73rem/1 var(--wwm-body);color:var(--jianghu-muted);white-space:nowrap;margin-left:4px}
+@media(orientation:landscape) and (max-height:480px){
+ .film[data-shot=postcard] .story{padding:7px 10px}
+ .film[data-shot=postcard] .screen{padding:6px 0}
+ .film[data-shot=postcard] h2{margin:2px 0 5px}
+ .postcard-picture img{max-height:42svh}
+ .film[data-shot=postcard] .film-controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:6px 0 max(6px,env(safe-area-inset-bottom,0px))}
+ .film[data-shot=postcard] .film-controls #back{grid-row:1;grid-column:1}
+ .film[data-shot=postcard] .film-progress{grid-row:1;grid-column:2;max-width:none}
+}
+@media(orientation:landscape) and (max-height:480px){
+ .film[data-shot=postcard] .film-top{min-height:calc(43px + env(safe-area-inset-top,0px));padding-block:8px}
+ .film[data-shot=postcard] .screen{padding:4px 0}
+ .film[data-shot=postcard] h2{font-size:clamp(1.45rem,4vw,2rem)}
+ .postcard-print figcaption{font-size:.72rem;padding-top:4px}
+}
