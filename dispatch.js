@@ -167,7 +167,7 @@
     advance.textContent = canGuess() ? 'Guess the sender' : 'Read letter';
     $('seal-label').textContent = canGuess() ? 'Tap to guess' : 'Break the seal';
     envelope.setAttribute('aria-label', canGuess() ? 'Guess who sent this letter' : 'Break the seal and read the letter');
-    back.textContent = index ? 'Previous letter' : 'Replay intro';
+    back.textContent = index ? 'Previous letter' : 'Home';
     break;
    case 'letter':
     read.add(index);
@@ -317,7 +317,7 @@
   else if (shot === 'sealed') {
    if (guessing) { syncShot('sealed'); return; }
    if (index) { index -= 1; syncShot('letter'); }
-   else start();
+   else home();
   } else if (shot === 'letter') {
    if(eggHunting){eggHunting=false;syncShot('postcard');}
    else if (archiveReading) openArchive(true);

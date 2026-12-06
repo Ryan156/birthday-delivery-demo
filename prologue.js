@@ -788,33 +788,19 @@
   syncScore(t,running);
   open.hidden=!ready;pause.hidden=ready;
  }
- // Only elapsed time played by the story clock counts, never a seek jump.
+ // Save the return path when the visitor enters the wishes from the story.
  const finishKey='sht-story-complete-v1';
- const shortcut=$('revisit-wishes'),playLabel=$('home-play-label');
+ const shortcut=$('revisit-wishes');
  let complete=false;
  function paintReturn(){
   try{complete=complete||localStorage.getItem(finishKey)==='1';}catch{}
   if(shortcut)shortcut.hidden=!complete;
-  if(playLabel)playLabel.textContent=complete?'Replay story':'Open your gift';
  }
  paintReturn();
  window.addEventListener('pageshow',paintReturn);
  window.addEventListener('storage',event=>{if(event.key===finishKey)paintReturn();});
- const watched=[];
- function recordWatched(from,to){
-  if(complete||document.hidden||to<=from)return;
-  let i=0;
-  while(i<watched.length&&watched[i][1]<from-.025)i++;
-  if(i===watched.length){watched.push([from,to]);return;}
-  if(watched[i][0]>to+.025){watched.splice(i,0,[from,to]);return;}
-  const range=watched[i];
-  range[0]=Math.min(range[0],from);range[1]=Math.max(range[1],to);
-  while(i+1<watched.length&&watched[i+1][0]<=range[1]+.025){
-   range[1]=Math.max(range[1],watched[i+1][1]);watched.splice(i+1,1);
-  }
- }
  function unlockReturn(){
-  if(complete||watched.length!==1||watched[0][0]>.025||watched[0][1]<DURATION-.025)return;
+  if(complete)return;
   complete=true;
   try{localStorage.setItem(finishKey,'1');}catch{}
   paintReturn();
@@ -824,7 +810,6 @@
   const delta=last===null?0:Math.max(0,now-last)/1000;
   const next=storyTime(viewTime(elapsed)+delta);
   const stop=stops[stopIndex];
-  recordWatched(elapsed,Math.min(next,stop?.at??DURATION,DURATION));
   if(stop&&next>=stop.at){
    elapsed=stop.at;stopClock();waiting=stop;render();offerCatch();return;
   }

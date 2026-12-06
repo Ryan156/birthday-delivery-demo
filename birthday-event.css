@@ -246,13 +246,14 @@ body[data-scene="river"] .foot{
 }
 
 
-/* The return path appears only after the first full viewing. */
+/* Keep the gift button in place when the wishes shortcut unlocks. */
 #river .home-wish-actions{display:contents}
 #river .home-wish-actions:has(#revisit-wishes:not([hidden])){
- display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+ display:flex;align-items:stretch;flex-wrap:nowrap;gap:8px;
  margin:clamp(12px,2.7vh,26px) 0 clamp(10px,2.4vh,20px);
 }
 #river .home-wish-actions:has(#revisit-wishes:not([hidden])) #begin{margin:0}
+#river .home-wish-actions:has(#revisit-wishes:not([hidden])) button{min-width:0;white-space:normal}
 #river #revisit-wishes{
  min-height:44px;padding:7px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
  border:1px solid #bfaa7d;background:#24332ce8;color:#f2e0b9;
@@ -268,5 +269,11 @@ body[data-scene="river"] .foot{
  #river .home-wish-actions:has(#revisit-wishes:not([hidden])){margin:8px 0 7px;gap:6px}
  #river #revisit-wishes{font-size:.87rem;padding-inline:8px}
  #river .home-wish-actions:has(#revisit-wishes:not([hidden])) #begin{padding-inline:9px;gap:6px}
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])) .home-delivery-stamp{width:22px;height:22px}
+}
+
+@media(max-width:760px){
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])) #begin,
+ #river #revisit-wishes{padding-inline:8px;gap:6px;font-size:.87rem}
  #river .home-wish-actions:has(#revisit-wishes:not([hidden])) .home-delivery-stamp{width:22px;height:22px}
 }
