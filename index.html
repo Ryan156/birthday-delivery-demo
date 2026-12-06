@@ -44,10 +44,12 @@
     <link rel="stylesheet" href="letter-reading.css?v=5" />
     <link rel="stylesheet" href="birthday-event.css?v=3" />
     <script defer src="group-postcard-data.js?v=1"></script>
-    <script defer src="group-postcard.js?v=3"></script>
+    <link rel="stylesheet" href="goose-egg-hunt.css?v=1" />
+    <script defer src="goose-egg-hunt.js?v=1"></script>
+    <script defer src="group-postcard.js?v=egg-hunt-1"></script>
     <script defer src="artwork-data.js?v=1"></script>
     <script defer src="wish-artwork.js?v=2"></script>
-    <script defer src="dispatch.js?v=sht-keepsake-nav-1"></script>
+    <script defer src="dispatch.js?v=egg-hunt-1"></script>
   </head>
   <body data-scene="river">
     <audio
@@ -841,6 +843,8 @@
                 </svg>
               <span></span>
             </p>
+            <button type="button" class="goose-egg" id="goose-egg-open" hidden aria-label="Collect a goose egg"><span class="goose-egg-crop" aria-hidden="true"><span class="goose-egg-sprite"></span></span><span class="goose-egg-sparks" aria-hidden="true">&#10023; &#10022;</span></button>
+            <p id="goose-egg-hint" role="status" aria-atomic="true" hidden></p>
             <div class="shot-copy" id="shot-copy"></div>
             <div class="wish-artwork" id="wish-artwork" aria-label="Artwork tucked into the letter" hidden></div>
             <div class="envelope" id="envelope-display" hidden>
@@ -872,6 +876,7 @@
                 <button id="goose-postmark" class="goose-postmark" type="button" aria-label="Press the Qinghe Goose Post stamp">
                   <svg class="goose-delivery-stamp" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><use href="#goose-post-seal"/></svg>
                 </button>
+                <button type="button" class="goose-egg" id="goose-egg-sealed" hidden aria-label="Collect a goose egg"><span class="goose-egg-crop" aria-hidden="true"><span class="goose-egg-sprite"></span></span><span class="goose-egg-sparks" aria-hidden="true">&#10023; &#10022;</span></button>
                 <span id="goose-stamp-receipt" class="goose-stamp-receipt" role="status" aria-atomic="true"></span>
               </span><span id="seal-label" aria-hidden="true">Break the seal</span>
             </div>
@@ -913,6 +918,7 @@
                 <button type="button" id="postcard-next" aria-label="Next photo">&#8250;</button>
                 <span id="postcard-count" role="status" aria-live="polite"></span>
               </div>
+              <div id="postcard-egg-help" hidden><p id="postcard-egg-status" role="status"></p><button type="button" id="postcard-egg-return">Find a missing egg</button></div>
             </div>
             <figure id="cutaway" class="cutaway" hidden>
               <img id="cutaway-image" alt="" />

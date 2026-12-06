@@ -7,13 +7,45 @@
  const local = s => typeof s === 'string' && /^(?:[\w.-]+\/)*[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(s) && !s.split('/').includes('..') ? s : '';
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
  const busy = photos.length > 1;
+ const eggs=window.SHT_EGGS, help=$('postcard-egg-help'), eggStatus=$('postcard-egg-status'), huntReturn=$('postcard-egg-return');
+ const gate=i=>eggs&&eggs.total>0?eggs.needed(i):0;
+ const unlocked=i=>!gate(i)||eggs.count()>=gate(i);
+ function refreshLocks(){
+  for(const [i,b] of [...strip.children].entries()){
+   const p=photos[i], thumb=b.querySelector('img'), locked=!unlocked(i);
+   b.toggleAttribute('data-egg-locked',locked);
+   b.setAttribute('aria-label',locked?'Photo '+(i+1)+' locked. Find '+gate(i)+' goose eggs.':'Show photo '+(i+1));
+   b.setAttribute('aria-disabled',String(locked));thumb.hidden=locked;
+   if(locked)thumb.removeAttribute('src');
+   else if(!thumb.hasAttribute('src'))thumb.src=local(p.thumb)||p.src;
+  }
+  const remaining=photos.some((_,i)=>!unlocked(i));
+  const two=photos.filter((_,i)=>unlocked(i)).length>1;
+  previous.disabled=next.disabled=!two;
+  huntReturn.hidden=!remaining;
+  help.hidden=!busy||!eggs?.total;
+  if(help.hidden)return;
+  const goal=photos.map((_,i)=>gate(i)).find(n=>n>eggs.count());
+  eggStatus.textContent='Goose eggs '+eggs.count()+' / '+eggs.total+
+    (goal?' \u00b7 Next photo at '+goal+'.':' \u00b7 Postcards unlocked.');
+ }
+ function step(delta){
+  if(!photos.length)return;
+  for(let n=1;n<=photos.length;n++){
+   const i=(index+delta*n+photos.length)%photos.length;
+   if(unlocked(i)){show(i);return;}
+  }
+ }
+
  const cover = $('postcard-cover');
  const toPostcard = $('spotlight-to-postcard'), toSpotlight = $('postcard-to-spotlight');
  cover.addEventListener('error', () => { cover.hidden = true; });
  let index = 0;
  function show(i) {
   if (!photos.length) return;
-  index = (i + photos.length) % photos.length;
+  const target=(i+photos.length)%photos.length;
+  if(!unlocked(target))return;
+  index=target;
   const p = photos[index];
   caption.textContent = p.caption || 'A moment with SHT';
   image.alt = p.alt || 'Group screenshot ' + (index + 1);
@@ -38,14 +70,14 @@
   photos.forEach((p,i) => {
    const b = document.createElement('button'), thumb = document.createElement('img');
    b.type = 'button'; b.setAttribute('aria-label','Show photo ' + (i + 1));
-   thumb.alt = ''; thumb.loading = 'lazy'; thumb.decoding = 'async'; thumb.src = local(p.thumb) || p.src;
+   thumb.alt = ''; thumb.loading = 'lazy'; thumb.decoding = 'async';
    b.textContent = String(i + 1); b.append(thumb); b.addEventListener('click', () => show(i)); strip.append(b);
   });
-  previous.addEventListener('click', () => show(index - 1));
-  next.addEventListener('click', () => show(index + 1));
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
   panel.addEventListener('keydown', event => {
    if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
-   event.preventDefault(); show(index + (event.key === 'ArrowRight' ? 1 : -1));
+   event.preventDefault(); step(event.key==='ArrowRight'?1:-1);
   });
  }
  $('postcard-invite-detail').textContent = busy ? photos.length + ' photos from the road' : 'One last keepsake';
@@ -58,7 +90,7 @@
    if (!invite.hidden && !cover.hasAttribute('src')) cover.src = photos[0].src;
    panel.hidden = !photos.length || shot !== 'postcard';
    controls.hidden = !busy;
-   if (!panel.hidden) show(index);
+   if (!panel.hidden) { refreshLocks(); show(index); }
   },
   reset() {index=0;},
   focus() {if (!invite.hidden) invite.focus();},

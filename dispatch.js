@@ -11,6 +11,7 @@
  const spotlight = $('spotlight-invite')
  const archiveInvite = $('goose-archive-invite'), archiveList = $('goose-archive-list');
  let archiveReading = false;
+ let eggHunting=false;
  const postcard = window.SHT_POSTCARD;
  const archiveReady = () => letters.length > 0 && read.size === letters.length;
  let disposeSpotlight = null
@@ -143,7 +144,7 @@
   clearTimeout(timer); timer = null; shot = next; film.dataset.shot = shot;
   artReset(); envelopeDisplay.hidden = true; clearTimeout(stampTimer); receipt.textContent = ''; delete envelopeDisplay.dataset.stamping; advance.disabled = false;
   archiveInvite.hidden = true; archiveList.hidden = true;
-  advance.hidden = next === 'archive' || next === 'postcard' || (next === 'letter' && archiveReading);
+  advance.hidden = next === 'archive' || next === 'postcard' || (next==='letter' && (archiveReading||eggHunting));
   postcard?.render(next, Boolean(spotlight && local(spotlight.dataset.video)));
   const item = letters[index] || {};
   window.WISH_STICKERS?.render(item.sticker, shot, opening);
@@ -178,7 +179,7 @@
     maybeMedia(item);
     maybeKeepsake({image:item.image, alt:item.imageAlt, caption:item.imageCaption});
     advance.textContent = index + 1 < letters.length ? 'Next delivery' : 'To the finale';
-    back.textContent = archiveReading ? 'Back to archive' : 'Back';
+    back.textContent = eggHunting?'Back to postcard':archiveReading?'Back to archive':'Back';
     break;
    case 'finale':
     $('film-counter').textContent = 'FINALE';
@@ -218,6 +219,7 @@
     break;
   }
   story.scrollTop = 0;
+  window.SHT_EGGS?.render(index,shot,eggHunting);
   if (shot === 'letter' || shot === 'finale' || shot === 'archive') {
    story.tabIndex = 0;
    story.setAttribute('role','region');
@@ -307,7 +309,8 @@
    if (index) { index -= 1; syncShot('letter'); }
    else start();
   } else if (shot === 'letter') {
-   if (archiveReading) openArchive(true);
+   if(eggHunting){eggHunting=false;syncShot('postcard');}
+   else if (archiveReading) openArchive(true);
    else syncShot('sealed');
   } else if (shot === 'archive') {
    syncShot('finale'); archiveInvite.focus();
@@ -320,6 +323,11 @@
   } else if (letters.length) { index = letters.length - 1; syncShot('letter'); }
   else home();
  }
+ $('postcard-egg-return').addEventListener('click', () => {
+  const missing=window.SHT_EGGS?.firstMissing()??-1;
+  if(shot!=='postcard'||missing<0||!letters[missing])return;
+  index=missing;archiveReading=false;eggHunting=true;syncShot('letter');
+ });
  archiveInvite.addEventListener('click', () => { if (shot === 'finale') openArchive(); });
  $('postcard-invite').addEventListener('click', () => {
   if (shot !== 'finale' || !postcard?.available) return;
