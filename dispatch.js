@@ -106,7 +106,11 @@
   if (!archiveReady()) return;
   archiveReading = false;
   syncShot('archive');
-  if (restoreLetter) archiveList.querySelector('[data-delivery="' + index + '"]')?.focus();
+  if (restoreLetter) {
+   const card = archiveList.querySelector('[data-delivery="' + index + '"]');
+   card?.focus({preventScroll:true});
+   card?.scrollIntoView({block:'nearest',inline:'nearest'});
+  }
  }
  function fillArchive() {
   const cards = letters.map((item,i) => {

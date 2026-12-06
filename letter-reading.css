@@ -70,3 +70,75 @@
  #film[data-shot=finale] .story{padding-top:12px}
  #film[data-shot=finale] .story h2{font-size:clamp(1.55rem,4.8vw,2.65rem);margin:4px 0 8px}
 }
+
+
+/* Media and postgame navigation take separate rows, not the same scroll area. */
+#film:is([data-shot=encore],[data-shot=postcard]){
+ height:100vh;height:100svh;height:100dvh;min-height:0;
+ grid-template-rows:auto minmax(0,1fr) auto;
+}
+#film:is([data-shot=encore],[data-shot=postcard]) .screen{
+ min-height:0;min-width:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ padding-block:clamp(7px,2vh,20px);gap:0;
+}
+#film:is([data-shot=encore],[data-shot=postcard]) .story{
+ min-height:0;max-height:100%;margin-block:0;overflow:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-gutter:stable both-edges;
+}
+#film:is([data-shot=encore],[data-shot=postcard]) h2{
+ font-size:clamp(1.65rem,4vw,3.2rem);line-height:1.05;margin:4px 0 10px;
+}
+#film[data-shot=encore] .sht-reel:not(:fullscreen) video,
+#film[data-shot=postcard] .postcard-picture img{
+ max-height:min(53svh,max(78px,calc(100svh - 267px)));
+}
+#journey:has(> #film:is([data-shot=encore],[data-shot=postcard]):not([hidden])){
+ overflow:clip;overflow-anchor:none;
+}
+#film .keepsake-nav{display:none}
+#film:is([data-shot=encore],[data-shot=postcard],[data-shot=archive]) .film-controls{
+ display:grid;grid-template-columns:1fr auto auto;gap:clamp(5px,1.65vw,14px);
+ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+}
+#film:is([data-shot=encore],[data-shot=postcard],[data-shot=archive]) #film-progress{display:none}
+#film:is([data-shot=encore],[data-shot=postcard]) .keepsake-nav{display:contents}
+#film .keepsake-nav button{grid-row:1;grid-column:2}
+#film[data-shot=postcard] .keepsake-nav button{grid-column:3}
+#film:is([data-shot=encore],[data-shot=postcard],[data-shot=archive]) .film-controls #back{grid-column:1;grid-row:1;justify-self:start}
+#film[data-shot=encore] .film-controls #advance{grid-column:3;grid-row:1}
+@media(max-height:620px){
+ #film:is([data-shot=encore],[data-shot=postcard]) :is(.film-top,.film-controls){padding-block:8px}
+ #film:is([data-shot=encore],[data-shot=postcard]) .film-controls{padding-bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ #film:is([data-shot=encore],[data-shot=postcard]) .story{padding-block:8px}
+ #film[data-shot=encore] .sht-reel:not(:fullscreen) video,
+ #film[data-shot=postcard] .postcard-picture img{max-height:min(50svh,max(72px,calc(100svh - 216px)))}
+}
+@media(max-width:520px){
+ #film:is([data-shot=encore],[data-shot=postcard]) .film-controls{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+ #film:is([data-shot=encore],[data-shot=postcard]) .film-controls button{padding:5px 6px;font-size:.72rem;white-space:normal}
+}
+
+/* On desktop, keep the collection header steady and scroll only the card list. */
+@media(min-width:800px) and (min-height:485px){
+ #film[data-shot=archive] .story{
+  display:grid;grid-template-rows:auto auto minmax(0,1fr);width:min(100%,950px);
+  padding:clamp(14px,3.5vh,32px) clamp(18px,3.5vw,38px);
+  overflow:hidden;scrollbar-gutter:auto;text-align:left;align-self:center;
+ }
+ #film[data-shot=archive] #shot-title{
+  font-size:clamp(2rem,3.4vw,3.35rem);letter-spacing:-.035em;
+  margin:4px 0 14px;padding-bottom:11px;border-bottom:1px solid var(--jianghu-line);
+ }
+ #film[data-shot=archive] #goose-archive-list{
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b3a17b #222d27;
+  scrollbar-gutter:stable;min-height:0;align-content:start;padding:2px 7px 3px 2px;
+ }
+ #film[data-shot=archive] .goose-archive-entry{
+  min-height:58px;align-content:center;border-left:2px solid #a68f60;
+ }
+ #film[data-shot=archive] .goose-archive-entry b{line-height:1.2}
+}
+@media(min-width:1020px) and (min-height:485px){
+ #film[data-shot=archive] #goose-archive-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #film[data-shot=archive] .goose-archive-entry{grid-template-columns:56px minmax(0,1fr) auto;gap:8px}
+}
