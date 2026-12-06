@@ -211,10 +211,10 @@
     break;
   }
   story.scrollTop = 0;
-  if (shot === 'letter' || shot === 'finale') {
+  if (shot === 'letter' || shot === 'finale' || shot === 'archive') {
    story.tabIndex = 0;
    story.setAttribute('role','region');
-   story.setAttribute('aria-label',shot === 'finale' ? 'Delivery complete keepsakes' : 'Birthday letter');
+   story.setAttribute('aria-label',shot === 'archive' ? 'Archived birthday letters' : shot === 'finale' ? 'Delivery complete keepsakes' : 'Birthday letter');
   } else {
    story.removeAttribute('tabindex');
    story.removeAttribute('role');
