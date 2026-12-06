@@ -8,6 +8,7 @@
   'artist': ['ink-scroll', 'spotlight'],
   'core-stack': ['core', 'core', 'core'],
   'mirror-luck': ['mirror', 'joy-bird'],
+  'peach-and-yanji': ['sample-peeking-yanji', 'sample-peach-branch.svg'],
  });
  const plushClues = Object.freeze({
   'warm-wishes': ['muhmo.svg', 'blossom'],
@@ -28,7 +29,7 @@
   const parts = (clue || kit).map((name, index) => {
    const img = document.createElement('img');
    const mainClue = !!clue && index === 0;
-   img.src = 'wish-art/' + name + (mainClue ? '' : '.webp');
+   img.src = 'wish-art/' + name + (mainClue || name.endsWith('.svg') ? '' : '.webp');
    if (mainClue) img.className = 'wish-plush';
    img.alt = '';
    img.decoding = 'async';

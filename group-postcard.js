@@ -3,7 +3,7 @@
  const $ = id => document.getElementById(id);
  const panel = $('postcard-panel'), invite = $('postcard-invite'), controls = $('postcard-controls');
  const image = $('postcard-photo'), error = $('postcard-error'), strip = $('postcard-strip');
- const count = $('postcard-count'), caption = $('postcard-caption'), previous = $('postcard-prev'), next = $('postcard-next');
+ const count = $('postcard-count'), caption = $('postcard-caption'), credit = $('postcard-credit'), previous = $('postcard-prev'), next = $('postcard-next');
  const local = s => typeof s === 'string' && /^(?:[\w.-]+\/)*[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(s) && !s.split('/').includes('..') ? s : '';
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
  const busy = photos.length > 1;
@@ -48,6 +48,7 @@
   index=target;
   const p = photos[index];
   caption.textContent = p.caption || 'A moment with SHT';
+  if (credit) credit.textContent = p.credit || 'Made by SHT \u00b7 2026';
   image.alt = p.alt || 'Group screenshot ' + (index + 1);
   image.hidden = false; error.hidden = true;
   if (image.getAttribute('src') !== p.src) image.src = p.src;

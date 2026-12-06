@@ -46,7 +46,6 @@
  .film[data-shot=encore] .film-controls{padding-block:6px max(6px,env(safe-area-inset-bottom,0px))}
 }
 
-
 /* Spotlight transport: ink, brass, and a vermilion seal. */
 .sht-reel{
  width:min(100%,680px);margin:0 auto;color:#f8e0af;
@@ -146,3 +145,22 @@
 .spotlight-album-play svg{width:13px;height:13px;transform:rotate(-45deg);fill:#f4deb1}
 #spotlight-invite:hover .spotlight-album-play{background:#34413a}
 @media(max-height:495px) and (orientation:landscape){#spotlight-invite{min-height:69px;padding:8px 12px}}
+
+.spotlight-choices{margin:0 auto 5px;width:min(100%,680px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.spotlight-choices button{min-width:0;min-height:44px;padding:3px 4px;background:#25322b;color:#fbebcc;border:1px solid #96825e;border-radius:0;font:650 .8rem/1.15 var(--wwm-body);touch-action:manipulation}
+.spotlight-choices button[aria-pressed=true]{background:#493d29;border-color:#e8c68c;box-shadow:inset 0 -2px #e8c68c;color:#fff0d1}
+.spotlight-choices button:focus-visible{outline:2px solid #e8c68c;outline-offset:-3px}
+@media(orientation:landscape) and (max-height:480px){
+ .spotlight-choices{width:min(100%,54vw,370px);margin-bottom:3px}
+ #film.film[data-shot=encore] .spotlight-stage .sht-reel:not(:fullscreen) video{max-height:clamp(65px,min(39svh,calc(100svh - 235px)),195px)}
+ #film.film[data-shot=encore] .story:has(.spotlight-choices) h2{margin-block:2px 5px}
+ .spotlight-stage .spotlight-credit{margin-top:3px}
+}
+
+@media(orientation:landscape) and (max-height:480px){
+ #film.film[data-shot=encore] .shot-media:has(>.spotlight-choices){display:grid;grid-template-columns:clamp(78px,13vw,110px) minmax(0,1fr);align-items:start;gap:8px;width:min(100%,520px)}
+ .spotlight-choices{width:100%;grid-template-columns:minmax(0,1fr);margin:0}
+ .spotlight-stage{min-width:0}
+ .spotlight-stage .sht-reel:not(:fullscreen){width:100%}
+}
+@media(min-height:481px){#film.film[data-shot=encore] .spotlight-stage .sht-reel:not(:fullscreen) video{max-height:clamp(100px,min(45svh,calc(100svh - 285px)),405px)}}

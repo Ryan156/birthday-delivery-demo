@@ -6,7 +6,8 @@ window.BIRTHDAY_DISPATCH = {
     {from: "Sample letter 4", sticker: "early-core", message: "Sample wish. This envelope is testing the lucky early-pull sticker combo."},
     {from: "Sample letter 5", sticker: "artist", message: "Sample wish. This envelope is testing the creative spotlight sticker combo."},
     {from: "Sample letter 6", sticker: "core-stack", message: "Sample wish. This envelope is testing the generous stack of Harmonic Cores."},
-    {from: "Sample letter 7", sticker: "mirror-luck", message: "Sample wish. This envelope is testing the lucky mirror sticker combo."}
+    {from: "Sample letter 7", sticker: "mirror-luck", message: "Sample wish. This envelope is testing the lucky mirror sticker combo."},
+    {from: "Sample letter 8", sticker: "peach-and-yanji", message: "Sample wish. This envelope tests the peeking Yanji and Peach Branch clues."}
   ],
   closing: ["End of the public demo."],
   keepsake: {}

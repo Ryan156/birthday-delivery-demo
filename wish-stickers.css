@@ -304,3 +304,11 @@
   animation:wish-seal-wobble .54s ease-out .06s both;
  }
 }
+
+/* Sample clue: keep the branch readable and tuck the gourd beside it. */
+.wish-stickers[data-kit="peach-and-yanji"] img:first-child{left:0;width:67%;height:100%;transform:rotate(-10deg);z-index:2}
+.wish-stickers[data-kit="peach-and-yanji"] img:nth-child(2){right:1%;top:25%;width:52%;height:76%;transform:rotate(13deg);z-index:1}
+.letter-seal[data-kit="peach-and-yanji"]{--wax-light:#b67875;--wax-dark:#773e47;--wax-edge:#95525a}
+
+/* Official Yanji sticker-sheet crop; a light border matches the other clues. */
+.wish-stickers[data-kit="peach-and-yanji"] img:first-child{filter:drop-shadow(1px 0 #fff9ef) drop-shadow(-1px 0 #fff9ef) drop-shadow(0 1px #fff9ef) drop-shadow(0 -1px #fff9ef) drop-shadow(0 2px 1px #4f2d3260)}

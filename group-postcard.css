@@ -63,3 +63,5 @@
 .film .story .keepsake-switch[hidden]{display:none}
 .film .story .keepsake-switch:is(:hover,:focus-visible){color:#fff5df;text-decoration-color:#e2c68d}
 .film .story .keepsake-switch:focus-visible{outline:2px solid #e2c68d;outline-offset:-1px}
+function raw() { [native code] }
+@media(orientation:landscape) and (max-height:480px){#film.film[data-shot=postcard] .postcard-picture img{max-height:clamp(72px,min(38svh,calc(100svh - 225px)),210px)}}
