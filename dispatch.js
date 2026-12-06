@@ -283,7 +283,7 @@
    });
    return button;
   }));
-  title.focus({preventScroll:true}); title.scrollIntoView({block:'nearest',behavior:'auto'});
+  story.scrollTop = 0; title.focus({preventScroll:true});
  }
  function forward() {
   if (shot === 'flight') arrive();

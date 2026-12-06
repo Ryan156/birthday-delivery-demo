@@ -1,39 +1,66 @@
 /* Keep wish navigation in view while the opened letter scrolls independently. */
-.film[data-shot=letter]{
+#film:is([data-shot=letter],[data-shot=sealed]){
  height:100vh;height:100svh;height:100dvh;min-height:0;
  grid-template-rows:auto minmax(0,1fr) auto;
 }
-.film[data-shot=letter] .screen{
+#film:is([data-shot=letter],[data-shot=sealed]) .screen{
  min-height:0;min-width:0;grid-template-rows:minmax(0,1fr);
  grid-template-columns:minmax(0,1fr);align-content:stretch;
  padding-block:clamp(6px,2.6vh,26px);
 }
-.film[data-shot=letter] .story{
+#film:is([data-shot=letter],[data-shot=sealed]) .story{
  align-self:center;max-height:100%;min-height:0;margin-block:0;
  overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;
  scrollbar-color:#b3a17b #222d27;scrollbar-width:thin;
 }
-.film[data-shot=letter] .story:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
-.film[data-shot=letter] .film-goose{
- position:absolute;left:auto;right:0;top:auto;bottom:0;
- width:clamp(70px,12vw,148px);z-index:-1;pointer-events:none;
+#film:is([data-shot=letter],[data-shot=sealed]) .story:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
+#film:is([data-shot=letter],[data-shot=sealed]) .film-goose{
+ position:absolute;left:auto;right:max(-4px,calc((100% - 650px)/2 - 60px));top:auto;
+ bottom:1px;width:clamp(53px,10vw,125px);z-index:2;pointer-events:none;
+ display:block;margin:0;
 }
-.film[data-shot=letter] .film-controls{
+#film[data-shot=finale] .film-goose{z-index:2;pointer-events:none}
+
+#film:is([data-shot=letter],[data-shot=sealed]) .film-controls{
  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
 }
 @media (orientation:landscape) and (max-height:520px){
- .film[data-shot=letter] .film-top{
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-top{
   min-height:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;
  }
- .film[data-shot=letter] .film-controls{
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-controls{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);
   gap:clamp(6px,1.5vw,14px);padding-top:6px;
   padding-bottom:max(6px,env(safe-area-inset-bottom,0px));
  }
- .film[data-shot=letter] .film-controls #back{grid-row:1;grid-column:1;justify-self:start}
- .film[data-shot=letter] .film-controls #film-progress{grid-row:1;grid-column:2;max-width:none}
- .film[data-shot=letter] .film-controls #advance{grid-row:1;grid-column:3;justify-self:end}
- .film[data-shot=letter] .film-controls button{min-height:44px;padding:6px 10px}
- .film[data-shot=letter] .screen{padding-block:5px}
- .film[data-shot=letter] .story{padding-bottom:10px}
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #back{grid-row:1;grid-column:1;justify-self:start}
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #film-progress{grid-row:1;grid-column:2;max-width:none}
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #advance{grid-row:1;grid-column:3;justify-self:end}
+ #film:is([data-shot=letter],[data-shot=sealed]) .film-controls button{min-height:44px;padding:6px 10px}
+ #film:is([data-shot=letter],[data-shot=sealed]) .screen{padding-block:5px}
+ #film:is([data-shot=letter],[data-shot=sealed]) .story{padding-bottom:10px}
+}
+
+/* Foreground wish goose stays on the corner; it never takes clicks. */
+#film:is([data-shot=letter],[data-shot=sealed]) .screen{gap:0}
+#film:is([data-shot=letter],[data-shot=sealed]) .story{position:relative;z-index:1;scroll-padding-block:12px}
+#film[data-shot=sealed] .story[data-guessing]{align-content:start}
+@media (max-width:760px){
+ #film:is([data-shot=letter],[data-shot=sealed]) .screen{padding-inline-end:clamp(25px,6.8vw,46px)}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #film[data-shot=sealed] .story[data-guessing]{
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);padding:9px 12px;
+  gap:2px clamp(8px,2vw,20px);
+ }
+ #film[data-shot=sealed] .story[data-guessing] h2{font-size:clamp(1.35rem,4vw,2rem);margin:0 0 3px}
+ #film[data-shot=sealed] .story[data-guessing] .envelope{margin:0 auto}
+ #film[data-shot=sealed] .story[data-guessing] .envelope-face{width:clamp(106px,22vw,166px)}
+ #film[data-shot=sealed] .letter-guess-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #film[data-shot=sealed] .letter-guess-options button{min-height:40px}
+}
+
+/* The card is the only scroll container on wish screens. */
+#journey:has(> #film:is([data-shot=letter],[data-shot=sealed]):not([hidden])){
+ overflow:clip;overflow-anchor:none;
 }
