@@ -6,7 +6,7 @@
  const prefix='data:audio/wav;base64,';
  const players=samples.map(data=>{
   const clip=new Audio(prefix+data);
-  clip.preload='auto';clip.volume=.76;
+  clip.preload='auto';clip.volume=1;
   return clip;
  });
  // Add a short lead-in to an existing in-game honk. The media still starts
@@ -25,7 +25,7 @@
   sizes.setUint32(24,sampleRate,true);sizes.setUint32(28,sampleRate*sizes.getUint16(32,true),true);
   return new Audio(prefix+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')));
  })();
- secretPlayer.preload='auto';secretPlayer.volume=.82;
+ secretPlayer.preload='auto';secretPlayer.volume=1;
  let bag=[],previous=-1,active=null,taps=0,lookTimer=null;
  function clearLook(){
   if(lookTimer!==null)clearTimeout(lookTimer);
@@ -86,10 +86,11 @@
   stop();
   try{
    const sound=context.createBufferSource(),gain=context.createGain();
-   sound.buffer=decoded[i];gain.gain.value=.83;
+   sound.buffer=decoded[i];gain.gain.value=1;
    sound.connect(gain);gain.connect(context.destination);
    sound.onended=()=>{if(storySound===sound)storySound=null;sound.disconnect();gain.disconnect();};
-   sound.start();storySound=sound;
+   window.BIRTHDAY_SCORE?.duckForHonk(sound.buffer.duration);
+   sound.start(context.currentTime+.035);storySound=sound;
   }catch{}
  }
  document.addEventListener('visibilitychange',()=>{

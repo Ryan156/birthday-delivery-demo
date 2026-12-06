@@ -5,7 +5,7 @@
  if(!ambient||!journey||!toggle)return;
 
  let wants=true, friendSpeaking=false, mode='ambient', running=false, target=0;
- let finale=false, carryFinale=false;
+ let finale=false, carryFinale=false, honkDuck=1, duckTimer=0;
  const loopStart=Number(journey.dataset.loopStart),loopEnd=Number(journey.dataset.loopEnd);
  const loopSpan=loopEnd-loopStart;
  const tailAt=t=>t>=loopEnd?loopStart+(t-loopStart)%loopSpan:t;
@@ -17,9 +17,14 @@
  const tracks=[ambient,journey];
  const web=new Map(), nativeFailed=new Set(), nativePending=new Set(), nativeBlocked=new Set();
  let ctx=null, contextFailed=false, voice=null, ambientOffset=0, journeyOffset=0, journeyEnded=false;
- const filmGain=t=>.55-.28*Math.min(1,Math.max(0,(t-253)/27));
- const volumeFor=track=>track===journey?(mode==='letters'?.27:filmGain(target)):mode==='letters'?.27:.39;
- ambient.volume=.39;journey.volume=.55;
+ const levels=Object.freeze({home:.56,film:.78,wishes:.39});
+ const filmGain=t=>levels.film-(levels.film-levels.wishes)*Math.min(1,Math.max(0,(t-253)/27));
+ const volumeFor=track=>honkDuck*(mode==='letters'?levels.wishes:track===journey?filmGain(target):levels.home);
+ ambient.volume=levels.home;journey.volume=levels.film;
+ function duckForHonk(seconds){
+  clearTimeout(duckTimer);honkDuck=.48;apply();
+  duckTimer=setTimeout(()=>{honkDuck=1;apply();},1000*Math.max(.18,seconds+.08));
+ }
 
  if(useWeb){
   for(const track of tracks){
@@ -76,7 +81,7 @@
   if(voice?.track===track){
    const v=volumeFor(track);
    if(Math.abs(v-voice.level)>.012){
-    voice.level=v;voice.gain.gain.setTargetAtTime(v,ctx.currentTime,.16);
+    voice.level=v;voice.gain.gain.setTargetAtTime(v,ctx.currentTime,honkDuck<1?.015:.16);
    }
    return;
   }
@@ -171,6 +176,7 @@
   new MutationObserver(recomputeVoice).observe(friend,{childList:true,subtree:true});
  }
  window.BIRTHDAY_SCORE=Object.freeze({
+  duckForHonk,
   enter(){
    stopWeb(.22);mode='film';running=false;target=0;finale=false;carryFinale=false;journeyOffset=0;journeyEnded=false;nativeBlocked.clear();
    try{journey.currentTime=0;}catch{}

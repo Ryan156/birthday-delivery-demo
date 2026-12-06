@@ -31,7 +31,7 @@
     frame.hidden = false;
 
     const abort = new AbortController();
-    let objectUrl = null, ready = false;
+    let objectUrl = null, ready = false, audioMix = null;
     const fullscreen = () => document.fullscreenElement === reel || video.webkitDisplayingFullscreen === true;
     full.hidden = !(document.fullscreenEnabled && reel.requestFullscreen || typeof video.webkitEnterFullscreen === 'function');
 
@@ -61,11 +61,35 @@
       full.setAttribute('aria-label', fullscreen() ? 'Exit fullscreen' : 'Enter fullscreen');
     }
 
+    function enableAudioMix() {
+      const Context = window.AudioContext || window.webkitAudioContext;
+      // A browser can block media routing for local-file or cross-origin URLs.
+      if (!Context || !/^https?:$/.test(location.protocol) ||
+          !(objectUrl || (video.currentSrc && new URL(video.currentSrc).origin === location.origin))) return;
+      try {
+        if (!audioMix) {
+          const ctx = new Context();
+          const gain = ctx.createGain(), headroom = ctx.createGain(), limiter = ctx.createDynamicsCompressor();
+          gain.gain.value = 1.41;
+          headroom.gain.value = .94;
+          limiter.threshold.value = -5;
+          limiter.knee.value = 4;
+          limiter.ratio.value = 8;
+          limiter.attack.value = .004;
+          limiter.release.value = .10;
+          const from = ctx.createMediaElementSource(video);
+          from.connect(gain);gain.connect(limiter);limiter.connect(headroom);headroom.connect(ctx.destination);
+          audioMix = {ctx,from,gain,limiter,headroom};
+        }
+        if (audioMix.ctx.state !== 'running') audioMix.ctx.resume()?.catch(()=>{});
+      } catch (_) {}
+    }
     function togglePlay() {
       if (!ready) return;
       if (!video.paused && !video.ended) { video.pause(); return; }
       if (video.ended) video.currentTime = 0;
       status.hidden = true;
+      enableAudioMix();
       video.play()?.catch(() => {
         if (abort.signal.aborted) return;
         status.hidden = false;
@@ -126,6 +150,7 @@
       video.removeAttribute('src');
       video.load();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
+      if (audioMix) { audioMix.from.disconnect(); audioMix.ctx.close()?.catch(()=>{}); audioMix=null; }
     };
   }
   window.SHT_SPOTLIGHT = Object.freeze({mount});

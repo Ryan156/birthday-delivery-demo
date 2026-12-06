@@ -365,7 +365,7 @@
    }
    if (ctx.state === 'suspended') ctx.resume().catch(()=>{});
    const click = ctx.createBufferSource(), gain = ctx.createGain();
-   click.buffer=stampClip; gain.gain.value=.24;
+   click.buffer=stampClip; gain.gain.value=.40;
    click.connect(gain); gain.connect(ctx.destination);
    click.onended=()=>{click.disconnect();gain.disconnect();};
    click.start(ctx.currentTime+.075);
