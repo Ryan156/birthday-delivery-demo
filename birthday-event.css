@@ -221,3 +221,26 @@ body[data-scene="river"] .foot{
  #river h1{font-size:clamp(1.58rem,min(7.4vw,5.5svh),2.35rem)}
  #river #begin{margin:6px 0;padding-block:4px;min-height:44px}
 }
+
+/* Fifth honk: turn, hold eye contact, then snap back. Outer button keeps bobbing. */
+#river .goose > svg .goose-look-glint{opacity:0;fill:#fff3c4;pointer-events:none}
+#river .goose.secret-honk > svg{
+ transform-origin:32% 57%;
+ animation:gooseSideEye .96s both;
+}
+#river .goose.secret-honk > svg .goose-look-glint{
+ animation:gooseLensGlint .96s both;
+}
+@keyframes gooseSideEye{
+ 0%,100%{transform:none}
+ 13%{transform:perspective(460px) translateX(-1%) rotateY(-15deg) rotate(-5deg) scale(.99);animation-timing-function:ease-out}
+ 24%,29%{transform:perspective(460px) translateX(4%) translateY(1%) rotateY(24deg) rotate(8deg) scale(1.07)}
+ 35%{transform:perspective(460px) translateX(2%) translateY(-3%) rotateY(17deg) rotate(-4deg) scale(1.09,1.06)}
+ 51%,69%{transform:perspective(460px) translateX(3%) rotateY(21deg) rotate(6deg) scale(1.05)}
+ 84%{transform:perspective(460px) translateX(-.4%) rotateY(-5deg) rotate(-2deg)}
+}
+@keyframes gooseLensGlint{0%,17%,57%,100%{opacity:0}28%,38%{opacity:.94}}
+@media(prefers-reduced-motion:reduce){
+ #river .goose.secret-honk > svg,#river .goose.secret-honk > svg .goose-look-glint{animation:none}
+ #river .goose.secret-honk > svg .goose-look-glint{opacity:.94}
+}

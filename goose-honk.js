@@ -9,8 +9,40 @@
   clip.preload='auto';clip.volume=.76;
   return clip;
  });
- let bag=[],previous=-1,active=null;
+ // Add a short lead-in to an existing in-game honk. The media still starts
+ // inside the tap gesture, so the audible cue can be delayed even on iOS.
+ const secretPlayer=(()=>{
+  const data=samples[3]||samples[0], raw=atob(data);
+  if(raw.length<44||raw.slice(0,4)!=='RIFF'||raw.slice(36,40)!=='data')return new Audio(prefix+data);
+  const pcm=Uint8Array.from(raw,c=>c.charCodeAt(0));
+  const rate=new DataView(pcm.buffer).getUint32(28,true);
+  const pad=Math.round(rate*.235/2)*2, bytes=new Uint8Array(pcm.length+pad);
+  bytes.set(pcm.subarray(0,44));bytes.set(pcm.subarray(44),44+pad);
+  const sizes=new DataView(bytes.buffer);
+  sizes.setUint32(4,bytes.length-8,true);sizes.setUint32(40,bytes.length-44,true);
+  // Lower only this sample's pitch; don't change the soundtrack or other honks.
+  const sampleRate=Math.round(sizes.getUint32(24,true)*.86);
+  sizes.setUint32(24,sampleRate,true);sizes.setUint32(28,sampleRate*sizes.getUint16(32,true),true);
+  return new Audio(prefix+btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')));
+ })();
+ secretPlayer.preload='auto';secretPlayer.volume=.82;
+ let bag=[],previous=-1,active=null,taps=0,lookTimer=null;
+ function clearLook(){
+  if(lookTimer!==null)clearTimeout(lookTimer);
+  lookTimer=null;
+  goose?.classList.remove('secret-honk');
+  secretPlayer.pause();
+ }
  goose?.addEventListener('click',()=>{
+  if(++taps===5){
+   taps=0;
+   clearLook();
+   if(active){active.pause();active=null;}
+   goose.classList.add('secret-honk');
+   lookTimer=setTimeout(clearLook,980);
+   try{secretPlayer.currentTime=0;secretPlayer.play()?.catch(()=>{});}catch{}
+   return;
+  }
   if(!bag.length){
    bag=players.map((_,i)=>i);
    for(let i=bag.length-1;i>0;i--){
@@ -32,6 +64,7 @@
  const decoded=[];
  let context=null,storySound=null;
  function prepare(){
+  taps=0;clearLook();
   if(active){active.pause();active=null;}
   if(!Context)return;
   try{
@@ -60,7 +93,7 @@
   }catch{}
  }
  document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){if(active){active.pause();active=null;}stop();}
+  if(document.hidden){taps=0;clearLook();if(active){active.pause();active=null;}stop();}
  });
  window.GOOSE_HONKS=Object.freeze({prepare,play,stop});
 })();
