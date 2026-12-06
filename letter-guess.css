@@ -57,3 +57,15 @@
  .film[data-shot=letter]:has(.letter-guess-result[data-result]:not([hidden])) .film-goose{display:none}
  .film[data-shot=letter]:has(.letter-guess-result[data-result]:not([hidden])) .screen{grid-template-rows:auto}
 }
+
+/* Let the reaction read at desktop distance without crowding phone layouts. */
+@media (min-width:900px) and (min-height:560px) and (pointer:fine){
+ #letter-guess-status{font-size:1.05rem}
+ .letter-guess-result:is([data-result=right],[data-result=pout]){
+  gap:clamp(15px,2vw,24px);
+  margin:7px auto 17px;
+  max-width:min(100%,34rem);
+  font-size:clamp(1.1rem,1.35vw,1.28rem);
+ }
+ .guess-goose-cheer,.guess-goose-pout{width:clamp(132px,11vw,168px)}
+}
