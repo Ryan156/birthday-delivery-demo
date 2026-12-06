@@ -8,7 +8,6 @@
  const spotlight = $('spotlight-invite')
  const archiveInvite = $('goose-archive-invite'), archiveList = $('goose-archive-list');
  let archiveReading = false;
- let postcardOrigin = 'encore';
  const postcard = window.SHT_POSTCARD;
  const archiveReady = () => letters.length > 0 && read.size === letters.length;
  let disposeSpotlight = null
@@ -199,7 +198,7 @@
     $('shot-label').textContent = 'ONE LAST KEEPSAKE';
     title.textContent = 'A Postcard from SHT';
     paragraphs('');
-    back.textContent = postcardOrigin === 'encore' ? 'Back to Spotlight' : 'Back to finale';
+    back.textContent = 'Back to finale';
     break;
    case 'encore':
     $('film-counter').textContent = 'ENCORE';
@@ -208,7 +207,7 @@
     paragraphs('');
     showSpotlight();
     advance.textContent = 'Replay story';
-    back.textContent = 'Back to wishes';
+    back.textContent = 'Back to finale';
     break;
   }
   updateProgress(); animate();
@@ -217,6 +216,7 @@
  function arrive() { if (shot === 'flight' && !film.hidden) { index = 0; syncShot(letters.length ? 'sealed' : 'finale'); } }
  function start() {
   artReset(); archiveReading = false;
+  postcard?.reset();
   intro.hidden = true; film.hidden = true; scene.scene = 'film'; index = 0; read.clear(); triedByLetter.clear();
   if (window.GOOSE_PROLOGUE) {
    window.GOOSE_PROLOGUE.play(() => {
@@ -296,7 +296,7 @@
    syncShot('finale'); archiveInvite.focus();
   }
   else if (shot === 'postcard') {
-   syncShot(postcardOrigin); postcard?.focus();
+   syncShot('finale'); postcard?.focus();
   } else if (shot === 'encore') {
    syncShot('finale');
    spotlight.focus({preventScroll:true});
@@ -305,8 +305,14 @@
  }
  archiveInvite.addEventListener('click', () => { if (shot === 'finale') openArchive(); });
  $('postcard-invite').addEventListener('click', () => {
-  if (shot !== 'encore' && shot !== 'finale') return;
-  postcardOrigin = shot; postcard?.reset(); syncShot('postcard');
+  if (shot !== 'finale' || !postcard?.available) return;
+  postcard.reset(); syncShot('postcard');
+ });
+ $('spotlight-to-postcard').addEventListener('click', () => {
+  if (shot === 'encore' && postcard?.available) syncShot('postcard');
+ });
+ $('postcard-to-spotlight').addEventListener('click', () => {
+  if (shot === 'postcard' && spotlight && local(spotlight.dataset.video)) syncShot('encore');
  });
  spotlight?.addEventListener('click', () => {
   if (shot === 'finale' && local(spotlight.dataset.video)) syncShot('encore');

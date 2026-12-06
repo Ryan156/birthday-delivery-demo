@@ -54,3 +54,12 @@
  .film[data-shot=postcard] h2{font-size:clamp(1.45rem,4vw,2rem)}
  .postcard-print figcaption{font-size:.72rem;padding-top:4px}
 }
+
+.film .story .keepsake-switch{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:4px auto 0;padding:4px 12px;
+ color:var(--jianghu-ivory,#fff0d1);background:transparent;border:0;border-radius:0;cursor:pointer;touch-action:manipulation;
+ font:650 .875rem/1.25 var(--wwm-body);text-decoration:underline;text-decoration-color:#ceb58599;text-underline-offset:.28em;
+}
+.film .story .keepsake-switch[hidden]{display:none}
+.film .story .keepsake-switch:is(:hover,:focus-visible){color:#fff5df;text-decoration-color:#e2c68d}
+.film .story .keepsake-switch:focus-visible{outline:2px solid #e2c68d;outline-offset:-1px}

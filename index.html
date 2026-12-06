@@ -40,12 +40,12 @@
     <link rel="stylesheet" href="wish-artwork.css?v=2" />
     <link rel="stylesheet" href="jianghu-interface.css?v=2" />
     <link rel="stylesheet" href="goose-archive.css?v=1" />
-    <link rel="stylesheet" href="group-postcard.css?v=2" />
+    <link rel="stylesheet" href="group-postcard.css?v=3" />
     <script defer src="group-postcard-data.js?v=1"></script>
-    <script defer src="group-postcard.js?v=2"></script>
+    <script defer src="group-postcard.js?v=3"></script>
     <script defer src="artwork-data.js?v=1"></script>
     <script defer src="wish-artwork.js?v=2"></script>
-    <script defer src="dispatch.js?v=sht-postcard-1"></script>
+    <script defer src="dispatch.js?v=sht-postcard-2"></script>
   </head>
   <body data-scene="river">
     <audio
@@ -888,6 +888,7 @@
               <span class="spotlight-album-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 2.5v11L14 8Z"/></svg></span>
             </button>
             <div id="shot-media" class="shot-media" hidden></div>
+            <button id="spotlight-to-postcard" class="keepsake-switch" type="button" aria-controls="postcard-panel" hidden>View the postcard</button>
             <button id="postcard-invite" class="postcard-invite" type="button" hidden>
               <img id="postcard-cover" class="postcard-cover" alt="" aria-hidden="true" decoding="async" />
               <span class="spotlight-album-copy">
@@ -909,6 +910,7 @@
                 <button type="button" id="postcard-next" aria-label="Next photo">&#8250;</button>
                 <span id="postcard-count" role="status" aria-live="polite"></span>
               </div>
+              <button id="postcard-to-spotlight" class="keepsake-switch" type="button" aria-controls="shot-media" hidden>Watch the spotlight</button>
             </div>
             <figure id="cutaway" class="cutaway" hidden>
               <img id="cutaway-image" alt="" />

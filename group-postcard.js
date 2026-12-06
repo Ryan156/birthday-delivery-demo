@@ -8,6 +8,7 @@
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
  const busy = photos.length > 1;
  const cover = $('postcard-cover');
+ const toPostcard = $('spotlight-to-postcard'), toSpotlight = $('postcard-to-spotlight');
  cover.addEventListener('error', () => { cover.hidden = true; });
  let index = 0;
  function show(i) {
@@ -49,8 +50,11 @@
  }
  $('postcard-invite-detail').textContent = busy ? photos.length + ' photos from the road' : 'One last keepsake';
  window.SHT_POSTCARD = {
-  render(shot) {
-   invite.hidden = !photos.length || !['finale','encore'].includes(shot);
+  available: photos.length > 0,
+  render(shot, spotlightAvailable) {
+   invite.hidden = !photos.length || shot !== 'finale';
+   toPostcard.hidden = !photos.length || shot !== 'encore';
+   toSpotlight.hidden = !spotlightAvailable || !photos.length || shot !== 'postcard';
    if (!invite.hidden && !cover.hasAttribute('src')) cover.src = photos[0].src;
    panel.hidden = !photos.length || shot !== 'postcard';
    controls.hidden = !busy;
