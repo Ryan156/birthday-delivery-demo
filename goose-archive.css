@@ -4,8 +4,8 @@
  width:clamp(32px,6.3vw,45px);top:13%;left:8%;color:#8f302a;opacity:.93;transform:rotate(-9deg);
 }
 #goose-archive-invite{
- display:grid;grid-template-columns:39px minmax(0,1fr) 18px;align-items:center;text-align:left;gap:12px;
- width:min(100%,31rem);min-height:58px;padding:7px 12px;margin:clamp(12px,2.6vh,20px) auto 0;
+ display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:center;text-align:left;gap:12px;
+ width:min(100%,30rem);min-height:54px;padding:5px 12px;margin:clamp(12px,2.6vh,20px) auto 0;
  color:var(--jianghu-ivory);background:linear-gradient(110deg,#2a3731,#1b2420 75%);
  border:1px solid #8e805e;border-left:2px solid #c3ab7d;border-radius:0;
 }
@@ -13,6 +13,7 @@
 #goose-archive-invite b,#goose-archive-invite small,.goose-archive-entry b,.goose-archive-entry small{display:block}
 #goose-archive-invite b,.goose-archive-entry b{font:400 clamp(1.05rem,2.65vw,1.36rem)/1.18 var(--wwm-display);overflow-wrap:anywhere}
 #goose-archive-invite small,.goose-archive-entry small{font:600 .63rem/1.3 var(--wwm-body);color:var(--jianghu-brass);letter-spacing:.12em}
+#goose-archive-invite b{font-size:clamp(1rem,2.35vw,1.22rem)}
 #goose-archive-invite small:last-child{color:var(--jianghu-muted);letter-spacing:.035em;margin-top:2px}
 .goose-archive-arrow{font:400 1.35rem/1 var(--wwm-body);color:var(--jianghu-brass);justify-self:end}
 .film[data-shot=archive] .location-finale{opacity:1;transform:scale(1)}
