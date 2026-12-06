@@ -211,10 +211,10 @@
     break;
   }
   story.scrollTop = 0;
-  if (shot === 'letter') {
+  if (shot === 'letter' || shot === 'finale') {
    story.tabIndex = 0;
    story.setAttribute('role','region');
-   story.setAttribute('aria-label','Birthday letter');
+   story.setAttribute('aria-label',shot === 'finale' ? 'Delivery complete keepsakes' : 'Birthday letter');
   } else {
    story.removeAttribute('tabindex');
    story.removeAttribute('role');

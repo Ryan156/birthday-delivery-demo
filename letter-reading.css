@@ -1,19 +1,19 @@
 /* Keep wish navigation in view while the opened letter scrolls independently. */
-#film:is([data-shot=letter],[data-shot=sealed]){
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]){
  height:100vh;height:100svh;height:100dvh;min-height:0;
  grid-template-rows:auto minmax(0,1fr) auto;
 }
-#film:is([data-shot=letter],[data-shot=sealed]) .screen{
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .screen{
  min-height:0;min-width:0;grid-template-rows:minmax(0,1fr);
  grid-template-columns:minmax(0,1fr);align-content:stretch;
  padding-block:clamp(6px,2.6vh,26px);
 }
-#film:is([data-shot=letter],[data-shot=sealed]) .story{
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .story{
  align-self:center;max-height:100%;min-height:0;margin-block:0;
  overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;
  scrollbar-color:#b3a17b #222d27;scrollbar-width:thin;
 }
-#film:is([data-shot=letter],[data-shot=sealed]) .story:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .story:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
 #film:is([data-shot=letter],[data-shot=sealed]) .film-goose{
  position:absolute;left:auto;right:max(-4px,calc((100% - 650px)/2 - 60px));top:auto;
  bottom:1px;width:clamp(53px,10vw,125px);z-index:2;pointer-events:none;
@@ -21,29 +21,29 @@
 }
 #film[data-shot=finale] .film-goose{z-index:2;pointer-events:none}
 
-#film:is([data-shot=letter],[data-shot=sealed]) .film-controls{
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls{
  padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
 }
 @media (orientation:landscape) and (max-height:520px){
- #film:is([data-shot=letter],[data-shot=sealed]) .film-top{
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-top{
   min-height:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;
  }
- #film:is([data-shot=letter],[data-shot=sealed]) .film-controls{
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);
   gap:clamp(6px,1.5vw,14px);padding-top:6px;
   padding-bottom:max(6px,env(safe-area-inset-bottom,0px));
  }
- #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #back{grid-row:1;grid-column:1;justify-self:start}
- #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #film-progress{grid-row:1;grid-column:2;max-width:none}
- #film:is([data-shot=letter],[data-shot=sealed]) .film-controls #advance{grid-row:1;grid-column:3;justify-self:end}
- #film:is([data-shot=letter],[data-shot=sealed]) .film-controls button{min-height:44px;padding:6px 10px}
- #film:is([data-shot=letter],[data-shot=sealed]) .screen{padding-block:5px}
- #film:is([data-shot=letter],[data-shot=sealed]) .story{padding-bottom:10px}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls #back{grid-row:1;grid-column:1;justify-self:start}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls #film-progress{grid-row:1;grid-column:2;max-width:none}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls #advance{grid-row:1;grid-column:3;justify-self:end}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .film-controls button{min-height:44px;padding:6px 10px}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .screen{padding-block:5px}
+ #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .story{padding-bottom:10px}
 }
 
 /* Foreground wish goose stays on the corner; it never takes clicks. */
-#film:is([data-shot=letter],[data-shot=sealed]) .screen{gap:0}
-#film:is([data-shot=letter],[data-shot=sealed]) .story{position:relative;z-index:1;scroll-padding-block:12px}
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .screen{gap:0}
+#film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]) .story{position:relative;z-index:1;scroll-padding-block:12px}
 #film[data-shot=sealed] .story[data-guessing]{align-content:start}
 @media (max-width:760px){
  #film:is([data-shot=letter],[data-shot=sealed]) .screen{padding-inline-end:clamp(25px,6.8vw,46px)}
@@ -61,6 +61,12 @@
 }
 
 /* The card is the only scroll container on wish screens. */
-#journey:has(> #film:is([data-shot=letter],[data-shot=sealed]):not([hidden])){
+#journey:has(> #film:is([data-shot=letter],[data-shot=sealed],[data-shot=finale]):not([hidden])){
  overflow:clip;overflow-anchor:none;
+}
+
+/* Let finale extras scroll, leaving the Last letter and Replay story buttons in view. */
+@media (orientation:landscape) and (max-height:520px){
+ #film[data-shot=finale] .story{padding-top:12px}
+ #film[data-shot=finale] .story h2{font-size:clamp(1.55rem,4.8vw,2.65rem);margin:4px 0 8px}
 }
