@@ -176,6 +176,13 @@
    try{journey.currentTime=0;}catch{}
    if(wants)unlock();apply();
   },
+  // Explicit timeline jumps re-cue music once; ordinary playback still never seeks.
+  seek(t){
+   if(mode!=='film')return;
+   stopWeb(.065);pauseNative(journey);target=t;
+   journeyOffset=tailAt(t);journeyEnded=false;
+   if(journey.readyState>=1){try{journey.currentTime=journeyOffset;}catch{}}
+  },
   sync(t,playing,finished=false){if(mode!=='film')return;target=t;running=playing;finale=finished;apply();},
   leave(reading=false){
    // The reveal and wishes keep the same playing source and position. A

@@ -11,31 +11,37 @@
       content="A birthday dispatch from the jianghu, just for Mira."
     />
     <title>A Birthday Delivery</title>
-    <link rel="stylesheet" href="anniversary.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="dispatch.css?v=demo-20261206-letters" />
-    <script defer src="birthday-messages.js?v=demo-20261206-letters"></script>
-    <script defer src="goose-honk-samples.js?v=demo-20261206-letters"></script>
-    <script defer src="goose-honk.js?v=demo-20261206-letters"></script>
-    <link rel="stylesheet" href="prologue.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="prologue-extended.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="goose-cinematic.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="prologue-route.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="prologue-finish.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="cn-typography.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="goose-performance.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="iphone-layout.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="letter-chase.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="river-mystic.css?v=demo-20261206-letters" />
-    <link rel="stylesheet" href="regional-motion.css?v=demo-20261206-letters" />
+    <link rel="stylesheet" href="anniversary.css?v=3" />
+    <link rel="stylesheet" href="dispatch.css" />
+    <script defer src="birthday-messages.js"></script>
+    <script defer src="goose-honk-samples.js"></script>
+    <script defer src="goose-honk.js"></script>
+    <link rel="stylesheet" href="prologue.css" />
+    <link rel="stylesheet" href="prologue-extended.css" />
+    <link rel="stylesheet" href="goose-cinematic.css" />
+    <link rel="stylesheet" href="prologue-route.css?v=8" />
+    <link rel="stylesheet" href="prologue-finish.css" />
+    <link rel="stylesheet" href="cn-typography.css" />
+    <link rel="stylesheet" href="goose-performance.css" />
+    <link rel="stylesheet" href="iphone-layout.css" />
+    <link rel="stylesheet" href="letter-chase.css?v=18" />
+    <link rel="stylesheet" href="letter-qte.css?v=1" />
+    <link rel="stylesheet" href="story-seek.css?v=2" />
+    <link rel="stylesheet" href="river-mystic.css?v=2" />
+    <link rel="stylesheet" href="regional-motion.css?v=5" />
     <link rel="preload" as="image" href="cut-qinghe-grove.jpg" />
-    <link rel="stylesheet" href="spotlight/encore.css?v=demo-20261206-letters" />
-    <script defer src="qinghe-score.js?v=demo-20261206-letters"></script>
-    <script defer src="prologue.js?v=demo-20261206-letters"></script>
-    <script defer src="spotlight/player.js?v=demo-20261206-letters"></script>
-    <link rel="stylesheet" href="wish-stickers.css?v=demo-20261206-letters" />
-    <script defer src="wish-stickers.js?v=demo-20261206-letters"></script>
-    <link rel="stylesheet" href="letter-guess.css?v=demo-20261206-desktop-reactions" />
-    <script defer src="dispatch.js?v=demo-20261206-letters"></script>
+    <link rel="stylesheet" href="spotlight/encore.css?v=demo-jianghu-1" />
+    <script defer src="qinghe-score.js?v=demo-jianghu-1"></script>
+    <script defer src="prologue.js?v=demo-jianghu-1"></script>
+    <script defer src="spotlight/player.js?v=3"></script>
+    <link rel="stylesheet" href="wish-stickers.css?v=12" />
+    <script defer src="wish-stickers.js?v=13"></script>
+    <link rel="stylesheet" href="letter-guess.css?v=demo-jianghu-1" />
+    <link rel="stylesheet" href="wish-artwork.css?v=2" />
+    <link rel="stylesheet" href="jianghu-interface.css?v=1" />
+    <script defer src="artwork-data.js?v=1"></script>
+    <script defer src="wish-artwork.js?v=2"></script>
+    <script defer src="dispatch.js?v=demo-jianghu-1"></script>
   </head>
   <body data-scene="river">
     <audio
@@ -674,7 +680,25 @@
             <span id="cut-chapter">BAMBOO GROVE · DAWN</span>
             <p id="cut-caption">Nothing urgent. Just five more minutes.</p>
           </div>
-          <button id="cut-catch" class="cut-catch" type="button" hidden>
+          <div class="cut-hexi-sand" aria-hidden="true"></div>
+          <div class="cut-qte-shade" aria-hidden="true"></div>
+          <button id="cut-catch" class="cut-catch" type="button" aria-keyshortcuts="E" hidden>
+            <svg id="cut-qte-meter" class="cut-qte-meter" width="112" height="112" viewBox="0 0 112 112" aria-hidden="true" focusable="false">
+              <defs>
+                <mask id="cut-qte-countdown">
+                  <circle class="cut-qte-arc" cx="56" cy="56" r="44" fill="none" stroke="white" stroke-width="28" pathLength="1" transform="rotate(-90 56 56)" />
+                </mask>
+              </defs>
+              <circle cx="56" cy="56" r="46" fill="#090d0f" fill-opacity=".24" stroke="#ebdcaa" stroke-opacity=".20" stroke-width="2" />
+              <g mask="url(#cut-qte-countdown)" fill="none">
+                <path d="M56 9.3C82 10 102 29 103 54S84 103 57 103 10 84 9.8 58 30.5 10 56 9.3Z" stroke="#f0cb65" stroke-width="8.6" />
+                <path d="M58 6.6C84 7 105 28 105 53S87 101 61 105M51 104C29 102 6 84 6.8 60S24 10 48 8.4M61 13C84 16 99 33 99 52S88 83 84 88M15 67C10 48 21 24 37 18" stroke="#f9e3a0" stroke-width="2.2" />
+                <path d="M62 5.4C81 5 103 26 106 43M107 64C104 87 80 108 55 106M47 106C25 102 9 88 6 70M6 54C8 34 23 12 44 7M57 11C80 13 100 31 101 53M72 100C46 109 21 94 14 77" stroke="#ffe7a3" stroke-width=".95" opacity=".9" />
+              </g>
+              <path d="M56 3v14" stroke="#f4dc92" stroke-width=".9" opacity=".73" />
+            </svg>
+            <kbd class="cut-qte-key" aria-hidden="true">E</kbd>
+            <svg class="cut-qte-touch" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v6h3l3 2v4l-2 3H9l-4-6 1.5-1.5L9 15z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>
             <span id="cut-catch-label">Catch the letter</span>
           </button>
           <span id="cut-catch-status" class="sr-only" role="status"></span>
@@ -688,15 +712,18 @@
           <button type="button" id="cut-back">Invitation</button
           ><button type="button" id="cut-play">Pause</button>
           <div class="cut-meter">
-            <progress
+            <input
+              type="range"
               id="cut-progress"
-              aria-label="Prologue progress"
+              aria-label="Seek in the story"
+              aria-valuetext="0:00 of 4:40"
+              min="0"
               max="280"
+              step="1"
               value="0"
-            ></progress
+            /
             ><span id="cut-time" aria-label="Elapsed time">0:00 / 4:40</span>
           </div>
-          <button type="button" id="cut-skip">Skip to wishes</button>
         </footer>
       </section>
       <section
@@ -791,6 +818,7 @@
               <span></span>
             </p>
             <div class="shot-copy" id="shot-copy"></div>
+            <div class="wish-artwork" id="wish-artwork" aria-label="Artwork tucked into the letter" hidden></div>
             <button
               class="envelope"
               id="envelope"
@@ -834,8 +862,8 @@
             </div>
             <button id="spotlight-invite" class="spotlight-invite" type="button" hidden
               data-video="spotlight/encore.mp4" data-poster="spotlight/encore-poster.jpg">
-              <span class="spotlight-seal" aria-hidden="true" lang="zh-Hans">舞</span>
-              <span>One More Spotlight<small>A sample encore</small></span>
+              <span class="spotlight-album-copy"><small class="spotlight-album-tab"><i aria-hidden="true"></i><span lang="zh-Hans" aria-hidden="true">留影</span> Spotlight</small><b>One More Spotlight</b><small>A sample encore</small></span>
+              <span class="spotlight-album-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path d="M5 2.5v11L14 8Z"/></svg></span>
             </button>
             <div id="shot-media" class="shot-media" hidden></div>
             <figure id="cutaway" class="cutaway" hidden>
@@ -871,5 +899,23 @@
         ><span>Art: Where Winds Meet / NetEase Games</span>
       </footer>
     </main>
+    <dialog id="wish-art-dialog" class="wish-art-dialog" aria-labelledby="wish-art-title">
+      <header class="wish-art-header">
+        <div class="wish-art-section"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14M6 5v14m12-14v14M5 20h14M8 16l3-4 3 3 2-2M13 9h1"/></svg><span>Collection</span><small lang="zh-Hans" aria-hidden="true">藏品</small></div>
+        <button id="wish-art-close" class="wish-art-close" type="button" autofocus><svg viewBox="0 0 26 18" aria-hidden="true" focusable="false"><path d="m10 2-7 7 7 7m4-12-5 5 5 5M9 9h15"/></svg>Back to letter</button>
+      </header>
+      <div class="wish-art-body">
+        <div class="wish-art-stage">
+          <figure class="wish-art-figure"><img id="wish-art-image" alt="" /></figure>
+          <p class="wish-art-error" id="wish-art-error" role="status" hidden>The artwork could not be opened.</p>
+        </div>
+        <div class="wish-art-dossier">
+          <p class="wish-art-category"><span lang="zh-Hans" aria-hidden="true">丹青</span> Gift artwork</p>
+          <h2 id="wish-art-title">Birthday artwork</h2>
+          <p id="wish-art-credit"></p>
+        </div>
+      </div>
+      <footer class="wish-art-footer"><span>Birthday Keepsakes</span><span class="wish-art-keys"><kbd>Esc</kbd> Back</span></footer>
+    </dialog>
   </body>
 </html>

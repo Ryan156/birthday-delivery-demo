@@ -1,0 +1,78 @@
+
+/* WWM Collection treatment: ink wash, a small category header, and game-style keycaps. */
+.wish-artwork{display:grid;justify-items:center;gap:8px;margin:clamp(10px,2.3vh,19px) auto 3px}
+.wish-artwork[hidden]{display:none}
+.wish-art-card{
+ display:grid;grid-template-columns:clamp(55px,11vw,76px) minmax(0,1fr) auto;align-items:center;gap:12px;
+ width:min(100%,24rem);min-height:60px;padding:6px 12px 6px 6px;text-align:left;
+ color:#f1e9d3;background:linear-gradient(110deg,#26302f,#181e1d 74%);border:1px solid #827157;
+ border-left:2px solid #bca676;border-radius:0;box-shadow:0 3px 8px #21191348;
+ cursor:pointer;touch-action:manipulation;
+}
+.wish-art-card:is(:hover,:focus-visible){border-color:#c8b389;background:linear-gradient(105deg,#35413d,#202721 78%)}
+.wish-art-card img{display:block;width:100%;height:clamp(38px,7vw,50px);object-fit:contain;background:#121918;border:1px solid #a48c6c}
+.wish-art-card b,.wish-art-card small{display:block;overflow-wrap:anywhere}
+.wish-art-card b{font:400 1rem/1.17 var(--wwm-display)}
+.wish-art-card small{margin-bottom:4px;font:650 .67rem/1.2 var(--wwm-body);letter-spacing:.12em;text-transform:uppercase;color:#d7bb82}
+.wish-art-arrow{font:400 1.35rem/1 var(--wwm-body);color:#d8be87;justify-self:end}
+.wish-art-card img[hidden],.wish-art-error[hidden],.wish-art-figure img[hidden]{display:none}
+.wish-art-dialog{
+ --ui-ivory:#f2ecda;--ui-brass:#c9b183;--ui-faint:#c7c4b5;--ui-line:#b7aa823f;
+ box-sizing:border-box;inset:0;margin:0;padding:0;width:100vw;height:100vh;height:100dvh;max-height:none;max-width:none;
+ overflow:auto;overscroll-behavior:contain;border:0;color:var(--ui-ivory);
+ background:radial-gradient(ellipse at 38% 70%,#2b3836dc,#111918f7 72%),url("cut-qinghe-grove.jpg") center/cover;
+}
+.wish-art-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.wish-art-dialog::backdrop{background:#111715ed}
+.wish-art-header,.wish-art-footer{
+ display:flex;align-items:center;justify-content:space-between;gap:14px;
+ padding:10px max(19px,env(safe-area-inset-right,0px)) 10px max(19px,env(safe-area-inset-left,0px));
+}
+.wish-art-header{padding-top:max(10px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--ui-line)}
+.wish-art-section{display:flex;align-items:center;gap:11px;font-size:1rem}
+.wish-art-section small{color:var(--ui-brass);font-size:.73rem;letter-spacing:.1em}
+.wish-art-section svg{width:23px;height:23px;stroke:var(--ui-brass);stroke-width:1.25;fill:none}
+.wish-art-close{
+ display:flex;align-items:center;gap:8px;min-height:44px;padding:0 3px 0 9px;border:0;
+ background:transparent;color:var(--ui-ivory);cursor:pointer;font:400 .91rem/1.2 var(--wwm-body);
+}
+.wish-art-close svg{width:23px;height:18px;fill:none;stroke:currentColor;stroke-width:1.45}
+.wish-art-close:hover{color:var(--ui-brass)}
+.wish-art-card:focus-visible,.wish-art-close:focus-visible{outline:2px solid #d1ba83;outline-offset:3px}
+.wish-art-body{
+ width:min(100%,1400px);min-height:0;margin:auto;align-self:stretch;box-sizing:border-box;
+ display:grid;grid-template-columns:minmax(0,2.5fr) minmax(150px,1fr);align-items:center;
+ gap:clamp(15px,4vw,65px);padding:clamp(12px,4vh,42px) clamp(17px,5vw,70px);
+}
+.wish-art-stage{display:grid;place-items:center;min-width:0;min-height:0;margin:0;position:relative}
+.wish-art-figure{display:grid;place-items:center;margin:0;min-width:0;width:100%}
+.wish-art-figure img{
+ display:block;width:auto;height:auto;max-width:100%;max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);
+ object-fit:contain;outline:1px solid #bfa981;outline-offset:3px;box-shadow:0 17px 22px #080c0b78;
+}
+.wish-art-dossier{min-width:0;border-left:1px solid var(--ui-line);padding-left:clamp(12px,2.4vw,28px)}
+.wish-art-category{display:inline-flex;align-items:center;gap:6px;color:#ead3a4;background:linear-gradient(90deg,#7a5a33a3,#6c573840);
+ border-left:2px solid #d8ba82;padding:4px 10px;margin:0 0 9px;font:650 .72rem/1.3 var(--wwm-body);letter-spacing:.1em;text-transform:uppercase}
+.wish-art-dossier h2{margin:0;font:400 clamp(1.35rem,3.7vw,3rem)/1.12 var(--wwm-display);text-wrap:balance;overflow-wrap:anywhere}
+.wish-art-dossier p:last-child{margin:13px 0 0;border-top:1px solid var(--ui-line);padding-top:10px;color:var(--ui-faint);font-size:.91rem;line-height:1.4}
+.wish-art-footer{min-height:39px;padding-block:7px max(7px,env(safe-area-inset-bottom,0px));border-top:1px solid var(--ui-line);color:var(--ui-faint);font-size:.78rem}
+.wish-art-keys{display:flex;align-items:center;gap:7px}
+.wish-art-keys kbd{background:#e2ddcc;color:#202625;padding:2px 4px;font:700 .68rem/1 var(--wwm-body)}
+@media(pointer:coarse){.wish-art-keys{display:none}}
+@media(max-height:495px) and (orientation:landscape){
+ .wish-art-header,.wish-art-footer{padding-block:2px}
+ .wish-art-body{padding-block:8px;gap:22px}
+ .wish-art-figure img{max-height:calc(100dvh - 113px)}
+ .wish-art-dossier h2{font-size:1.42rem}
+}
+@media(max-width:560px) and (orientation:portrait){
+ .wish-art-body{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}
+ .wish-art-figure img{max-height:50dvh}
+ .wish-art-dossier{padding-left:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .wish-art-dialog[open]{animation:keepsake-reveal .24s ease-out}
+}
+@keyframes keepsake-reveal{from{opacity:0}to{opacity:1}}
+.wish-art-category span{white-space:nowrap}
+@media(max-height:495px) and (orientation:landscape){.wish-art-category{font-size:.64rem;letter-spacing:.05em;padding-inline:7px}}

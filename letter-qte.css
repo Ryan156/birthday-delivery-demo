@@ -1,0 +1,60 @@
+/* Cutscene prompt: hand-inked gold ring, darkened shot, and a small E key. */
+.cut-qte-meter,.cut-qte-key,.cut-qte-touch,.cut-qte-shade{display:none}
+.cut-screen:is([data-qte=active],[data-qte=paused]) .cut-qte-shade{
+ display:block;position:absolute;z-index:7;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 65%,#07101342 13%,#070d148f 100%);
+}
+.cut-screen:is([data-qte=active],[data-qte=paused]) .cut-catch{
+ left:50%;top:clamp(35px,70%,calc(100% - 77px));z-index:9;
+ width:clamp(49px,9.8cqh,83px);height:auto;aspect-ratio:1;
+ border:0;border-radius:50%;background:transparent;box-shadow:none;color:#121717;
+ isolation:isolate;display:grid;place-items:center;
+}
+.cut-screen[data-qte] .cut-catch:hover{background:#fff2ba16}
+.cut-screen[data-qte=paused] .cut-catch{opacity:.55;cursor:default}
+.cut-screen[data-qte] .cut-qte-meter{
+ display:block;position:absolute;inset:0;width:100%;height:100%;
+ filter:drop-shadow(0 1px 4px #030706a6);
+}
+.cut-qte-arc{stroke-dasharray:var(--qte-left,1) 1}
+.cut-screen[data-qte] .cut-qte-key,.cut-screen[data-qte] .cut-qte-touch{
+ display:grid;place-items:center;width:33%;height:33%;z-index:1;
+ border:1px solid #c0c5b8;background:#d0d5cc;color:#171d20;border-radius:1px;
+ font:italic 600 clamp(.69rem,2.95cqh,1.18rem)/1 system-ui,sans-serif;
+ box-shadow:0 1px 2px #06080b91;
+}
+.cut-screen[data-qte] .cut-qte-touch{display:none}
+.cut-screen[data-qte] .cut-catch #cut-catch-label{
+ border:0;background:transparent;padding:0 5px;top:auto;bottom:calc(100% + 8px);
+ font-size:clamp(.73rem,2.4cqh,1rem);letter-spacing:.06em;color:#fff0c4;
+ text-shadow:0 1px 4px #030506,0 1px 5px #030506;
+}
+.cut-screen[data-qte] .cut-caption{z-index:8}
+.cut-screen[data-qte=active] :is(.cut-bird,.cut-card){pointer-events:auto;cursor:pointer}
+.cut-hexi-sand{
+ position:absolute;inset:-12%;pointer-events:none;z-index:5;
+ opacity:var(--hexi-sand,0);display:none;
+ background:
+ radial-gradient(ellipse at 65% 69%,transparent 15%,#c790525c 60%,#83563088),
+ repeating-linear-gradient(171deg,transparent 0 34px,#f2c88a20 35px 36px,transparent 37px 67px,#ffdfad22 69px 70px,transparent 73px 104px);
+}
+.cut-screen[data-beat=desert] .cut-hexi-sand{display:block;animation:hexi-sweep .98s linear infinite}
+.cut-screen[data-qte=paused] .cut-hexi-sand{animation-play-state:paused}
+@keyframes hexi-sweep{from{transform:translate(-10%,3%)}to{transform:translate(10%,-3%)}}
+@media(pointer:coarse){
+ .cut-screen[data-qte] .cut-qte-key{display:none}
+ .cut-screen[data-qte] .cut-qte-touch{display:block;padding:1px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .cut-screen[data-qte] .cut-catch{top:65%}
+ .cut-screen[data-qte] .cut-catch #cut-catch-label{bottom:calc(100% + 4px)}
+}
+@media(prefers-reduced-motion:reduce){.cut-screen[data-beat=desert] .cut-hexi-sand{animation:none}}
+/* Stage the GvG pair away from the envelope and the centre-screen prompt. */
+.cut-velvet[data-topic=gvg] .cut-velvet-left{left:19%}
+.cut-velvet[data-topic=gvg] .cut-velvet-right{left:36%}
+.cut-velvet[data-topic=gvg] .cut-velvet-talk{max-width:min(36cqw,246px)}
+.cut-screen[data-qte] .cut-catch:focus-visible{
+ outline:1px solid #f7e7ac;outline-offset:3px;
+}
+

@@ -1,0 +1,39 @@
+/* Read as a progress line at rest, with a broad hit target underneath. */
+#cut-progress{
+ --seek-progress:0%;
+ --seek-gold:#df9d62;
+ --seek-trough:#4e3929;
+ --seek-thumb:transparent;
+ --seek-thumb-border:transparent;
+ --seek-thumb-shadow:transparent;
+ appearance:none;-webkit-appearance:none;
+ min-width:0;width:100%;height:32px;margin:0;
+ padding:0;flex:1 1 auto;background:transparent;
+ cursor:default;border:0;border-radius:4px;touch-action:none;
+}
+#cut-progress::-webkit-slider-runnable-track{
+ height:5px;border-radius:4px;
+ background:linear-gradient(90deg,var(--seek-gold) 0 var(--seek-progress),var(--seek-trough) var(--seek-progress) 100%);
+}
+#cut-progress::-moz-range-track{
+ height:5px;border-radius:4px;
+ background:linear-gradient(90deg,var(--seek-gold) 0 var(--seek-progress),var(--seek-trough) var(--seek-progress) 100%);
+}
+#cut-progress::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:13px;height:13px;margin-top:-4px;border-radius:50%;
+ border:1px solid var(--seek-thumb-border);background:var(--seek-thumb);box-shadow:0 1px 4px var(--seek-thumb-shadow);
+}
+#cut-progress::-moz-range-thumb{
+ width:12px;height:12px;border-radius:50%;border:1px solid var(--seek-thumb-border);
+ background:var(--seek-thumb);box-shadow:0 1px 4px var(--seek-thumb-shadow);
+}
+#cut-progress:is(:active,:focus-visible){
+ --seek-thumb:#ffe3ac;--seek-thumb-border:#fff1c4;--seek-thumb-shadow:#160c08bc;
+}
+#cut-progress:focus-visible{outline:2px solid #ffe3ac;outline-offset:2px}
+@media(max-width:700px),(orientation:landscape) and (max-height:520px) and (pointer:coarse){
+ .opening-controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(pointer:coarse){
+ #cut-progress{height:42px}
+}

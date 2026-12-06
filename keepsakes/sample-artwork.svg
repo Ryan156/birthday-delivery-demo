@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 396" width="600" height="396">
+<rect width="600" height="396" fill="#f3e3c4"/><rect x="18" y="18" width="564" height="360" fill="#f7ead0" stroke="#ac8356" stroke-width="1.5"/>
+<path d="M40 102V40h62m396 0h62v62m0 192v62h-62m-396 0H40v-62" stroke="#a77055" fill="none" stroke-width="3"/>
+<path d="M177 297h246" stroke="#b48a61"/>
+<text x="300" y="203" text-anchor="middle" font-family="serif" font-size="38" fill="#694630">Artwork preview</text>
+<text x="300" y="244" text-anchor="middle" font-family="sans-serif" font-size="17" fill="#765b4b">This frame holds the full drawing in the gift.</text>
+</svg>

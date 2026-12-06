@@ -1,7 +1,7 @@
 'use strict';
 (() => {
  const $ = id => document.getElementById(id);
- const section=$('opening-film'), screen=$('cut-screen'), pause=$('cut-play'), open=$('cut-open'), skip=$('cut-skip');
+ const section=$('opening-film'), screen=$('cut-screen'), pause=$('cut-play'), open=$('cut-open');
  const label=$('cut-chapter'), caption=$('cut-caption'), chapterMark=$('cut-act-cn'), chapterSub=$('cut-act-en');
  const head=$('cut-head-rig'), wing=$('cut-wing-rig');
  const bill=$('cut-bill-open'), jaw=$('cut-bill-jaw'), mouth=$('cut-bill-shadow');
@@ -34,6 +34,8 @@
  }
  const PLAY_LENGTH=DURATION+added, wholeLength=Math.ceil(PLAY_LENGTH-1e-6), progressBar=$("cut-progress");
  progressBar.max=wholeLength;
+ const timeReadout=$('cut-time');
+ let seekPointer=null,scrub=null;
  readingClock.push([DURATION,PLAY_LENGTH]);
  function mapTime(seconds,from){
   const to=1-from;
@@ -192,16 +194,19 @@
    description:'One blue bird shows off an early core and a banner outfit. The other goes from a strained congratulations to muting both accounts.',
    at:[.3,1.95,3.65,5.25],enter:.14}
  };
- const catchButton=$('cut-catch'), catchLabel=$('cut-catch-label'), catchStatus=$('cut-catch-status');
+ const catchButton=$('cut-catch'), catchLabel=$('cut-catch-label'), catchStatus=$('cut-catch-status'), qteMeter=$('cut-qte-meter');
  // The story clock waits at a reachable point on each envelope path.
  const stops=[
   [13.7,'Bamboo Grove','Time to wake up.','wake'],
-  [88,'Kaifeng','It slips over the rooftops.','roof'],
-  [123.8,'Qinchuan','Got it!','proud'],
-  [147.5,'Hutuo River','The current carries it downstream.','river'],
-  [afterDetour(173.4),'Qinghe Love Tree','This time, the letter stays.','tree']
- ].map(([at,place,line,kind='gust'])=>({at,place,line,kind,final:kind==='tree'}));
+  [88,'Kaifeng','It slips over the rooftops.','roof',6,'Too slow. The letter clears the roof.'],
+  [113.4,'Hexi','Caught for a heartbeat. The wind has it again!','storm',5,'A gust sends the letter over the dunes.'],
+  [123.8,'Qinchuan','Got it!','proud',5.5,'Just past its beak!'],
+  [147.5,'Hutuo River','The current carries it downstream.','river',5.5,'The current sweeps it out of reach.'],
+  [afterDetour(173.4),'Qinghe Love Tree','This time, the letter stays.','tree',6,'A low branch catches the letter.']
+ ].map(([at,place,line,kind,seconds=0,miss=''])=>({at,place,line,kind,seconds,miss,final:kind==='tree'}));
  let stopIndex=0,waiting=null,released=null;
+ let qteFrame=0,qteLast=null,qteSpent=0,qteTotal=0;
+ const hexiCatch=stops.find(stop=>stop.kind==='storm');
  // Stage this on the story clock so it holds at Pause and rewinds on replay.
  const marketImpact=90.53;
  const vendorPoses=[
@@ -388,7 +393,32 @@
   const sinceRelease=released?t-released.at:Infinity;
   const shoulder=updateMarket(b,t,motion);
   if(shoulder){y-=shoulder*1.7;squash-=shoulder*.13;angle+=shoulder*12;}
-  const responding=sinceRelease>=0&&sinceRelease<2.2;
+  const responding=sinceRelease>=0&&sinceRelease<2.2&&!released.skipped;
+  const qteProgress=waiting?.seconds?clamp(qteSpent/qteTotal):0;
+  const sandstorm=b.id==='desert'?ease(clamp((t-hexiCatch.at+2.45)/1.45))*(1-ease(clamp((t-hexiCatch.at-1.75)/1.75))):0;
+  if(sandstorm){
+   const u=t-hexiCatch.at, held=waiting?.kind==='storm';
+   const captured=released?.kind==='storm'&&released.hit;
+   const close=ease(clamp((u+1.75)/1.75))*(1-ease(clamp((u-1.12)/1.52)));
+   const twitch=motion?(held?Math.sin(qteProgress*15)*qteProgress:Math.sin(u*8)*.6):0;
+   const float=held?qteProgress*(motion?1.8:0):0;
+   const inputFloat=released?.kind==='storm'?released.fraction*(1-ease(clamp(u/.28))):0;
+   const grab=captured?ease(clamp(u/.23))*(1-ease(clamp((u-.61)/.36))):0;
+   const escape=u>=0?ease(clamp((u-(captured?.59:0))/(captured?.71:.64)))*(1-ease(clamp((u-1.43)/1.15))):0;
+   const recoil=u>0&&motion?pulse(u,captured?.94:.20,.17,.44):0;
+   const offset=motion?1.8*inputFloat:0;
+   cx=mix(cx,mix(x+13,x+8,grab)+twitch+float+offset+escape*(captured?17:24),close);
+   cy=mix(cy,mix(y-24,y-19,grab)-twitch*1.35-(float+offset)*.95-escape*20,close);
+   cr=mix(cr,-16+grab*16+twitch*9+escape*66,close);
+   cs=mix(cs,.57+grab*.05,close);ca=1;
+   x+=grab*4.2-recoil*2.9;y-=grab*4.5+recoil*1.2;
+   angle+=grab*16-recoil*19;squash+=grab*.09-recoil*.08;
+   foot*=1-close;load*=1-close;
+   expression=grab>.45?'rest':close>.54?'squint':'alert';
+  }
+  const escape=motion&&released&&!released.hit&&!released.final&&released.kind!=='storm'&&sinceRelease>=0&&sinceRelease<1.56
+   ?pulse(sinceRelease,.32,.32,1.24):0;
+  if(escape){cx+=12*escape;cy-=9*escape;cr+=28*escape;}
   const gust=motion&&released?.kind==='gust'&&sinceRelease>0&&sinceRelease<1.15
    ?Math.sin(Math.PI*sinceRelease/1.15)**2:0;
   if(gust){cx+=6*gust;cy-=9*gust;cr+=27*gust;expression='startled';}
@@ -410,7 +440,7 @@
    if(kick&&(isRoof||isRiver))expression='startled';
   }
   const proudScene=b.id==='plains'&&t>=proudAt-.85&&t<128.2;
-  const landed=proudScene&&released?.kind==='proud'&&t>=proudAt;
+  const landed=proudScene&&released?.kind==='proud'&&released.hit&&t>=proudAt;
   const proudPhase=landed?(t<proudHonk?'hold':t<proudHonk+.6?'honk':'lost'):'';
   // Plant the goose's feet, hold the envelope at its beak, then let the honk knock it loose.
   if(proudScene){
@@ -423,7 +453,8 @@
    angle=mix(angle,landed?-9:5,settle)-pop*14;
    scale=mix(scale,.88,settle);squash=mix(squash,landed?1.08:.92,settle);
    foot*=1-settle;load*=1-settle;face=-1;
-   const hold=settle*(1-escape);
+   const bypass=released?.kind==='proud'&&!released.hit?ease(clamp((t-proudAt)/.66)):0;
+   const hold=settle*(1-escape)*(1-bypass);
    cx=mix(cx,x+9,hold)+escape*settle*10+(motion?7*pop:0);
    cy=mix(cy,y-16-lift*6,hold)-escape*settle*12-(motion?8*pop:0);
    cr=mix(cr,landed?4:-12,hold)+(motion?32*pop:0);
@@ -698,7 +729,7 @@
   const lightPosition=podium?cx:b.id==='miss'?x+10:x+4;
   const values={
    '--seam-a':seamA,'--seam-x':(-116+232*seamT)+'%','--air-x':drift+'px','--air-y':(motion?Math.cos(t*.38)*7:0)+'px',
-   '--statue-tone':stone,'--bubble-hold':bubbleHold,
+   '--statue-tone':stone,'--bubble-hold':bubbleHold,'--hexi-sand':sandstorm.toFixed(3),
    '--paper-turn':folding+'deg','--paper-tilt':tilt+'deg','--lift-flap':motion?(-34*ease(clamp((t-afterDetour(178.5))/2.5)))+'deg':'0deg',
    '--paper-rest':b.location==='wish'?clamp((t-afterDetour(168))/4.2)*.52:0,
    '--foot':foot,'--ease-dolly':motion?Math.sin(Math.PI*f)*load*.014:0,
@@ -747,15 +778,15 @@
    catchButton.dataset.kind=interaction;
    catchButton.dataset.labelSide=interaction==='wake'||cy>57?'above':'below';
   }
-  const prompt=interaction==='roof'?'Caught on a roof tile.':interaction==='river'?'Close enough to reach.':interaction==='proud'?'One chance. Right at beak height.':waiting?.place;
+  const prompt=interaction==='roof'?'Caught on a roof tile.':interaction==='storm'?'The wind is pulling it loose.':interaction==='river'?'Close enough to reach.':interaction==='proud'?'One chance. Right at beak height.':interaction==='tree'?'One last reach.':waiting?.place;
   const proudCaption=proudPhase==='hold'?(t<proudAt+.45?'Got it!':'The goose is very proud of itself.'):proudPhase==='honk'?'Honk!':proudPhase==='lost'?'...It honked the letter away.':null;
-  const nextCaption=ready?'Open the letter to read the birthday wishes.':waiting?prompt:proudCaption!==null?proudCaption:honkCaption?'Honk!':toadScene||taichiScene||topic==='divorce'?'':responding?released.line:(b.id==='plains'&&released?.kind==='proud'?'':b.lines[part]);
+  const nextCaption=ready?'Open the letter to read the birthday wishes.':waiting?prompt:proudCaption!==null?proudCaption:responding&&(!released.hit||released.kind==='storm')?released.line:honkCaption?'Honk!':toadScene||taichiScene||topic==='divorce'?'':responding?released.line:(b.id==='plains'&&released?.kind==='proud'?'':b.lines[part]);
   if(caption.textContent!==nextCaption)caption.textContent=nextCaption;
   if(actCue!==activeAct){actCue=activeAct;chapterMark.textContent=chapter?.cn??'';chapterSub.textContent=chapter?.en??'';}
   const s=ready?wholeLength:Math.floor(audienceTime);
-  if(shownSecond!==s){shownSecond=s;progressBar.value=s;$('cut-time').textContent=time(s)+' / '+time(wholeLength);}
+  if(!scrub&&shownSecond!==s){shownSecond=s;paintSeek(s);}
   syncScore(t,running);
-  open.hidden=!ready;skip.hidden=ready;pause.hidden=ready;
+  open.hidden=!ready;pause.hidden=ready;
  }
  function tick(now){
   if(!running)return;
@@ -767,42 +798,127 @@
   }
   elapsed=next;last=now;
   while(honkIndex<honks.length&&elapsed>=honks[honkIndex].at){
-   const cue=honks[honkIndex++];window.GOOSE_HONKS?.play(cue.sample);
+   const cue=honks[honkIndex++];
+   if(cue.at!==proudHonk||released?.kind==='proud'&&released.hit)window.GOOSE_HONKS?.play(cue.sample);
   }
   if(elapsed+1e-6>=DURATION){elapsed=DURATION;running=false;frame=0;render();open.focus({preventScroll:true});return;}
   render();frame=requestAnimationFrame(tick);
  }
  function clock(){window.GOOSE_HONKS?.prepare();running=true;last=null;syncScore(elapsed,true);pause.textContent='Pause';frame=requestAnimationFrame(tick);}
  function stopClock(){window.GOOSE_HONKS?.stop();running=false;if(frame)cancelAnimationFrame(frame);frame=0;last=null;}
+ function stopQte(){
+  if(qteFrame)cancelAnimationFrame(qteFrame);qteFrame=0;qteLast=null;
+ }
+ function qteTick(now){
+  qteFrame=0;
+  if(!waiting?.seconds||document.hidden||screen.dataset.qte!=='active')return;
+  if(qteLast!==null)qteSpent+=Math.max(0,now-qteLast);
+  qteLast=now;
+  if(qteSpent>=qteTotal){resolveCatch(false);return;}
+  qteMeter.style.setProperty('--qte-left',(1-qteSpent/qteTotal).toFixed(4));
+  if(waiting.kind==='storm')render();
+  qteFrame=requestAnimationFrame(qteTick);
+ }
+ function setQtePaused(paused){
+  stopQte();
+  screen.dataset.qte=paused?'paused':'active';
+  catchButton.disabled=paused;pause.textContent=paused?'Resume':'Pause';
+  if(!paused)qteFrame=requestAnimationFrame(qteTick);
+ }
  function offerCatch(){
-  const actions={wake:'Wake the goose',roof:'Free the letter',river:'Lift the letter',proud:'Catch it!',tree:'Collect the letter'};
+  const actions={wake:'Wake the goose',roof:'Free the letter',storm:'Snatch the letter',river:'Lift the letter',proud:'Catch it!',tree:'Collect the letter'};
   const label=actions[waiting.kind]||'Catch the letter';
-  catchLabel.textContent=label;
-  catchButton.hidden=false;pause.disabled=true;
+  catchLabel.textContent=label;catchButton.setAttribute('aria-label',label);
+  catchButton.hidden=false;pause.disabled=!waiting.seconds;
+  if(waiting.seconds){
+   qteSpent=0;qteTotal=(waiting.seconds+(reduce.matches?2:0))*1000;
+   qteMeter.style.setProperty('--qte-left','1');setQtePaused(false);
+  }
+  const keys=waiting.seconds?' Press E or tap the gold ring before it runs out.':'';
+  catchStatus.textContent=label+'.'+keys;
   if(document.activeElement===document.body||section.contains(document.activeElement)){
    catchButton.focus({preventScroll:true});
-  } else {
-   catchStatus.textContent=waiting.place+'. '+label+'.';
   }
  }
  function resetChase(){
-  stopIndex=0;waiting=null;released=null;honkIndex=0;
-  catchButton.hidden=true;catchStatus.textContent='';pause.disabled=false;
+  stopQte();stopIndex=0;waiting=null;released=null;honkIndex=0;qteSpent=0;qteTotal=0;
+  delete screen.dataset.qte;catchButton.hidden=true;catchButton.disabled=false;catchStatus.textContent='';pause.disabled=false;
  }
- catchButton.addEventListener('click',()=>{
-  if(!callbacks||!waiting||document.hidden)return;
+ function resolveCatch(hit){
+  if(!callbacks||!waiting||document.hidden||scrub||screen.dataset.qte==='paused')return;
   const hadFocus=document.activeElement===catchButton;
-  released=waiting;waiting=null;stopIndex++;
+  const fraction=waiting.seconds?clamp(qteSpent/qteTotal):0;
+  released={...waiting,hit,fraction,line:hit?waiting.line:waiting.miss};
+  waiting=null;stopIndex++;stopQte();delete screen.dataset.qte;
   catchButton.hidden=true;pause.disabled=false;
   catchStatus.textContent=released.line;
   if(hadFocus)$('opening-title').focus({preventScroll:true});
   render();clock();
+ }
+ catchButton.addEventListener('click',()=>resolveCatch(true));
+ screen.addEventListener('click',event=>{
+  if(waiting?.seconds&&event.target.closest?.('.cut-bird,.cut-card'))resolveCatch(true);
  });
+ document.addEventListener('keydown',event=>{
+  if(!waiting?.seconds||event.repeat||event.ctrlKey||event.altKey||event.metaKey||event.code!=='KeyE'||
+     event.target.closest?.('input,textarea,select,[contenteditable]'))return;
+  event.preventDefault();resolveCatch(true);
+ });
+ function paintSeek(seconds){
+  progressBar.value=seconds;
+  progressBar.style.setProperty('--seek-progress',(100*seconds/wholeLength).toFixed(2)+'%');
+  progressBar.setAttribute('aria-valuetext',time(seconds)+' of '+time(wholeLength));
+  timeReadout.textContent=time(seconds)+' / '+time(wholeLength);
+ }
+ function wantsPlayback(){return running||!!waiting&&screen.dataset.qte!=='paused';}
+ function seekTo(seconds,resume){
+  if(!callbacks||!Number.isFinite(seconds))return;
+  const previous=elapsed,previousRelease=released;
+  const now=seconds>=wholeLength?DURATION:storyTime(clamp(seconds,0,PLAY_LENGTH));
+  stopClock();resetChase();cue='';actCue=-1;shownSecond=-1;
+  elapsed=now;
+  while(stopIndex<stops.length&&stops[stopIndex].at<now-.045)stopIndex++;
+  const prior=stops[stopIndex-1];
+  if(prior){
+   released=now>=previous&&previousRelease?.at===prior.at?previousRelease:
+    {...prior,hit:false,fraction:0,line:'',skipped:true};
+  }
+  honkIndex=honks.findIndex(c=>c.at>now+.04);if(honkIndex<0)honkIndex=honks.length;
+  pause.textContent='Resume';
+  window.BIRTHDAY_SCORE?.seek(viewTime(now));
+  render();
+  if(resume&&elapsed<DURATION&&!document.hidden)clock();
+ }
+ progressBar.addEventListener('pointerdown',event=>{
+  if(callbacks&&event.isPrimary&&event.button===0)seekPointer=event.pointerId;
+ });
+ progressBar.addEventListener('input',()=>{
+  if(!callbacks)return;
+  const seconds=Number(progressBar.value);
+  if(seekPointer===null){seekTo(seconds,wantsPlayback());return;}
+  if(!scrub){
+   scrub={resume:wantsPlayback(),seconds};
+   stopClock();stopQte();syncScore(elapsed,false);
+  }
+  scrub.seconds=seconds;paintSeek(seconds);
+ });
+ function endScrub(cancel,resumeAllowed=true){
+  seekPointer=null;
+  if(!scrub)return;
+  const pending=scrub;scrub=null;
+  if(!cancel){seekTo(pending.seconds,pending.resume&&resumeAllowed);return;}
+  shownSecond=-1;render();
+  const resume=pending.resume&&resumeAllowed;
+  if(waiting?.seconds)setQtePaused(!resume);
+  else if(resume&&elapsed<DURATION)clock();
+ }
+ window.addEventListener('pointerup',event=>{if(event.pointerId===seekPointer)endScrub(false);});
+ window.addEventListener('pointercancel',event=>{if(event.pointerId===seekPointer)endScrub(true);});
  function play(onDone,onBack){
   stopClock();resetChase();callbacks={onDone,onBack};elapsed=0;cue='';actCue=-1;shownSecond=-1;section.hidden=false;window.BIRTHDAY_SCORE?.enter();render();clock();
   $('opening-title').focus({preventScroll:true});section.scrollIntoView({block:'start',behavior:'auto'});
  }
- function stop(reading=false){stopClock();resetChase();section.hidden=true;callbacks=null;window.BIRTHDAY_SCORE?.leave(reading);}
+ function stop(reading=false){seekPointer=null;scrub=null;stopClock();resetChase();section.hidden=true;callbacks=null;window.BIRTHDAY_SCORE?.leave(reading);}
  function finish(){if(!callbacks)return;const f=callbacks.onDone;stop(true);f();}
  function pausePlayback(){
   if(!running)return;
@@ -810,12 +926,17 @@
   syncScore(elapsed,false);
   pause.textContent='Resume';
  }
- pause.addEventListener('click',()=>{if(!callbacks||waiting||elapsed>=DURATION)return;if(running)pausePlayback();else if(!document.hidden)clock();});
- // Mobile browsers can suspend animation frames while audio still runs.
- // Hold the frame and the score together; return to a deliberate Resume tap.
- document.addEventListener('visibilitychange',()=>{if(document.hidden)pausePlayback();});
- window.addEventListener('pagehide',pausePlayback);
- skip.addEventListener('click',finish);open.addEventListener('click',()=>{if(elapsed>=DURATION)finish();});
+ pause.addEventListener('click',()=>{
+  if(!callbacks||elapsed>=DURATION||document.hidden||scrub)return;
+  if(waiting?.seconds){setQtePaused(screen.dataset.qte!=='paused');return;}
+  if(waiting)return;
+  if(running)pausePlayback();else clock();
+ });
+ // Background tabs freeze both clocks, with no surprise timeouts on return.
+ function suspend(){endScrub(true,false);if(waiting?.seconds)setQtePaused(true);else pausePlayback();}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
+ window.addEventListener('pagehide',suspend);
+ open.addEventListener('click',()=>{if(elapsed>=DURATION)finish();});
  $('cut-back').addEventListener('click',()=>{if(!callbacks)return;const f=callbacks.onBack;stop();f();});
  window.GOOSE_PROLOGUE=Object.freeze({play,stop});
 })();

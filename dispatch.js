@@ -103,6 +103,7 @@
   artReset(); envelope.hidden = true; advance.disabled = false;
   const item = letters[index] || {};
   window.WISH_STICKERS?.render(item.sticker, shot, opening);
+  window.SHT_WISH_ARTWORK?.render(item, shot);
   switch (shot) {
    case 'flight':
     $('film-counter').textContent = 'PROLOGUE';

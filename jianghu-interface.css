@@ -1,0 +1,137 @@
+/* Post-invitation interface. The anniversary landing page belongs to its own skin. */
+body[data-scene=film] {
+ --jianghu-ink:#111817;
+ --jianghu-moss:#26312d;
+ --jianghu-brass:#ceb888;
+ --jianghu-gold:#f1ddae;
+ --jianghu-ivory:#f2ecda;
+ --jianghu-muted:#c8c7b7;
+ --jianghu-line:#b2a17b63;
+ background:var(--jianghu-ink);
+}
+.opening-film,.film{
+ color:var(--jianghu-ivory);
+ background:radial-gradient(ellipse at 45% 22%,#29332e,#111817 74%);
+}
+.opening-top,.film-top,.opening-controls,.film-controls{border-color:var(--jianghu-line)}
+.opening-top>span,.film-top,.opening-title-cn{color:var(--jianghu-brass)}
+.opening-title-en{color:var(--jianghu-ivory)}
+.opening-top h2,.film h2{font-weight:400;letter-spacing:-.025em}
+.opening-top>span:first-child::before,.film-top>span:first-child::before,
+.cut-caption>span::before,.film .story>.eyebrow::before{
+ content:"";display:inline-block;width:.46em;height:.46em;
+ margin:0 .72em .1em .2em;border:1px solid currentColor;transform:rotate(45deg);
+}
+.opening-film .cut-screen{border-color:#b2a17b68}
+.opening-film .cut-caption{
+ left:0;right:0;padding:clamp(7px,1.4vh,14px) 5%;
+ background:linear-gradient(90deg,transparent,#090f10d1 25%,#090f10d1 75%,transparent);
+}
+.cut-caption>span,.cut-chapter-card small{color:var(--jianghu-gold)}
+.cut-caption p{color:var(--jianghu-ivory)}
+.cut-chapter-card::after{background:linear-gradient(90deg,transparent,var(--jianghu-brass),transparent)}
+.opening-controls #cut-time{color:var(--jianghu-muted);font-variant-numeric:tabular-nums}
+.opening-film #cut-progress{--seek-gold:#c8b587;--seek-trough:#5a5b4c;border-radius:0}
+.opening-film #cut-progress::-webkit-slider-runnable-track{height:3px;border-radius:0}
+.opening-film #cut-progress::-moz-range-track{height:3px;border-radius:0}
+.opening-film #cut-progress::-webkit-slider-thumb{margin-top:-5px}
+body[data-scene=film] .score-toggle,
+.opening-controls button,.opening-film #cut-open,
+.film .film-controls button,.film .keepsake{
+ color:var(--jianghu-ivory);border:1px solid var(--jianghu-line);border-radius:0;
+ background:linear-gradient(108deg,#2b3631,#1a2321);
+ box-shadow:none;font:650 .85rem/1.15 var(--wwm-body);
+}
+:is(.opening-controls,.film-controls) button:is(:hover,:focus-visible):not(:disabled),
+body[data-scene=film] .score-toggle:is(:hover,:focus-visible):not(:disabled),
+.film .keepsake:is(:hover,:focus-visible){color:#fff3d4;border-color:var(--jianghu-brass);background:#39443c}
+.film .film-controls #advance,.opening-film #cut-open{
+ color:#1b241f;background:linear-gradient(100deg,#dcca9e,#e9dbb7 55%,#ccb78d);
+ border-color:#e9dbb7;
+}
+.film .film-controls #advance:is(:hover,:focus-visible):not(:disabled),.opening-film #cut-open:is(:hover,:focus-visible){
+ color:#111817;background:#f1e2bd;border-color:#fff2d4;
+}
+body[data-scene=film] :is(.score-toggle,.opening-film button,.film button):focus-visible{outline-color:var(--jianghu-gold);outline-offset:3px}
+.opening-controls #cut-back::before,.film-controls #back::before{content:"";display:inline-block;width:6px;height:6px;border-left:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin:0 .65em .12em .22em}
+.film .film-shade{
+ background:radial-gradient(ellipse at 52% 42%,#17241f88,#0c1512ed 82%),
+ linear-gradient(0deg,#0b1413,transparent 26%,transparent 70%,#0b1413);
+}
+.film[data-shot=flight] .film-shade{background:linear-gradient(180deg,#0b1416cb,transparent 26%,transparent 58%,#0a1315ef 100%)}
+.film .location-letters,.film .location-finale{
+ background:#27332b url("cut-qinghe-grove.jpg") center 58%/cover no-repeat;
+ filter:saturate(.64);
+}
+.film:is([data-shot=sealed],[data-shot=letter],[data-shot=finale],[data-shot=encore]) .story{
+ color:var(--jianghu-ivory);
+ border:1px solid var(--jianghu-line);border-radius:0;
+ background:linear-gradient(122deg,#252f2bee,#171e1bef 70%,#1b241fed);
+ box-shadow:0 16px 50px #06100b7c,inset 0 0 0 4px #10181687;
+}
+.film[data-shot=encore] .story{padding:clamp(8px,2vh,20px) clamp(10px,3vw,28px)}
+.film:not([data-shot=flight]) .story>.eyebrow{color:var(--jianghu-brass)}
+.film:is([data-shot=letter],[data-shot=finale]) .story::before{
+ height:1px;width:min(120px,32%);
+ background:linear-gradient(90deg,transparent,#c3ad7f,transparent);
+}
+.film .story .shot-copy{color:#e9e4d4;font:400 clamp(1rem,2.2vw,1.32rem)/1.65 var(--wwm-body)}
+.film[data-shot=letter] .shot-copy:not(:empty){
+ background:linear-gradient(105deg,#efe7d0,#dfd3b6);color:#2c2921;
+ border:1px solid #b8a27d;box-shadow:inset 0 0 0 3px #a488572a;
+ padding:clamp(12px,2.9vw,26px);
+}
+.film .envelope{color:var(--jianghu-gold)}
+.film .envelope-face{
+ background:#cdb78d;border-color:#968055;box-shadow:0 5px 14px #030b0878;
+}
+.film .envelope-face i{background:#e4d3ae}
+.letter-guess-clue{color:var(--jianghu-muted)}
+.film #letter-guess-status{color:var(--jianghu-gold)}
+.film .letter-guess-result{color:var(--jianghu-ivory)}
+.film .letter-guess-result[data-result=right]{color:#f0dbac}
+.film .letter-guess-options button{
+ background:linear-gradient(100deg,#354039,#222b27);color:var(--jianghu-ivory);
+ border:1px solid var(--jianghu-line);border-left:2px solid #a2936f;border-radius:0;box-shadow:none;
+}
+.film .letter-guess-options button:is(:hover,:focus-visible):not([aria-disabled=true]){
+ color:#fff4d4;background:#485246;border-color:var(--jianghu-brass);outline-color:var(--jianghu-gold);
+}
+.film .letter-guess-options button[aria-disabled=true]{color:#b3b0a3;background:#1c2422;border-color:#a2957439}
+.film-progress li{border-color:#a99b79}
+.film-progress li.is-read{background:#968763}
+.film-progress li.is-current{background:#eddbb1;box-shadow:0 0 0 1px #e7d2a3}
+.film[data-shot=encore] .sht-reel{background:#161e1d;border-radius:0;border-color:#a89a7499;color:var(--jianghu-ivory);box-shadow:0 12px 32px #07110ca6}
+.film .reel-picture{background:#111918;border-color:#292e25;border-bottom-color:var(--jianghu-line)}
+.film .reel-transport{background:#171f1e;border-color:var(--jianghu-line)}
+.film .reel-transport button{color:var(--jianghu-gold);border-color:var(--jianghu-line);background:#222c28;border-radius:0}
+.film .reel-transport button:is(:hover,:focus-visible){background:#414b3f;border-color:var(--jianghu-brass)}
+.film .reel-overlay{background:#212c27;border-color:var(--jianghu-brass);border-radius:0;color:var(--jianghu-gold);box-shadow:0 6px 16px #08100eb0;transform:rotate(45deg);width:clamp(40px,7vw,57px);padding:0}
+.film .reel-overlay svg{transform:rotate(-45deg)}
+.film .reel-overlay:is(:hover,:focus-visible){background:#465043}
+.film .reel-time,.film .spotlight-credit,.film .spotlight-status{color:var(--jianghu-muted)}
+.film .reel-position input::-webkit-slider-runnable-track{background:linear-gradient(90deg,#ccba88 var(--reel-progress,0%),#555c4b var(--reel-progress,0%));border-radius:0}
+.film .reel-position input::-moz-range-track{background:#555c4b;border-radius:0}
+.film .reel-position input::-moz-range-progress{background:#ccba88}
+.film .reel-position input::-moz-range-thumb{background:#beab7d;border-radius:0}
+.film .reel-position input::-webkit-slider-thumb{background:#beab7d;border-radius:0}
+@media(orientation:landscape) and (max-height:480px){
+ .opening-film .cut-caption{padding-block:6px}
+ .film[data-shot=letter] .story:has(.wish-stickers--paper:not([hidden])){
+  padding-top:calc(.78 * var(--paper-sticker-size) + var(--paper-sticker-top) + 4px);
+ }
+}
+@media(forced-colors:active){
+ .film .letter-guess-options button[aria-disabled=true]{color:GrayText;border-color:GrayText}
+}
+
+/* NPC banter reads like floating dialogue, without changing its cues or timing. */
+body[data-scene=film] .festival-bg{opacity:0}
+.opening-film .cut-screen :is(.cut-velvet .cut-velvet-talk,.cut-lake-words){
+ color:#f2ecd9;background:#202b26f5;border-color:#ae9b73;
+ border-radius:1px;box-shadow:0 3px 12px #0b151066;
+}
+.opening-film .cut-screen :is(.cut-velvet .cut-velvet-talk,.cut-lake-words)::after{
+ background:#202b26;border-color:#ae9b73;
+}
+.opening-film .cut-screen :is(.cut-velvet .cut-velvet-talk,.cut-lake-words) span{color:#e3cd9b}
