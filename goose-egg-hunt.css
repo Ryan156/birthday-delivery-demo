@@ -172,11 +172,16 @@
  .goose-egg-pickup-name{font-size:.77rem}
  .goose-egg-pickup-detail{font-size:.64rem}
 }
-/* On a narrow phone, keep the receipt clear of the sound control. */
+/* Reserve matching gutters so the notice stays centered and clear of sound controls. */
 @media (max-width:480px){
  #film .goose-egg-pickup{
-  left:calc((100% - 95px) / 2);max-width:calc(100% - 103px);
+  left:50%;max-width:calc(100% - 205px);overflow-wrap:anywhere;
  }
+}
+@media (max-width:350px){
+ #film .goose-egg-pickup{grid-template-columns:18px minmax(0,1fr);gap:4px;padding:2px 5px 2px 4px}
+ .goose-egg-pickup-icon{width:18px;height:18px}
+ .goose-egg-pickup-icon .goose-egg-sprite{width:13px;height:13px}
 }
 /* Fit all seven sender choices in two rows on short landscape screens. */
 @media (orientation:landscape) and (max-height:430px) and (min-width:540px){
