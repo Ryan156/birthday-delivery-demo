@@ -7,6 +7,8 @@
  const local = s => typeof s === 'string' && /^(?:[\w.-]+\/)*[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(s) && !s.split('/').includes('..') ? s : '';
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
  const busy = photos.length > 1;
+ const cover = $('postcard-cover');
+ cover.addEventListener('error', () => { cover.hidden = true; });
  let index = 0;
  function show(i) {
   if (!photos.length) return;
@@ -47,8 +49,9 @@
  }
  $('postcard-invite-detail').textContent = busy ? photos.length + ' photos from the road' : 'One last keepsake';
  window.SHT_POSTCARD = {
-  render(shot, hasSpotlight) {
-   invite.hidden = !photos.length || !(shot === 'encore' || (shot === 'finale' && !hasSpotlight));
+  render(shot) {
+   invite.hidden = !photos.length || !['finale','encore'].includes(shot);
+   if (!invite.hidden && !cover.hasAttribute('src')) cover.src = photos[0].src;
    panel.hidden = !photos.length || shot !== 'postcard';
    controls.hidden = !busy;
    if (!panel.hidden) show(index);

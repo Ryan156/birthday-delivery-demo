@@ -1,15 +1,25 @@
 /* The last keepsake uses the same ink, brass and paper as the Letter Box. */
-.postcard-invite{
- display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;
- min-height:46px;width:min(100%,27rem);margin:8px auto 0;padding:5px 11px;
- color:var(--jianghu-ivory);text-align:left;background:#212c27;border:1px solid #9f8c65;border-radius:0;
+#postcard-invite{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:grid;grid-template-columns:minmax(0,1fr) 36px;align-items:center;gap:14px;
+ width:min(100%,30rem);min-height:90px;padding:13px 15px;margin:8px auto 0;
+ color:#fff0d1;text-align:left;background:#171e1b;border:1px solid #988865;border-left:2px solid #ceb585;border-radius:0;
+ box-shadow:inset 0 0 0 3px #f2d79e24,0 5px 13px #25180e56;
+ appearance:none;cursor:pointer;touch-action:manipulation;
 }
-.postcard-invite svg{width:100%;display:block;color:#a44438;transform:rotate(-6deg)}
-.postcard-invite b,.postcard-invite small{display:block}
-.postcard-invite b{font:400 1.05rem/1.2 var(--wwm-display)}
-.postcard-invite small{color:var(--jianghu-muted);font:600 .72rem/1.22 var(--wwm-body);margin-top:2px}
-.postcard-invite:is(:hover,:focus-visible),.postcard-controls button:is(:hover,:focus-visible){border-color:var(--jianghu-gold);background:#3d4a3e}
-.postcard-arrow{color:var(--jianghu-brass);font-size:1.36rem}
+#postcard-invite::before{content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,#121a19 0%,#171e1bea 31%,#171e1ba3 61%,#171e1b4a 100%)}
+#postcard-invite .postcard-cover{
+ position:absolute;z-index:-2;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:73% 54%;
+}
+#postcard-invite .spotlight-album-copy b,#postcard-invite .spotlight-album-copy small{display:block}
+#postcard-invite .spotlight-album-copy .spotlight-album-tab{display:flex}
+#postcard-invite .spotlight-album-copy small:not(.spotlight-album-tab){margin-top:.25em}
+#postcard-invite:is(:hover,:focus-visible){border-color:#e2c68d}
+.film #postcard-invite:focus-visible{outline:2px solid #e2c68d;outline-offset:3px}
+#postcard-invite:hover .spotlight-album-play{background:#34413a}
+.postcard-controls button:is(:hover,:focus-visible){border-color:var(--jianghu-gold);background:#3d4a3e}
+@media(max-height:495px) and (orientation:landscape){#postcard-invite{min-height:69px;padding:8px 12px}}
 .film[data-shot=postcard] .location-finale{opacity:1;transform:scale(1)}
 .film[data-shot=postcard] .screen{min-height:0;padding:clamp(9px,3vh,32px) 0;grid-template-columns:minmax(0,1fr)}
 .film[data-shot=postcard] .story{width:min(100%,890px);padding:clamp(9px,2.4vw,25px);background:#18231fd9;border:1px solid var(--jianghu-line)}

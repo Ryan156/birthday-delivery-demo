@@ -40,9 +40,9 @@
     <link rel="stylesheet" href="wish-artwork.css?v=2" />
     <link rel="stylesheet" href="jianghu-interface.css?v=2" />
     <link rel="stylesheet" href="goose-archive.css?v=1" />
-    <link rel="stylesheet" href="group-postcard.css?v=1" />
+    <link rel="stylesheet" href="group-postcard.css?v=2" />
     <script defer src="group-postcard-data.js?v=1"></script>
-    <script defer src="group-postcard.js?v=1"></script>
+    <script defer src="group-postcard.js?v=2"></script>
     <script defer src="artwork-data.js?v=1"></script>
     <script defer src="wish-artwork.js?v=2"></script>
     <script defer src="dispatch.js?v=sht-postcard-1"></script>
@@ -889,9 +889,12 @@
             </button>
             <div id="shot-media" class="shot-media" hidden></div>
             <button id="postcard-invite" class="postcard-invite" type="button" hidden>
-              <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><use href="#goose-post-seal"/></svg>
-              <span><b>A Postcard from SHT</b><small id="postcard-invite-detail">One last keepsake</small></span>
-              <span class="postcard-arrow" aria-hidden="true">&#8250;</span>
+              <img id="postcard-cover" class="postcard-cover" alt="" aria-hidden="true" decoding="async" />
+              <span class="spotlight-album-copy">
+                <small class="spotlight-album-tab"><i aria-hidden="true"></i><span lang="zh-Hans" aria-hidden="true">&#30041;&#24433;</span> Photo Keepsake</small>
+                <b>A Postcard from SHT</b><small id="postcard-invite-detail">One last keepsake</small>
+              </span>
+              <span class="spotlight-album-play" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false"><path fill-rule="evenodd" d="M1 2.5h14v11H1zm1.4 1.4v8.2h11.2V3.9zm1 7.1 2.7-3.2 1.7 2 2.2-2.7 2.6 3.9zm7.4-5.7a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg></span>
             </button>
             <div id="postcard-panel" class="postcard-panel" role="region" aria-label="Group photo album" hidden>
               <figure class="postcard-print">
