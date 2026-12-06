@@ -135,3 +135,5 @@ body[data-scene=film] .festival-bg{opacity:0}
  background:#202b26;border-color:#ae9b73;
 }
 .opening-film .cut-screen :is(.cut-velvet .cut-velvet-talk,.cut-lake-words) span{color:#e3cd9b}
+/* All spoken lines use the same white; only the channel label is gold. */
+.opening-film .cut-screen :is(.cut-velvet .cut-velvet-talk,.cut-lake-words) b{color:#fff}
