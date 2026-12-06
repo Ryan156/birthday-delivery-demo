@@ -32,7 +32,7 @@
     <link rel="preload" as="image" href="cut-qinghe-grove.jpg" />
     <link rel="stylesheet" href="spotlight/encore.css?v=demo-jianghu-1" />
     <script defer src="qinghe-score.js?v=mix-1"></script>
-    <script defer src="prologue.js?v=demo-jianghu-1"></script>
+    <script defer src="prologue.js?v=wishes-return-1"></script>
     <script defer src="spotlight/player.js?v=mix-1"></script>
     <link rel="stylesheet" href="wish-stickers.css?v=12" />
     <script defer src="wish-stickers.js?v=goose-archive-1"></script>
@@ -42,14 +42,14 @@
     <link rel="stylesheet" href="goose-archive.css?v=stamp-3" />
     <link rel="stylesheet" href="group-postcard.css?v=3" />
     <link rel="stylesheet" href="letter-reading.css?v=5" />
-    <link rel="stylesheet" href="birthday-event.css?v=3" />
+    <link rel="stylesheet" href="birthday-event.css?v=wishes-return-1" />
     <script defer src="group-postcard-data.js?v=1"></script>
     <link rel="stylesheet" href="goose-egg-hunt.css?v=wishes-6" />
     <script defer src="goose-egg-hunt.js?v=pickup-3"></script>
     <script defer src="group-postcard.js?v=egg-hunt-1"></script>
     <script defer src="artwork-data.js?v=1"></script>
     <script defer src="wish-artwork.js?v=2"></script>
-    <script defer src="dispatch.js?v=mix-1"></script>
+    <script defer src="dispatch.js?v=wishes-return-1"></script>
   </head>
   <body data-scene="river">
     <audio
@@ -138,10 +138,16 @@
             <p class="cn-heading" lang="zh-CN">生辰贺礼</p>
             <h1 id="title">A Birthday<br /><em>Delivery</em></h1>
             <p class="dedication">Happy birthday, Mira!</p>
-            <button id="begin" class="action" type="button">
+            <div class="home-wish-actions">
+              <button id="begin" class="action" type="button">
               <svg class="home-delivery-stamp" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><use href="#goose-post-seal" /></svg>
-              <span>Open your gift</span>
+              <span id="home-play-label">Open your gift</span>
             </button>
+              <button id="revisit-wishes" class="home-wish-return" type="button" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M3.5 6h17v12h-17zM3.5 7l8.5 6 8.5-6M3.5 17l6-6m5 0 6 6"/></svg>
+                <span>Read wishes</span>
+              </button>
+            </div>
             <p class="rotate-hint">Turn sideways for a wider view.</p>
             <span class="chapter home-chapter">Goose Post <span>·</span> Qinghe</span>
           </div>

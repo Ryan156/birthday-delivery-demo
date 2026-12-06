@@ -244,3 +244,29 @@ body[data-scene="river"] .foot{
  #river .goose.secret-honk > svg,#river .goose.secret-honk > svg .goose-look-glint{animation:none}
  #river .goose.secret-honk > svg .goose-look-glint{opacity:.94}
 }
+
+
+/* The return path appears only after the first full viewing. */
+#river .home-wish-actions{display:contents}
+#river .home-wish-actions:has(#revisit-wishes:not([hidden])){
+ display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+ margin:clamp(12px,2.7vh,26px) 0 clamp(10px,2.4vh,20px);
+}
+#river .home-wish-actions:has(#revisit-wishes:not([hidden])) #begin{margin:0}
+#river #revisit-wishes{
+ min-height:44px;padding:7px 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ border:1px solid #bfaa7d;background:#24332ce8;color:#f2e0b9;
+ font:650 .96rem/1.2 var(--wwm-body);box-shadow:inset 0 0 0 2px #121c17;
+}
+#river #revisit-wishes[hidden]{display:none}
+#river #revisit-wishes svg{width:20px;height:20px;flex:none}
+#river #revisit-wishes:is(:hover,:focus-visible){color:#fff3d1;background:#364b3e;border-color:#eed3a0}
+@media (max-width:700px) and (orientation:portrait){
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])){justify-content:center;margin:10px 0 8px}
+}
+@media (orientation:landscape) and (max-height:540px){
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])){margin:8px 0 7px;gap:6px}
+ #river #revisit-wishes{font-size:.87rem;padding-inline:8px}
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])) #begin{padding-inline:9px;gap:6px}
+ #river .home-wish-actions:has(#revisit-wishes:not([hidden])) .home-delivery-stamp{width:22px;height:22px}
+}

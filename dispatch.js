@@ -243,6 +243,16 @@
    }, home);
   } else { film.hidden = false; syncShot('flight'); }
  }
+ function revisitWishes() {
+  if (!window.GOOSE_PROLOGUE?.canRevisit()) return;
+  clearTimeout(timer); timer = null;
+  artReset(); archiveReading = false; eggHunting = false;
+  postcard?.reset(); index = 0;
+  intro.hidden = true; film.hidden = false; scene.scene = 'film';
+  window.GOOSE_PROLOGUE.stop(true);
+  syncShot(letters.length ? 'sealed' : 'finale');
+ }
+ $('revisit-wishes')?.addEventListener('click',revisitWishes);
  function home() {
   window.GOOSE_PROLOGUE?.stop();
   clearTimeout(timer); timer = null; film.hidden = true; intro.hidden = false;
