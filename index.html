@@ -35,13 +35,14 @@
     <script defer src="prologue.js?v=demo-jianghu-1"></script>
     <script defer src="spotlight/player.js?v=3"></script>
     <link rel="stylesheet" href="wish-stickers.css?v=12" />
-    <script defer src="wish-stickers.js?v=13"></script>
+    <script defer src="wish-stickers.js?v=goose-archive-1"></script>
     <link rel="stylesheet" href="letter-guess.css?v=demo-jianghu-1" />
     <link rel="stylesheet" href="wish-artwork.css?v=2" />
     <link rel="stylesheet" href="jianghu-interface.css?v=2" />
+    <link rel="stylesheet" href="goose-archive.css?v=1" />
     <script defer src="artwork-data.js?v=1"></script>
     <script defer src="wish-artwork.js?v=2"></script>
-    <script defer src="dispatch.js?v=demo-jianghu-1"></script>
+    <script defer src="dispatch.js?v=goose-archive-1"></script>
   </head>
   <body data-scene="river">
     <audio
@@ -742,6 +743,22 @@
         <div class="film-top">
           <span>A BIRTHDAY GIFT</span><span id="film-counter">PROLOGUE</span>
         </div>
+        <svg class="goose-seal-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="goose-post-seal">
+            <path fill="currentColor" d="M5 3.5 19 4l1.6-1 16.4.9 14.3.2.7 12.4-1 2.4 1.3 12.3-.8 20.1-8.8.5-3.5-.8-11.1 1.2-9.9-.6-3.2 1H4l.5-11.3-.7-3 .6-15.6-.8-3.6z"/>
+            <g fill="none" stroke="var(--seal-paper,#ead9b4)" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7.5 7.5 11.6.2 2.2-.6 13 .5 1.2-.5 13 .6.7 11.7-.8 3.3.7 13-.6 12.7-10.6.5-1.5-.5-10.2.8-8.4-.6-10.6.7.5-9.7-.7-3.6.4-14-.5-4.4z" stroke-width="1.15"/>
+              <path d="M8.5 34.9h5l2 .4 9-.3h6.7l3 .4 13.6-.6" stroke-width=".78"/>
+              <path d="m12 45 2-.2m29-6.5 2-.4m-4 11 2-.4M8 18.3l2 .1m36 7.6 1.6.2M22 8l2.4-.2" stroke-width=".75" opacity=".78"/>
+            </g>
+            <path fill="var(--seal-paper,#ead9b4)" d="M12.5 22.5c2.7 1.3 5.6 1.2 8.7.5 3.7-.8 6.9-.1 9.4 1.9 2.2.1 3.6-2 3.2-4.4-.6-2.8.5-6.8 3.7-7.7 3.5-1 6.1.4 7 2.6l2.8 1.3-3.3 1.8c-2.1.5-3.7.1-4.3 2.8-.2 4-2.1 7.4-5.7 9.2-7.6 3.7-15.8 1.9-20-3.6l4.8.9-2.9-2.1z"/>
+            <path d="M19 26.3c3.5-.5 8.4-.4 11.2 1.3-3.2 2-6.8 2.6-9.4 1.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+            <circle cx="41" cy="15.7" r=".8" fill="currentColor"/>
+            <text x="28.2" y="45.8" text-anchor="middle" fill="var(--seal-paper,#ead9b4)" font-family="var(--wwm-display,serif)" font-size="9.2" font-weight="700" letter-spacing=".75">&#28165;&#27827;&#40285;&#39515;</text>
+          </g>
+        </defs>
+        </svg>
         <div class="screen" id="screen">
           <div class="film-goose">
             <svg viewBox="216 211 562 536" aria-hidden="true">
@@ -844,12 +861,8 @@
                       <use id="letter-seal-mark"></use>
                     </svg>
                   </b>
-                  <svg class="goose-delivery-stamp" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                    <circle cx="28" cy="28" r="25" stroke="currentColor" stroke-width="1.5" stroke-dasharray="46 2 24 1 38 2 15 1 28"/>
-                    <circle cx="28" cy="28" r="21.5" stroke="currentColor" stroke-width=".7" stroke-dasharray=".9 1.3"/>
-                    <path d="M28 31c-2-2-4-3-7-4l-5-2 3-1 6 1-4-8 1-3 5 4 3 5 2-9 3-2 1 4-2 10 6-5 4 1-3 3-7 4-2 5Z" fill="currentColor"/>
-                    <path d="M11 32h5m24 0h5m-32 3h4m22 0h4" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>
-                    <text x="28" y="42" text-anchor="middle" fill="currentColor" font-family="serif" font-weight="bold" font-size="5.4" letter-spacing=".75">GOOSE POST</text>
+                  <svg class="goose-delivery-stamp" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+                    <use href="#goose-post-seal"/>
                   </svg>
                 </span>
                 <span id="envelope-stickers" class="wish-stickers wish-stickers--envelope" hidden></span>
@@ -860,6 +873,12 @@
               <p id="letter-guess-status" role="status" aria-atomic="true"></p>
               <div class="letter-guess-options" id="letter-guess-options" role="group" aria-label="Choose a sender"></div>
             </div>
+            <button id="goose-archive-invite" type="button" hidden>
+              <svg viewBox="0 0 56 56" aria-hidden="true" focusable="false"><use href="#goose-post-seal"/></svg>
+              <span><small lang="zh-Hans">&#26360;&#20804;</small><b>Goose Post Archive</b><small id="goose-archive-count"></small></span>
+              <span aria-hidden="true" class="goose-archive-arrow">&#8250;</span>
+            </button>
+            <ul id="goose-archive-list" class="goose-archive-list" aria-label="Delivered letters" hidden></ul>
             <button id="spotlight-invite" class="spotlight-invite" type="button" hidden
               data-video="spotlight/encore.mp4" data-poster="spotlight/encore-poster.jpg">
               <span class="spotlight-album-copy"><small class="spotlight-album-tab"><i aria-hidden="true"></i><span lang="zh-Hans" aria-hidden="true">留影</span> Spotlight</small><b>One More Spotlight</b><small>A sample encore</small></span>

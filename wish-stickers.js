@@ -24,6 +24,29 @@
  };
  const seal = document.getElementById('letter-seal');
  const sealMark = document.getElementById('letter-seal-mark');
+ function buildParts(key, kit, clue) {
+  const parts = (clue || kit).map((name, index) => {
+   const img = document.createElement('img');
+   const mainClue = !!clue && index === 0;
+   img.src = 'wish-art/' + name + (mainClue ? '' : '.webp');
+   if (mainClue) img.className = 'wish-plush';
+   img.alt = '';
+   img.decoding = 'async';
+   img.draggable = false;
+   return img;
+  });
+  if (key === 'core-stack') {
+   const label = document.createElement('span');
+   label.className = 'wish-sticker-quantity';
+   label.textContent = '×888';
+   parts.push(label);
+  }
+  return parts;
+ }
+ function archive(key) {
+  if (!Object.hasOwn(kits, key)) return [];
+  return buildParts(key, kits[key], Object.hasOwn(plushClues,key) ? plushClues[key] : null);
+ }
  function render(key, shot, opening = false) {
   const active = mounts[shot];
   const kit = Object.hasOwn(kits, key) ? kits[key] : null;
@@ -49,24 +72,9 @@
     continue;
    }
    mount.dataset.kit = key;
-   const parts = (clue || kit).map((name, index) => {
-    const img = document.createElement('img');
-    const mainClue = !!clue && index === 0;
-    img.src = 'wish-art/' + name + (mainClue ? '' : '.webp');
-    if (mainClue) img.className = 'wish-plush';
-    img.alt = '';
-    img.decoding = 'async';
-    img.draggable = false;
-    return img;
-   });
-   if (key === 'core-stack') {
-    const label = document.createElement('span');
-    label.className = 'wish-sticker-quantity';
-    label.textContent = '×888';
-    parts.push(label);
-   }
+   const parts = buildParts(key, kit, clue);
    mount.replaceChildren(...parts);
   }
  }
- window.WISH_STICKERS = Object.freeze({render});
+ window.WISH_STICKERS = Object.freeze({render, archive});
 })();

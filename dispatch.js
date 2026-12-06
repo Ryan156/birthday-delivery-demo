@@ -6,6 +6,9 @@
  const intro = $('river'), film = $('film'), story = $('story'), title = $('shot-title');
  const advance = $('advance'), back = $('back'), envelope = $('envelope'), keepsake = $('keepsake');
  const spotlight = $('spotlight-invite')
+ const archiveInvite = $('goose-archive-invite'), archiveList = $('goose-archive-list');
+ let archiveReading = false;
+ const archiveReady = () => letters.length > 0 && read.size === letters.length;
  let disposeSpotlight = null
  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
  const read = new Set();
@@ -95,12 +98,44 @@
  function animate() {
   story.classList.remove('reveal'); void story.offsetWidth; story.classList.add('reveal');
  }
+ function openArchive(restoreLetter = false) {
+  if (!archiveReady()) return;
+  archiveReading = false;
+  syncShot('archive');
+  if (restoreLetter) archiveList.querySelector('[data-delivery="' + index + '"]')?.focus();
+ }
+ function fillArchive() {
+  const cards = letters.map((item,i) => {
+   const li = document.createElement('li'), button = document.createElement('button');
+   button.type = 'button'; button.className = 'goose-archive-entry'; button.dataset.delivery = i;
+   const badge = document.createElement('span'); badge.className = 'goose-archive-envelope';
+   badge.setAttribute('aria-hidden','true');
+   const art = document.createElement('span'); art.className = 'goose-archive-stickers';
+   window.WISH_STICKERS?.archive(item.sticker).slice(0,2).forEach(sticker => art.append(sticker));
+   badge.append(art);
+   const copy = document.createElement('span'), label = document.createElement('small'), name = document.createElement('b');
+   label.textContent = 'LETTER ' + String(i + 1).padStart(2,'0');
+   name.textContent = senderOf(item) || 'Unsigned wish';
+   copy.append(label,name);
+   const arrow = document.createElement('span'); arrow.className = 'goose-archive-arrow';
+   arrow.textContent = '\u203a'; arrow.setAttribute('aria-hidden','true');
+   button.append(badge,copy,arrow);
+   button.addEventListener('click', () => {
+    if (shot !== 'archive') return;
+    index = i; archiveReading = true; syncShot('letter');
+   });
+   li.append(button); return li;
+  });
+  archiveList.replaceChildren(...cards);
+ }
  function syncShot(next, focus = true, opening = false) {
   guessing = false;
   delete story.dataset.guessing;
   guessPanel.hidden = true; guessResult.hidden = true;
   clearTimeout(timer); timer = null; shot = next; film.dataset.shot = shot;
   artReset(); envelope.hidden = true; advance.disabled = false;
+  archiveInvite.hidden = true; archiveList.hidden = true;
+  advance.hidden = next === 'archive' || (next === 'letter' && archiveReading);
   const item = letters[index] || {};
   window.WISH_STICKERS?.render(item.sticker, shot, opening);
   window.SHT_WISH_ARTWORK?.render(item, shot);
@@ -134,7 +169,7 @@
     maybeMedia(item);
     maybeKeepsake({image:item.image, alt:item.imageAlt, caption:item.imageCaption});
     advance.textContent = index + 1 < letters.length ? 'Next delivery' : 'To the finale';
-    back.textContent = 'Back';
+    back.textContent = archiveReading ? 'Back to archive' : 'Back';
     break;
    case 'finale':
     $('film-counter').textContent = 'FINALE';
@@ -143,8 +178,18 @@
     paragraphs(cfg.closing);
     maybeKeepsake(cfg.keepsake);
     if (spotlight) spotlight.hidden = !local(spotlight.dataset.video);
+    archiveInvite.hidden = !archiveReady();
+    $('goose-archive-count').textContent = letters.length + (letters.length === 1 ? ' delivered letter' : ' delivered letters');
     advance.textContent = 'Replay story';
     back.textContent = letters.length ? 'Last letter' : 'Invitation';
+    break;
+   case 'archive':
+    $('film-counter').textContent = 'LETTER BOX';
+    $('shot-label').textContent = 'QINGHE COURIER';
+    title.textContent = 'Goose Post Archive';
+    paragraphs('');
+    fillArchive(); archiveList.hidden = false;
+    back.textContent = 'Back to finale';
     break;
    case 'encore':
     $('film-counter').textContent = 'ENCORE';
@@ -161,7 +206,7 @@
  }
  function arrive() { if (shot === 'flight' && !film.hidden) { index = 0; syncShot(letters.length ? 'sealed' : 'finale'); } }
  function start() {
-  artReset();
+  artReset(); archiveReading = false;
   intro.hidden = true; film.hidden = true; scene.scene = 'film'; index = 0; read.clear(); triedByLetter.clear();
   if (window.GOOSE_PROLOGUE) {
    window.GOOSE_PROLOGUE.play(() => {
@@ -234,13 +279,19 @@
    if (guessing) { syncShot('sealed'); return; }
    if (index) { index -= 1; syncShot('letter'); }
    else start();
-  } else if (shot === 'letter') syncShot('sealed');
+  } else if (shot === 'letter') {
+   if (archiveReading) openArchive(true);
+   else syncShot('sealed');
+  } else if (shot === 'archive') {
+   syncShot('finale'); archiveInvite.focus();
+  }
   else if (shot === 'encore') {
    syncShot('finale');
    spotlight.focus({preventScroll:true});
   } else if (letters.length) { index = letters.length - 1; syncShot('letter'); }
   else home();
  }
+ archiveInvite.addEventListener('click', () => { if (shot === 'finale') openArchive(); });
  spotlight?.addEventListener('click', () => {
   if (shot === 'finale' && local(spotlight.dataset.video)) syncShot('encore');
  });
