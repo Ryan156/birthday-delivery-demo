@@ -144,3 +144,27 @@
  #goose-egg-sealed .goose-egg-crop{clip-path:inset(-10px -10px 31% -10px)}
  #goose-egg-sealed[data-collecting] .goose-egg-crop{clip-path:none}
 }
+
+/* On phones, show the receipt in the story header, not over the paper. */
+@media (max-width:760px), (orientation:landscape) and (max-height:520px){
+ #film:is([data-shot=sealed],[data-shot=letter]):has(.goose-egg-pickup:not([hidden])) .film-top>span{
+  visibility:hidden;
+ }
+ #film .goose-egg-pickup{
+  top:calc(1px + env(safe-area-inset-top,0px));bottom:auto;
+  grid-template-columns:24px minmax(0,1fr);gap:6px;
+  min-height:32px;padding:2px 9px 2px 5px;
+ }
+ .goose-egg-pickup-icon{width:24px;height:24px}
+ .goose-egg-pickup-icon .goose-egg-sprite{width:17px;height:17px}
+ .goose-egg-pickup-copy{gap:1px}
+ .goose-egg-pickup-label{display:none}
+ .goose-egg-pickup-name{font-size:.77rem}
+ .goose-egg-pickup-detail{font-size:.64rem;line-height:1.12}
+}
+/* On very narrow phones, center in the space to the left of the sound control. */
+@media(max-width:480px){
+ #film .goose-egg-pickup{
+  left:calc((100% - 95px) / 2);max-width:calc(100% - 103px);
+ }
+}
