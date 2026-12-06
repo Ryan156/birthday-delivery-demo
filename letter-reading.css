@@ -1,0 +1,39 @@
+/* Keep wish navigation in view while the opened letter scrolls independently. */
+.film[data-shot=letter]{
+ height:100vh;height:100svh;height:100dvh;min-height:0;
+ grid-template-rows:auto minmax(0,1fr) auto;
+}
+.film[data-shot=letter] .screen{
+ min-height:0;min-width:0;grid-template-rows:minmax(0,1fr);
+ grid-template-columns:minmax(0,1fr);align-content:stretch;
+ padding-block:clamp(6px,2.6vh,26px);
+}
+.film[data-shot=letter] .story{
+ align-self:center;max-height:100%;min-height:0;margin-block:0;
+ overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;
+ scrollbar-color:#b3a17b #222d27;scrollbar-width:thin;
+}
+.film[data-shot=letter] .story:focus-visible{outline:2px solid #dfc58e;outline-offset:2px}
+.film[data-shot=letter] .film-goose{
+ position:absolute;left:auto;right:0;top:auto;bottom:0;
+ width:clamp(70px,12vw,148px);z-index:-1;pointer-events:none;
+}
+.film[data-shot=letter] .film-controls{
+ padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+}
+@media (orientation:landscape) and (max-height:520px){
+ .film[data-shot=letter] .film-top{
+  min-height:0;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px;
+ }
+ .film[data-shot=letter] .film-controls{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) minmax(0,1fr);
+  gap:clamp(6px,1.5vw,14px);padding-top:6px;
+  padding-bottom:max(6px,env(safe-area-inset-bottom,0px));
+ }
+ .film[data-shot=letter] .film-controls #back{grid-row:1;grid-column:1;justify-self:start}
+ .film[data-shot=letter] .film-controls #film-progress{grid-row:1;grid-column:2;max-width:none}
+ .film[data-shot=letter] .film-controls #advance{grid-row:1;grid-column:3;justify-self:end}
+ .film[data-shot=letter] .film-controls button{min-height:44px;padding:6px 10px}
+ .film[data-shot=letter] .screen{padding-block:5px}
+ .film[data-shot=letter] .story{padding-bottom:10px}
+}

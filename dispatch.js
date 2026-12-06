@@ -210,6 +210,16 @@
     back.textContent = 'Back to finale';
     break;
   }
+  story.scrollTop = 0;
+  if (shot === 'letter') {
+   story.tabIndex = 0;
+   story.setAttribute('role','region');
+   story.setAttribute('aria-label','Birthday letter');
+  } else {
+   story.removeAttribute('tabindex');
+   story.removeAttribute('role');
+   story.removeAttribute('aria-label');
+  }
   updateProgress(); animate();
   if (focus) { title.focus({preventScroll:true}); film.scrollIntoView({block:'start',behavior:'auto'}); }
  }
