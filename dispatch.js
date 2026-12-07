@@ -209,6 +209,7 @@
   archiveList.replaceChildren(...cards);
  }
  function syncShot(next, focus = true, opening = false) {
+  if (next !== 'finale') window.SHT_EPILOGUE?.leave();
     guessing = false;
     delete story.dataset.guessing;
     guessPanel.hidden = true; guessResult.hidden = true;
@@ -429,7 +430,10 @@
       if (index + 1 < letters.length) {
         index += 1
         syncShot('sealed')
-      } else syncShot('finale')
+      } else {
+        syncShot('finale');
+        window.SHT_EPILOGUE?.enter(archiveReady());
+      }
     } else start()
   }
   function previous () {
