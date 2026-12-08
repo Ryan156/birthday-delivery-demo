@@ -386,7 +386,7 @@
     guessResult.querySelector('span').textContent = result === 'right'
       ? 'Honk! You got it.' : 'The goose gives a little pout… then breaks the seal anyway.';
     guessResult.hidden = false;
-    if (result === 'right') window.GOOSE_HONKS?.play(0);
+    if (result === 'right') window.GOOSE_HONKS?.playOnTap(0);
   }
   function startGuess () {
     if (shot !== 'sealed' || guessing) return;

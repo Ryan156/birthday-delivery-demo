@@ -93,8 +93,24 @@
    sound.start(context.currentTime+.035);storySound=sound;
   }catch{}
  }
+  // A correct guess is already a trusted tap. Play the recorded cue directly,
+  // including when Read wishes bypasses the story's Web Audio preparation.
+  function playOnTap(i) {
+    const clip = players[i]
+    if (document.hidden || !clip) return
+    stop()
+    try {
+      if (active) active.pause()
+      active = clip
+      clip.currentTime = 0
+      const playback = clip.play()
+      playback?.catch(() => {})
+      const duration = Number.isFinite(clip.duration) ? clip.duration : .55
+      window.BIRTHDAY_SCORE?.duckForHonk?.(duration)
+    } catch {}
+  }
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden){taps=0;clearLook();if(active){active.pause();active=null;}stop();}
  });
- window.GOOSE_HONKS=Object.freeze({prepare,play,stop});
+ window.GOOSE_HONKS=Object.freeze({ prepare, play, playOnTap, stop });
 })();
