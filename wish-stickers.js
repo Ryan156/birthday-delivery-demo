@@ -9,6 +9,7 @@
   'core-stack': ['core', 'core', 'core'],
   'mirror-luck': ['mirror', 'joy-bird'],
   'peach-and-yanji': ['sample-peeking-yanji', 'sample-peach-branch.svg'],
+  'bright-spotlight': ['spotlight', 'heart-bird'],
  });
  const plushClues = Object.freeze({
   'warm-wishes': ['muhmo.svg', 'blossom'],
