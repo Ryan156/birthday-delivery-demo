@@ -6,6 +6,26 @@
  const count = $('postcard-count'), caption = $('postcard-caption'), credit = $('postcard-credit'), previous = $('postcard-prev'), next = $('postcard-next');
  const local = s => typeof s === 'string' && /^(?:[\w.-]+\/)*[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(s) && !s.split('/').includes('..') ? s : '';
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
+ const zoomOpen=$('postcard-zoom-open'), zoom=$('postcard-zoom'), zoomImage=$('postcard-zoom-image');
+ const zoomClose=$('postcard-zoom-close'), zoomCaption=$('postcard-zoom-caption');
+ zoomOpen?.addEventListener('click', () => {
+  const src=local(image.getAttribute('src'));
+  if (!src || image.hidden || !zoom || zoom.open || typeof zoom.showModal!=='function') return;
+  zoomImage.alt=image.alt;
+  zoomImage.src=src;
+  zoomCaption.textContent=[caption.textContent, credit?.textContent].filter(Boolean).join(' · ');
+  zoom.showModal();
+ });
+ zoomClose?.addEventListener('click', () => zoom?.close());
+ zoom?.addEventListener('click', event => {
+  if(event.target!==zoom)return;
+  const r=zoom.getBoundingClientRect();
+  if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)zoom.close();
+ });
+ zoom?.addEventListener('close', () => {
+  zoomImage.removeAttribute('src');
+  if(!panel.hidden&&!zoomOpen.disabled)zoomOpen.focus({preventScroll:true});
+ });
  const busy = photos.length > 1;
  const eggs=window.SHT_EGGS, help=$('postcard-egg-help'), eggStatus=$('postcard-egg-status'), huntReturn=$('postcard-egg-return');
  const gate=i=>eggs&&eggs.total>0?eggs.needed(i):0;
@@ -50,9 +70,9 @@
   caption.textContent = p.caption || 'A moment with SHT';
   if (credit) credit.textContent = p.credit || 'Made by SHT \u00b7 2026';
   image.alt = p.alt || 'Group screenshot ' + (index + 1);
-  image.hidden = false; error.hidden = true;
+  image.hidden = false; error.hidden = true; if(zoomOpen)zoomOpen.disabled=false;
   if (image.getAttribute('src') !== p.src) image.src = p.src;
-  else if (image.complete && !image.naturalWidth) { image.hidden = true; error.hidden = false; }
+  else if (image.complete && !image.naturalWidth) { image.hidden = true; error.hidden = false; if(zoomOpen)zoomOpen.disabled=true; }
   count.textContent = 'Photo ' + (index + 1) + ' / ' + photos.length;
   for (const [j,button] of [...strip.children].entries()) {
    if (j === index) button.setAttribute('aria-current','true');
@@ -66,7 +86,7 @@
    }
   }
  }
- image.addEventListener('error', () => { image.hidden = true; error.hidden = false; });
+ image.addEventListener('error', () => { image.hidden = true; error.hidden = false; if(zoomOpen)zoomOpen.disabled=true; });
  if (busy) {
   photos.forEach((p,i) => {
    const b = document.createElement('button'), thumb = document.createElement('img');
@@ -77,7 +97,7 @@
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   panel.addEventListener('keydown', event => {
-   if (!['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
+   if (zoom?.open || !['ArrowLeft','ArrowRight'].includes(event.key) || event.altKey || event.metaKey || event.ctrlKey) return;
    event.preventDefault(); step(event.key==='ArrowRight'?1:-1);
   });
  }
@@ -89,6 +109,7 @@
    toPostcard.hidden = !photos.length || shot !== 'encore';
    toSpotlight.hidden = !spotlightAvailable || !photos.length || shot !== 'postcard';
    if (!invite.hidden && !cover.hasAttribute('src')) cover.src = photos[0].src;
+   if(shot!=='postcard' && zoom?.open)zoom.close();
    panel.hidden = !photos.length || shot !== 'postcard';
    controls.hidden = !busy;
    if (!panel.hidden) { refreshLocks(); show(index); }

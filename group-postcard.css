@@ -115,3 +115,17 @@ function raw() { [native code] }
 .goose-receipt-art img{display:block;width:100%;height:auto;max-height:55svh;object-fit:contain;background:#e2cda5}
 .goose-receipt-art figcaption{padding-top:5px;font:400 .8rem/1.35 var(--wwm-body)}
 .goose-receipt-art figcaption span{color:#6c4d37}
+
+/* Tap a displayed shot to see the same image in a gallery lightbox. */
+.postcard-picture .postcard-zoom-open{display:grid;place-items:center;max-width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
+.postcard-zoom-open:disabled{display:none}
+.postcard-zoom-open:focus-visible{outline:2px solid #e2c68d;outline-offset:-3px}
+#postcard-zoom{box-sizing:border-box;width:min(94vw,1100px);max-width:94vw;max-height:94dvh;padding:9px 12px 12px;border:1px solid #b3a17b;background:#18231f;color:#f7e6c4;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b3a17b #222d27}
+#postcard-zoom::backdrop{background:#111a16e8}
+#postcard-zoom .postcard-zoom-bar{position:sticky;top:-9px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#18231f;padding-bottom:6px}
+#postcard-zoom-title{margin:0;font:400 1rem/1.2 var(--wwm-display)}
+#postcard-zoom-close{min-height:44px;min-width:64px;padding:5px 10px;border:1px solid #a38f66;color:#f7e6c4;background:#304039;touch-action:manipulation}
+#postcard-zoom-close:focus-visible{outline:2px solid #e2c68d}
+#postcard-zoom figure{margin:0}
+#postcard-zoom-image{display:block;width:100%;max-height:calc(87dvh - 75px);object-fit:contain;background:#111917}
+#postcard-zoom-caption{padding-top:6px;font:400 .82rem/1.35 var(--wwm-body)}
