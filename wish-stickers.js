@@ -8,7 +8,7 @@
   'artist': ['ink-scroll', 'spotlight'],
   'core-stack': ['core', 'core', 'core'],
   'mirror-luck': ['mirror', 'joy-bird'],
-  'peach-and-yanji': ['sample-peeking-yanji', 'sample-peach-branch.svg'],
+  'peach-and-yanji': ['sample-peeking-yanji-cut.svg', 'sample-peach-branch.svg'],
   'bright-spotlight': ['spotlight', 'heart-bird'],
  });
  const plushClues = Object.freeze({
