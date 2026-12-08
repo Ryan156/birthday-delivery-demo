@@ -6,15 +6,28 @@
  const count = $('postcard-count'), caption = $('postcard-caption'), credit = $('postcard-credit'), previous = $('postcard-prev'), next = $('postcard-next');
  const local = s => typeof s === 'string' && /^(?:[\w.-]+\/)*[\w.-]+\.(?:avif|webp|png|jpe?g)$/i.test(s) && !s.split('/').includes('..') ? s : '';
  const photos = (Array.isArray(window.SHT_POSTCARD_PHOTOS) ? window.SHT_POSTCARD_PHOTOS : []).filter(p => p && local(p.src));
- const zoomOpen=$('postcard-zoom-open'), zoom=$('postcard-zoom'), zoomImage=$('postcard-zoom-image');
- const zoomClose=$('postcard-zoom-close'), zoomCaption=$('postcard-zoom-caption');
+ const zoomOpen=$('postcard-zoom-open'), receiptOpen=$('receipt-zoom-open'), zoom=$('postcard-zoom'), zoomImage=$('postcard-zoom-image');
+ const zoomClose=$('postcard-zoom-close'), zoomCaption=$('postcard-zoom-caption'), zoomTitle=$('postcard-zoom-title');
+ let returnTo=null;
+ function openViewer(trigger,source,title,description){
+  if(!source.src || !zoom || zoom.open || typeof zoom.showModal!=='function')return;
+  zoomImage.alt=source.alt;
+  zoomImage.src=source.src;
+  zoomTitle.textContent=title;
+  zoomCaption.textContent=description;
+  returnTo=trigger;
+  zoom.showModal();
+ }
  zoomOpen?.addEventListener('click', () => {
   const src=local(image.getAttribute('src'));
-  if (!src || image.hidden || !zoom || zoom.open || typeof zoom.showModal!=='function') return;
-  zoomImage.alt=image.alt;
-  zoomImage.src=src;
-  zoomCaption.textContent=[caption.textContent, credit?.textContent].filter(Boolean).join(' · ');
-  zoom.showModal();
+  if(!src || image.hidden)return;
+  openViewer(zoomOpen,{src,alt:image.alt},'Postcard photo',[caption.textContent,credit?.textContent].filter(Boolean).join(' \u00b7 '));
+ });
+ receiptOpen?.addEventListener('click', () => {
+  const art=receiptOpen.querySelector('img'), src=art?.getAttribute('src');
+  if(!['keepsakes/kai-birthday.webp','keepsakes/sample-artwork.svg'].includes(src))return;
+  const sample=src.endsWith('.svg');
+  openViewer(receiptOpen,{src,alt:art.alt},sample?'Sample artwork':"Kai's drawing",sample?'Sample artwork for the demo':'Drawn for Sera by Kai');
  });
  zoomClose?.addEventListener('click', () => zoom?.close());
  zoom?.addEventListener('click', event => {
@@ -24,7 +37,8 @@
  });
  zoom?.addEventListener('close', () => {
   zoomImage.removeAttribute('src');
-  if(!panel.hidden&&!zoomOpen.disabled)zoomOpen.focus({preventScroll:true});
+  if(!panel.hidden&&returnTo?.getClientRects().length&&!returnTo.disabled)returnTo.focus({preventScroll:true});
+  returnTo=null;
  });
  const busy = photos.length > 1;
  const eggs=window.SHT_EGGS, help=$('postcard-egg-help'), eggStatus=$('postcard-egg-status'), huntReturn=$('postcard-egg-return');

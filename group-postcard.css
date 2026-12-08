@@ -63,7 +63,6 @@
 .film .story .keepsake-switch[hidden]{display:none}
 .film .story .keepsake-switch:is(:hover,:focus-visible){color:#fff5df;text-decoration-color:#e2c68d}
 .film .story .keepsake-switch:focus-visible{outline:2px solid #e2c68d;outline-offset:-1px}
-function raw() { [native code] }
 @media(orientation:landscape) and (max-height:480px){#film.film[data-shot=postcard] .postcard-picture img{max-height:clamp(72px,min(38svh,calc(100svh - 225px)),210px)}}
 
 /* A quiet, optional courier slip in the postcard gallery, not a story state. */
@@ -110,22 +109,23 @@ function raw() { [native code] }
 
 /* A drawing tucked into the back of the courier slip. */
 .goose-receipt-art{margin:12px 0 0;padding-top:10px;border-top:1px solid #91744966;color:#4d3528}
-.goose-receipt-art a{display:block;max-width:100%;line-height:0;cursor:zoom-in}
-.goose-receipt-art a:focus-visible{outline:2px solid #842f24;outline-offset:3px}
+.goose-receipt-art .postcard-zoom-open{display:block;max-width:100%;line-height:0;cursor:zoom-in}
+.goose-receipt-art .postcard-zoom-open:focus-visible{outline:2px solid #842f24;outline-offset:3px}
 .goose-receipt-art img{display:block;width:100%;height:auto;max-height:55svh;object-fit:contain;background:#e2cda5}
 .goose-receipt-art figcaption{padding-top:5px;font:400 .8rem/1.35 var(--wwm-body)}
 .goose-receipt-art figcaption span{color:#6c4d37}
 
-/* Tap a displayed shot to see the same image in a gallery lightbox. */
-.postcard-picture .postcard-zoom-open{display:grid;place-items:center;max-width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;cursor:zoom-in}
-.postcard-zoom-open:disabled{display:none}
-.postcard-zoom-open:focus-visible{outline:2px solid #e2c68d;outline-offset:-3px}
-#postcard-zoom{box-sizing:border-box;width:min(94vw,1100px);max-width:94vw;max-height:94dvh;padding:9px 12px 12px;border:1px solid #b3a17b;background:#18231f;color:#f7e6c4;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b3a17b #222d27}
-#postcard-zoom::backdrop{background:#111a16e8}
-#postcard-zoom .postcard-zoom-bar{position:sticky;top:-9px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#18231f;padding-bottom:6px}
-#postcard-zoom-title{margin:0;font:400 1rem/1.2 var(--wwm-display)}
-#postcard-zoom-close{min-height:44px;min-width:64px;padding:5px 10px;border:1px solid #a38f66;color:#f7e6c4;background:#304039;touch-action:manipulation}
+/* Both postcard photos and the tucked drawing use the same small viewer. */
+#postcard-panel .postcard-zoom-open{position:relative;display:grid;place-items:center;width:fit-content;max-width:100%;padding:0;margin:0;border:0;border-radius:0;background:transparent;cursor:zoom-in;touch-action:manipulation}
+#postcard-panel .postcard-zoom-open:disabled{display:none}
+#postcard-panel .postcard-zoom-open:focus-visible{outline:2px solid #e2c68d;outline-offset:2px}
+.postcard-zoom-badge{position:absolute;inset:auto 6px 6px auto;display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border:1px solid #b3a17b;background:#18231fee;color:#fff0d1;font:650 .72rem/1.15 var(--wwm-body);pointer-events:none}
+#postcard-zoom{box-sizing:border-box;width:min(calc(100vw - 32px),900px);max-width:none;max-height:calc(100dvh - 20px);padding:8px clamp(8px,1.5vw,14px) 10px;border:1px solid #b3a17b;background:#18231f;color:#f7e6c4;overflow:auto;overscroll-behavior:contain;scrollbar-color:#b3a17b #222d27;box-shadow:0 12px 40px #0c120fb3}
+#postcard-zoom::backdrop{background:#111a16b8}
+#postcard-zoom .postcard-zoom-bar{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#18231f;padding-bottom:4px}
+#postcard-zoom-title{margin:0;color:inherit;font:400 1rem/1.2 var(--wwm-display)}
+#postcard-zoom-close{min-height:44px;min-width:64px;padding:4px 9px;border:1px solid #a38f66;color:#f7e6c4;background:#304039;touch-action:manipulation}
 #postcard-zoom-close:focus-visible{outline:2px solid #e2c68d}
 #postcard-zoom figure{margin:0}
-#postcard-zoom-image{display:block;width:100%;max-height:calc(87dvh - 75px);object-fit:contain;background:#111917}
-#postcard-zoom-caption{padding-top:6px;font:400 .82rem/1.35 var(--wwm-body)}
+#postcard-zoom-image{display:block;width:100%;height:min(74dvh,calc(100dvh - 112px),620px);object-fit:contain;background:#111917}
+#postcard-zoom-caption{padding-top:5px;font:400 .8rem/1.25 var(--wwm-body)}
