@@ -65,41 +65,37 @@
 .film .story .keepsake-switch:focus-visible{outline:2px solid #e2c68d;outline-offset:-1px}
 @media(orientation:landscape) and (max-height:480px){#film.film[data-shot=postcard] .postcard-picture img{max-height:clamp(72px,min(38svh,calc(100svh - 225px)),210px)}}
 
-/* A quiet, optional courier slip in the postcard gallery, not a story state. */
-.goose-receipt{max-width:32rem;margin:5px auto 6px;text-align:left}
+/* A courier archive slip, typeset in the same ink, paper and brass as the letter box. */
+.goose-receipt{max-width:34rem;margin:5px auto 6px;text-align:left}
 .goose-receipt>summary{
- display:flex;align-items:center;justify-content:flex-start;gap:.62rem;min-height:44px;
- box-sizing:border-box;padding:6px 11px;border:1px solid #ab9066;background:#d9c5a0;
- color:#412e21;list-style:none;cursor:pointer;touch-action:manipulation;
- font:400 .84rem/1.35 var(--wwm-body);text-align:left
+ display:flex;align-items:center;gap:.65rem;min-height:44px;box-sizing:border-box;padding:5px 10px;
+ border:1px solid #a99467;border-left:2px solid #d7bc83;background:#252e27;color:#f4e5c5;
+ list-style:none;cursor:pointer;touch-action:manipulation;font:650 .85rem/1.3 var(--wwm-body)
 }
 .goose-receipt>summary::-webkit-details-marker{display:none}
-.goose-receipt>summary>span:first-child{color:#842f24;font:400 1.05rem/1 var(--wwm-display);white-space:nowrap}
-.goose-receipt>summary::after{content:"+";margin-inline-start:auto;font-size:1.2em}
-.goose-receipt[open]>summary::after{content:"−"}
+.goose-receipt>summary>span:first-child{padding:.18em .37em;border:1px solid #a994676e;color:#e6ca91;font:400 1rem/1 var(--wwm-display);white-space:nowrap}
+.goose-receipt>summary::after{content:"+";margin-inline-start:auto;color:#e6ca91;font-size:1.2em}
+.goose-receipt[open]>summary::after{content:"\2212"}
 .goose-receipt>summary:focus-visible{outline:2px solid #f9dfa6;outline-offset:2px}
 .goose-receipt-paper{
- position:relative;padding:clamp(10px,2.4vw,20px);margin:3px 0 0;
- border:1px solid #ac8f62;box-shadow:inset 0 0 0 4px #7044231a;
- background:repeating-linear-gradient(0deg,#8f633009 0px,#8f633009 1px,transparent 1px,transparent 5px),linear-gradient(132deg,#f6e8cb,#e8d4ac);
- color:#382c23
+ position:relative;padding:clamp(10px,2.3vw,18px);margin:3px 0 0;border:1px solid #b29763;
+ box-shadow:inset 0 0 0 3px #ebdbb8,inset 0 0 0 4px #b29a6c,0 7px 18px #10161150;
+ background:radial-gradient(ellipse at 45% 22%,#efe3c6,#dfcea8);color:#2f2d23
 }
-.goose-receipt-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:8px;border-bottom:3px double #826343}
-.goose-receipt-kicker{color:#762c24;letter-spacing:.1em;font:400 .88rem/1.35 var(--wwm-display)}
-.film .goose-receipt-heading h3{margin:2px 0 0;color:#382c23;font:400 clamp(1.15rem,3vw,1.65rem)/1.2 var(--wwm-display)}
-.goose-receipt-seal{flex:none;padding:.25em .28em;color:#852e22;border:2px solid currentColor;box-shadow:inset 0 0 0 1px #852e2270;font:400 clamp(.8rem,2vw,1rem)/1 var(--wwm-display);transform:rotate(-7deg)}
-.goose-receipt-fields{margin:4px 0 0;padding:0;color:#382c23;font:400 .83rem/1.35 var(--wwm-body)}
-.goose-receipt-fields>div{display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:6px;padding:.38em 0;border-bottom:1px solid #91744966}
-.goose-receipt-fields dt{color:#684631;font-weight:700}
+.goose-receipt-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:6px;border-bottom:3px double #87734f}
+.goose-receipt-kicker{color:#59513a;letter-spacing:.065em;font:650 .7rem/1.25 var(--wwm-body);text-transform:uppercase}
+.film .goose-receipt-heading h3{margin:3px 0 0;color:#332c21;font:400 clamp(1.05rem,3vw,1.6rem)/1.1 var(--wwm-display)}
+.goose-receipt-seal{display:grid;place-items:center;flex:none;width:2.25em;aspect-ratio:1;border:3px double currentColor;color:#813c2b;font:400 .93rem/1 var(--wwm-display)}
+.goose-receipt-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;padding:0;color:#2f2d23;font:400 .82rem/1.25 var(--wwm-body)}
+.goose-receipt-fields>div{display:grid;grid-template-columns:auto 1fr;gap:clamp(4px,1.1vw,9px);padding:5px 4px;border-bottom:1px solid #91744973}
+.goose-receipt-fields>div:last-child{grid-column:1/-1}
+.goose-receipt-fields dt{color:#5f4a29;font-weight:700}
 .goose-receipt-fields dd{margin:0;overflow-wrap:anywhere}
-.goose-receipt-scrawl{display:inline-block;color:#4b3326;font-style:italic;transform:rotate(-2deg);transform-origin:left center}
-.goose-receipt-blot{display:inline-block;width:1.15em;height:.65em;margin-inline-end:.32em;background:#413127;border-radius:62% 35% 65% 34%;vertical-align:middle;transform:rotate(-10deg);box-shadow:2px -1px 0 #41312775}
-.goose-receipt-signoff{display:flex;justify-content:flex-end;align-items:center;gap:.6rem;margin-top:5px;color:#674833;font:italic .78rem/1.2 var(--wwm-body)}
-.goose-receipt-signoff svg{color:#7c392d;transform:rotate(-17deg)}
+@media(max-width:370px){.goose-receipt-fields{grid-template-columns:minmax(0,1fr)}}
 @media(orientation:landscape) and (max-height:480px){
  .goose-receipt{margin-block:3px 4px}
- .goose-receipt-paper{padding:9px 11px}
- .goose-receipt-fields>div{padding:.27em 0}
+ .goose-receipt-paper{padding:8px 11px}
+ .goose-receipt-fields>div{padding-block:3px}
 }
 
 /* Opening the back of the postcard gives the receipt the gallery space. */
