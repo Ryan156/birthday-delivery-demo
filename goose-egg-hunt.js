@@ -60,8 +60,8 @@
   announce.textContent='Item obtained: '+item+'. '+detail+'.';
   if(!hint.hidden&&hint.textContent)hint.style.visibility='hidden';
   receiptTimer=setTimeout(()=>{receipt.hidden=true;receipt.removeAttribute('data-playing');},2450);
-  // A quiet familiar cue, with the collection animation visible even when muted.
-  window.GOOSE_HONKS?.play(1);
+  // The egg click is a trusted tap. Do not wait for the story audio to warm up.
+  window.GOOSE_HONKS?.playOnTap(1);
   settle=setTimeout(()=>{
    const focused=document.activeElement===b;
    b.hidden=true;b.removeAttribute('data-collecting');
