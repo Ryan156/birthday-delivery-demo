@@ -107,3 +107,11 @@ function raw() { [native code] }
 .postcard-panel:has(>.goose-receipt[open])>.postcard-print,
 .postcard-panel:has(>.goose-receipt[open])>.postcard-controls,
 .postcard-panel:has(>.goose-receipt[open])>#postcard-egg-help{display:none}
+
+/* A drawing tucked into the back of the courier slip. */
+.goose-receipt-art{margin:12px 0 0;padding-top:10px;border-top:1px solid #91744966;color:#4d3528}
+.goose-receipt-art a{display:block;max-width:100%;line-height:0;cursor:zoom-in}
+.goose-receipt-art a:focus-visible{outline:2px solid #842f24;outline-offset:3px}
+.goose-receipt-art img{display:block;width:100%;height:auto;max-height:55svh;object-fit:contain;background:#e2cda5}
+.goose-receipt-art figcaption{padding-top:5px;font:400 .8rem/1.35 var(--wwm-body)}
+.goose-receipt-art figcaption span{color:#6c4d37}
